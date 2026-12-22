@@ -1,6 +1,7 @@
 * text=auto eol=lf
 src/domain/** -text
-src/data/products.json -text
+src/data/** -text
+tests/domain/** -text
 src/styles/tokens.css -text
 public/** -text
 LICENSE -text

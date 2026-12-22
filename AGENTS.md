@@ -16,6 +16,13 @@
   Never retry uncertain mutations automatically or weaken guards to unblock UI.
 - Store snapshots passed to `useSyncExternalStore` must retain identity until
   publication. Subscribe cleanup must work in React Strict Mode.
+- Create/start the runtime outside React; route changes must not recreate it.
+  Use the four feature state hooks. Keep one catalogue source per document.
+- Own and validate configuration locally. Customer APIs default off; local opt-in
+  is only localhost:4191 to localhost:3003. Never enable hosted access implicitly,
+  infer anonymous sessions from failures or show USD as an INR error fallback.
+- Checkout/payment consume the same owned schemas and explicit section lifecycle.
+  Keep submission disabled until the full order-context/recovery boundary exists.
 - Storybook uses synthetic fixtures and mocked services only. Never connect it to
   Railway, customer accounts or the private inbox. Keep outbound requests blocked.
 - Keep native Node tests for reused domain logic; use Vitest for React/adapters

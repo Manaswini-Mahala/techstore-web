@@ -1,40 +1,45 @@
 # TechStore Web
 
-Independent React / TypeScript / Vite frontend foundation. **No business screen
-is implemented yet.** The home page demonstrates the design foundation; intended
-storefront routes explicitly report migration pending. No customer API is active.
+Independent React / TypeScript / Vite storefront. Phase 3 connects the reusable
+domain runtime; **business feature screens remain explicitly pending**. No EDS or
+DA.live resources are required. Hosted customer API activation is disabled.
 
-## Run
+## Run and validate
 
-Use Node 24.15 or a newer Node 24 release. Install with `npm ci`.
-On Windows PowerShell with script execution restricted, use `npm.cmd`.
+Use Node 24.15 or a newer Node 24 release and `npm ci`. On restricted Windows
+PowerShell use `npm.cmd` instead of `npm`.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | App at http://127.0.0.1:4191 (strict port) |
-| `npm run storybook` | Isolated stories at http://127.0.0.1:6006 (strict port) |
-| `npm run lint` | ESLint for new code |
-| `npm run typecheck` | Strict TS and declaration consumer checks |
-| `npm test` | Provenance, native domain tests and Vitest |
+| `npm run dev` | App at http://localhost:4191, strict port |
+| `npm run storybook` | Isolated stories at http://127.0.0.1:6006, strict port |
+| `npm run lint` | ESLint for owned code |
+| `npm run typecheck` | TS, declarations and integration-test consumers |
+| `npm test` | Provenance, native domain regressions and Vitest |
 | `npm run build` | Typecheck and production app build |
-| `npm run build-storybook` | Static Storybook build |
-| `npx playwright install chromium` | Install the browser once if unavailable |
-| `npm run test:e2e` | Start temporary app/preview/Storybook servers and smoke test |
-| `npm run validate` | Complete foundation validation |
+| `npm run build-storybook` | Static isolated Storybook build |
+| `npx playwright install chromium` | Install Chromium if unavailable |
+| `npm run test:e2e` | App, production preview and Storybook browser smoke |
+| `npm run validate` | Complete validation gate |
 
-Build before running `test:e2e`; it also checks the production preview. Stop manually
-started servers first: smoke tests deliberately refuse to reuse occupied ports.
-All browser requests must stay on the three local test origins. Unit tests reject
-fetch/XHR. Storybook disables telemetry and permits only same-origin connections
-plus its local HMR websocket. Adding real services requires an approved replacement
-for these foundation network policies, not removal of the protections.
+Build before `test:e2e`, which also checks production on localhost:4173. Tests
+refuse occupied ports by default. To preserve already-running servers, first
+verify that their processes belong to this checkout and customer APIs are off;
+then explicitly set `$env:PLAYWRIGHT_REUSE_SERVER = '1'` for that validation run.
+Playwright leaves reused servers running. Remove the flag afterward with
+`Remove-Item Env:\PLAYWRIGHT_REUSE_SERVER`.
 
-Production hosting must serve `index.html` for SPA routes and preserve real static
-file errors. The app CSP permits the Vite inline React refresh preamble only in
-development; production scripts are same-origin. A production deployment/CSP
-configuration is not supplied or authorized by this phase.
+Unit tests forbid fetch/XHR. Browser tests fulfill the public DummyJSON and
+Frankfurter providers with synthetic responses and reject every other nonlocal
+request, including local customer APIs. Storybook cannot initialize those public
+providers either and has its own same-origin connection policy.
 
-## Structure and boundaries
+Production hosting must serve `index.html` for SPA routes while preserving real
+static-file errors. Development permits Vite's inline refresh preamble; production
+scripts remain same-origin. Deployment is not configured or authorized here.
+App and Storybook builds currently emit non-blocking large-chunk warnings.
+
+## Architecture
 
 ```text
 src/
@@ -43,7 +48,7 @@ src/
   features/{discovery,product,authentication,cart,wishlist,checkout,payments,account,orders,returns}/
   hooks/
   domain/{controllers,services,state,selectors,events,models,forms,checkout,config,constants,utils}/
-  data/
+  data/configuration/
   content/
   styles/
 public/{icons,fonts}/
@@ -51,76 +56,128 @@ tests/{domain,integration,e2e}/
 .storybook/
 ```
 
-Reserved directories contain no fake controllers or business implementations.
-UI uses CSS Modules; tokens, typography and base field classes are global.
-`useExternalStore` bridges existing stable immutable snapshots without a new
-state library. Its test fixture is synthetic, not an alternative business store.
+UI renders immutable snapshots and issues commands. Controllers coordinate
+workflows, services own transport/storage, selectors own derived calculations,
+and state remains authoritative. JavaScript and declarations coexist with strict
+new TypeScript; no state library or full-language migration is introduced.
+Reserved feature folders do not imply implemented features.
 
-The original `local` and `dummyjson` source identities and route prefixes are
-reused. `/` currently shows foundation status, not a functioning DummyJSON listing.
-`/product` will retain its source/product/SKU query contract. Cart, checkout,
-payment and confirmation have both root and `/local` routes. Account, authentication
-and return routes are reserved explicitly. Domain access checks are not yet wired;
-pending screens do not make reads or mutations and are not protection substitutes.
+### Initialization and React
+
+1. The early reset bootstrap captures valid reset fragments in memory and scrubs
+   the URL before application initialization. It never persists reset tokens.
+2. `main.tsx` validates owned configuration and creates one runtime outside React
+   Strict Mode. HMR unmounts React and disposes that runtime.
+3. `create-runtime.ts` assembles an owned Event Bus, identity/account stores,
+   app-state factory, catalogue, shared pricing, controllers and commerce lifecycle.
+   Startup coalesces catalogue/session/commerce initialization.
+4. React Router supplies validated current locations and navigation without
+   recreating the runtime. Source changes require a document reload.
+5. Disposal releases subscriptions, transports, pricing leases, checkout schema
+   capabilities and expiry timers. It does not erase persisted owner drafts.
+
+`useAppState`, `useAuthState`, `useCommerceState` and `usePricingState` use the
+existing `useSyncExternalStore` bridge. The pricing/access adapters cache
+publication snapshots, so legacy expiry checks never mutate state during render.
+For example, a future search control can use the actual shared state command:
+
+```tsx
+const app = useAppState()
+const runtime = useRuntime()
+return <input aria-label="Search products" value={app.searchQuery}
+  onChange={(event) => runtime.state.applyFilters({ searchQuery: event.target.value })} />
+```
+
+Do not mirror domain state in React `useState`; reserve it for temporary UI.
+Event Bus notifications remain separate from authoritative snapshots.
+
+## Owned configuration and network policy
+
+`src/app/runtime/configuration.ts` owns and validates catalogue source, currency,
+navigation, page copy, contact/address/billing schemas, shipping presentation,
+account navigation and feature flags. `src/domain/config/platform.js` owns the
+approved local origins. Authoring fixtures in `src/data/configuration` are
+schema-validated repository fixtures, **not verified snapshots of current
+published content**.
+
+- Both `local` and `dummyjson` catalogues are retained. The source is selected once
+  per document, including validated product-query routes.
+- Initial display currency is **INR**, pending backend authority confirmation.
+  Canonical product values remain USD. Failed INR rates produce unavailable
+  pricing and empty display amounts, never a successful USD fallback.
+- Default runtime connections are same-origin assets and the public DummyJSON /
+  Frankfurter providers. No EDS, DA.live or Railway endpoints are configured.
+- Customer API access is disabled by default, yielding explicit unavailable auth
+  and blocked commerce rather than inventing an anonymous session.
+- Optional synthetic-local development activation is
+  `$env:VITE_CUSTOMER_API_ENABLED = 'true'; npm.cmd run dev`, only from
+  **http://localhost:4191**, against **http://localhost:3003**.
+  `127.0.0.1:4191`, arbitrary origins and hosted APIs are not approved.
+  Remove the flag afterward with `Remove-Item Env:\VITE_CUSTOMER_API_ENABLED`.
+  This does not start or configure the backend.
+- Credentialed HTTP, CSRF, cancellation, ownership/revision guards, idempotency
+  and GET-only uncertain-operation recovery retain their original contracts.
+  Account-cart payment enforcement stays on; SKU commerce and payment UI stay off.
+
+Existing product ID/source/SKU checks, safe `returnTo`, protected-route restoration
+and anonymous redirects are connected. Invalid/missing products fail explicitly;
+unverified sessions cannot render protected pending screens. `/`, `/local`,
+`/product`, root/local cart-checkout-payment-confirmation and authentication/account
+routes exist, but none claims its feature UI is implemented.
 
 ## Reuse provenance
 
-Source: `Manaswini-Mahala/EDS-block-product`,
-commit **7d28ce0da1da3f8dc92ff6d4891d452414bc510f**.
-`reuse-manifest.json` records every unchanged module/asset's original path,
-destination and SHA-256. `npm run verify:reuse` checks the local snapshots without
-accessing GitHub or the sibling checkout. Preserve the upstream Apache license.
+Upstream: `Manaswini-Mahala/EDS-block-product`, commit
+**7d28ce0da1da3f8dc92ff6d4891d452414bc510f**.
+`reuse-manifest.json` distinguishes unchanged and adapted snapshots with upstream
+and destination SHA-256 values and explicit reasons. Unchanged bytes match the
+pinned Git blobs, not checkout-dependent CRLF; Phase 2 snapshots were reconciled
+to those canonical bytes. `npm run verify:reuse` needs no sibling checkout or
+network. Preserve the upstream Apache license.
 
-The bounded runtime closure is:
+The bounded dependency closure includes models/constants/validators, application
+events, auth/account/app state and private commands, catalogue adapters/selectors,
+currency/pricing, auth/account/commerce/payment services, controllers and
+persistence/recovery. No whole EDS scripts directory, block lifecycle, fragment
+loader, decoration helper or RUM is imported.
 
-- Generic Event Bus and its type declarations.
-- Product/currency/form contracts and product source configuration.
-- Product, payment, form and runtime constants.
-- Product normalization and variant/related-product selectors.
-- Product service validation/freezing helpers and their local catalogue URL.
-- Form normalization and pure validation.
+Main adaptations are the injectable app-state factory and Event Bus, owned
+source/currency/customer policy, explicit controller/router lifetime, cached
+access snapshots, checkout disposal and owned payment-entry schemas. Original
+commands, business algorithms and compatibility singleton exports remain.
+New runtime, hooks and configuration files are standalone-owned code.
 
-The catalogue is copied only as the unchanged product service's required local
-asset and native test fixture; it is not loaded by the React shell.
-Original `test/event-bus.test.mjs`, `test/product-normalizer.test.mjs` and
-`test/related-product-selectors.test.mjs` are retained in `tests/domain` with only
-import and fixture paths adjusted. Copied JavaScript is not restyled or passed
-through new lint rules; native regression tests and provenance protect it.
-TypeScript permits JavaScript (`allowJs`) without claiming a new strict-JS audit
-(`checkJs: false`); declarations and new TS consumers remain checked.
+Native regressions preserve their assertions; only import/fixture paths and the
+approved frontend origin change. Original suites requiring EDS DOM contexts or
+VM platform harnesses are not represented as migrated: focused standalone
+runtime/configuration/navigation/checkout tests cover the replaced seams.
+`allowJs` is enabled without claiming a new strict-JS audit (`checkJs: false`).
 
-`tokens.css`, 28 icons and four local font files are byte-identical snapshots.
-Font-face URLs and base controls are adapted from the upstream styles; EDS body
-visibility, wrappers and block-status selectors are deliberately excluded.
-Git attributes preserve the recorded snapshot bytes across operating systems.
-Only explicitly imported source files are excluded from new lint rules; future
-domain modules and adapters are linted normally.
+Design tokens, local fonts and reusable icons retain source bytes. EDS body
+visibility, wrappers and block-status selectors remain excluded. Git attributes
+preserve snapshot bytes.
 
-## Deferred platform adapters
+## Checkout boundary and remaining work
 
-Do not connect these upstream modules directly:
+Checkout and payment share the same validated owned schemas. An explicit
+owner-scoped registration contract replaces contact/address/shipping/summary/
+billing DOM pairing. Existing order totals, validators, draft readiness, quantity
+and stock rules are reused. Schema preparation coalesces and rejects retired
+owners; disposal cancels its location waiter.
 
-1. `config/customer-http.js`: new origin policy; no backend configuration changes
-   are authorized. All auth, commerce and payment services remain disconnected.
-2. `config/product-source.js` and singleton `app-state.js`: replace document
-   metadata before initialization; safe cross-source transitions need a decision.
-3. `config/product-currency.js` / pricing: replace `/index.plain.html` currency
-   discovery with validated owned configuration matching backend authority.
-4. `controllers/product-discovery-context.js`: replace EDS sections, DOM pairing
-   and observer lifetime with React composition.
-5. `controllers/order-context.js` and `checkout/payment-entry.js`: replace block
-   readiness/checkout HTML parsing with explicit schema registration.
-6. Protected navigation and document-scoped controller factories: inject router
-   navigation, lifecycle, owner clearing and stable published snapshots.
-7. `events/application-events.js` and customer stores: defer their coupled
-   auth/configuration closure rather than copying platform policy blindly.
-8. Authored navigation, footer, form/shipping configuration, artwork and early
-   reset-token capture need explicit local assets/configuration and adapters.
+**Submission is intentionally unavailable (`canSubmit: false`).** Still required:
 
-Backend EDS currency fetching and its pinned frontend-module packaging remain
-separate, unchanged backend concerns. Modern SKU purchase gates, simulated
-payments/refunds and private-inbox restrictions must not change during migration.
+1. Assemble the full React-compatible order context and connect payment workflow,
+   owner/route transitions, pricing freshness, idempotency and GET-only recovery.
+2. Register real feature sections and connect address geography loading with an
+   explicitly approved provider/CSP or owned data. Current smoke never invokes it.
+3. Connect fulfillment/coupon changes, payment preparation and uncertain-outcome
+   presentation through the preserved controllers; do not bypass readiness.
+4. Confirm hosted currency authority, reset destinations/private inbox policy,
+   secure cookie deployment and simultaneous storefront compatibility before any
+   separately approved hosted activation.
 
-Next: approve the source/configuration adapter design, migrate discovery/PDP,
-then identity/cart and the checkout/payment recovery flow. No remote repository,
-deployment, Railway change or full business implementation is included here.
+Backend EDS currency fetching and pinned frontend-module packaging remain
+separate, unchanged backend dependencies. No backend/server configuration or
+database is changed. Next phase: discovery/PDP React UI and isolated stories;
+then authentication/cart and the checkout/payment recovery assembly.

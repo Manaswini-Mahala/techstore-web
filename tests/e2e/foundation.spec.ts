@@ -2,8 +2,8 @@ import { test as base, expect } from '@playwright/test'
 import { pendingRoutes } from '../../src/content/routes'
 
 const allowedOrigins = new Set([
-  'http://127.0.0.1:4191',
-  'http://127.0.0.1:4173',
+  'http://localhost:4191',
+  'http://localhost:4173',
   'http://127.0.0.1:6006',
 ])
 
@@ -11,10 +11,22 @@ const test = base.extend<{ networkGuard: undefined }>({
   networkGuard: [async ({ context, page }, use) => {
     const blocked: string[] = []
     const errors: string[] = []
+    const publicRequests: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await context.route('**/*', async (route) => {
       const url = new URL(route.request().url())
-      if (allowedOrigins.has(url.origin)) await route.continue()
+      if (url.origin === 'https://dummyjson.com' && url.pathname === '/products') {
+        publicRequests.push(url.href)
+        await route.fulfill({ json: {
+          products: [{ id: 81, title: 'Synthetic laptop', price: 100, stock: 7, brand: 'Fixture', category: 'laptops', sku: 'SYNTHETIC-81' }],
+          total: 1, skip: 0, limit: 1,
+        } })
+      } else if (url.origin === 'https://api.frankfurter.dev' && url.pathname === '/v2/rates') {
+        publicRequests.push(url.href)
+        await route.fulfill({ json: ['INR', 'EUR', 'GBP'].map((quote, index) => ({
+          base: 'USD', quote, rate: [90, 0.9, 0.8][index], date: new Date().toISOString().slice(0, 10),
+        })) })
+      } else if (allowedOrigins.has(url.origin)) await route.continue()
       else {
         blocked.push(`${url.origin}${url.pathname}`)
         await route.abort('blockedbyclient')
@@ -23,6 +35,7 @@ const test = base.extend<{ networkGuard: undefined }>({
     await use(undefined)
     expect(blocked, 'No EDS, DA.live, Railway or other external requests are permitted.').toEqual([])
     expect(errors, 'The foundation must not throw browser runtime errors.').toEqual([])
+    if (new URL(page.url()).port === '6006') expect(publicRequests, 'Storybook must not initialize real runtime providers.').toEqual([])
   }, { auto: true }],
 })
 
@@ -31,6 +44,8 @@ test('development shell renders, navigates and uses local fonts without external
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('A familiar store.An independent foundation.')
+  await expect(page.getByTestId('catalogue-status')).toContainText('dummyjson: ready (1 products)')
+  await expect(page.getByTestId('pricing-status')).toHaveText('INR: ready')
   await page.getByRole('button', { name: 'Select preview', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Preview selected' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('link', { name: 'Local catalogue', exact: true }).click()
@@ -50,23 +65,71 @@ test('development shell renders, navigates and uses local fonts without external
 
 test('production deep links and mobile layout remain explicit and usable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('http://127.0.0.1:4173/local/payment')
-  await expect(page.getByRole('heading', { name: 'Payment', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Return to the foundation' }).click()
+  await page.goto('http://localhost:4173/local/payment')
+  await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Foundation', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-  await page.goto('http://127.0.0.1:4173/not-a-storefront-page')
+  await page.goto('http://localhost:4173/not-a-storefront-page')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
 })
 
 for (const { path, title } of pendingRoutes) {
   test(`pending route ${path} does not expose customer operations`, async ({ page }) => {
-    await page.goto(path)
-    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-    await expect(page.getByText('This route is not implemented.', { exact: false })).toBeVisible()
+    const destination = path === '/product' ? '/product?productId=81&source=dummyjson'
+      : path.endsWith('/order-confirmation') ? `${path}?orderId=synthetic-order` : path
+    await page.goto(destination)
+    if (path.startsWith('/account/') || /\/(?:checkout|payment|order-confirmation)$/.test(path)) {
+      await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+      await expect(page.getByRole('alert')).toContainText('Your session could not be verified')
+    } else {
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+      await expect(page.getByText('This route is not implemented.', { exact: false })).toBeVisible()
+    }
     await expect(page.getByRole('button')).toHaveCount(0)
   })
 }
+
+test('route changes retain one catalogue/pricing initialization and keep customer APIs disabled', async ({ page }) => {
+  const catalogues: string[] = []
+  const rates: string[] = []
+  page.on('request', (request) => {
+    if (request.url().startsWith('https://dummyjson.com/products')) catalogues.push(request.url())
+    if (request.url().startsWith('https://api.frankfurter.dev/')) rates.push(request.url())
+  })
+  await page.goto('/')
+  await expect(page.getByTestId('pricing-status')).toHaveText('INR: ready')
+  await page.getByRole('link', { name: 'My account', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Protected page unavailable' })).toBeVisible()
+  await page.getByRole('link', { name: 'Foundation', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A familiar store.An independent foundation.')
+  expect(catalogues).toHaveLength(1)
+  expect(rates).toHaveLength(1)
+  await expect(page.getByText('Disabled; no customer API requests', { exact: true })).toBeVisible()
+})
+
+test('missing and invalid product references never become successful pending products', async ({ page }) => {
+  await page.goto('/product')
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await page.goto('/product?productId=does-not-exist&source=dummyjson')
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await page.goto('/product?productId=81&source=foreign')
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+})
+
+test('an unavailable INR rate stays unavailable rather than displaying USD fallback prices', async ({ context, page }) => {
+  await context.route('https://api.frankfurter.dev/**', (route) => route.fulfill({ status: 503, json: { error: 'Synthetic outage' } }))
+  await page.goto('/')
+  await expect(page.getByTestId('catalogue-status')).toContainText('ready')
+  await expect(page.getByTestId('pricing-status')).toHaveText('INR: error - Prices are unavailable.')
+})
+
+test('password reset fragments are scrubbed before the pending screen renders', async ({ page }) => {
+  const token = 's'.repeat(43)
+  await page.goto(`/reset-password#token=${token}`)
+  await expect(page.getByRole('heading', { name: 'Reset password', exact: true })).toBeVisible()
+  expect(new URL(page.url()).hash).toBe('')
+})
 
 test('Storybook serves the normal Button without APIs', async ({ page }) => {
   await page.goto('http://127.0.0.1:6006/iframe.html?id=components-button--normal&viewMode=story')

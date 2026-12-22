@@ -1,262 +1,1481 @@
 {
   "repository": "https://github.com/Manaswini-Mahala/EDS-block-product",
   "commit": "7d28ce0da1da3f8dc92ff6d4891d452414bc510f",
-  "policy": "Byte-identical source snapshots; never import the sibling repository at runtime.",
+  "policy": "Unchanged snapshots match pinned Git blob bytes, independent of source-checkout line endings. Adapted snapshots retain the original commit hash plus explicit adaptation reasons and local hashes. No sibling repository is imported at runtime.",
   "files": [
     {
       "source": "scripts/events/event-bus.js",
       "destination": "src/domain/events/event-bus.js",
-      "sha256": "11289b84873408a13b47e36a92c0aa511ccf61054318be02ab41e439104882b1"
+      "sha256": "c3c61c01feafa4ab1fb05ef77300003657b6b4c433816708209a0e5205d3f4b7",
+      "kind": "unchanged",
+      "sourceSha256": "c3c61c01feafa4ab1fb05ef77300003657b6b4c433816708209a0e5205d3f4b7"
     },
     {
       "source": "scripts/events/event-bus.types.d.ts",
       "destination": "src/domain/events/event-bus.types.d.ts",
-      "sha256": "fa679392fba5c3f20ad4b30b6de9dc65e661030c9bc05a2d9b88ffd2b73d23ff"
+      "sha256": "5141948a62822da8b1917573dc2f43d0d77671496614acf100e4c1663b6583e0",
+      "kind": "unchanged",
+      "sourceSha256": "5141948a62822da8b1917573dc2f43d0d77671496614acf100e4c1663b6583e0"
     },
     {
       "source": "scripts/models/product.d.ts",
       "destination": "src/domain/models/product.d.ts",
-      "sha256": "de1159d3deff22f5a2491b459e92e9642b89e99b3a1bc8ab12a585f8add402bf"
+      "sha256": "7df69b506243183253d083f24deb9240b7225d054399ab33491d9c7249604608",
+      "kind": "unchanged",
+      "sourceSha256": "7df69b506243183253d083f24deb9240b7225d054399ab33491d9c7249604608"
     },
     {
       "source": "scripts/models/currency.d.ts",
       "destination": "src/domain/models/currency.d.ts",
-      "sha256": "7a513ca8693b42099ff2ea85259f43180bcb9368f9a81ea17d60017570184743"
+      "sha256": "17fa92c3535a5656b3856a5c8b23d144fc8a34fe344f62106fee14bbfe060770",
+      "kind": "unchanged",
+      "sourceSha256": "17fa92c3535a5656b3856a5c8b23d144fc8a34fe344f62106fee14bbfe060770"
     },
     {
       "source": "scripts/models/forms.d.ts",
       "destination": "src/domain/models/forms.d.ts",
-      "sha256": "fc1c200d84d476ca32a58c62d6dc1bb30621c704a331a6f05aa195b2a08133ed"
+      "sha256": "1112aa6ba33c166f2190879f57ed3a07a18e5d52a2cff885bde34e8ef13e2d05",
+      "kind": "unchanged",
+      "sourceSha256": "1112aa6ba33c166f2190879f57ed3a07a18e5d52a2cff885bde34e8ef13e2d05"
     },
     {
       "source": "scripts/constants/product-constants.js",
       "destination": "src/domain/constants/product-constants.js",
-      "sha256": "58a947ed243d1510df9a2ebfa2e48abf44ddf779e52055c2402a47d615ee4c13"
+      "sha256": "0451377c192ee2cc62e13ac9de6c52db344b9244726a730e353a52308ff697d7",
+      "kind": "unchanged",
+      "sourceSha256": "0451377c192ee2cc62e13ac9de6c52db344b9244726a730e353a52308ff697d7"
     },
     {
       "source": "scripts/constants/form-constants.js",
       "destination": "src/domain/constants/form-constants.js",
-      "sha256": "57865f6c0f20d700aa79646d5ff6f9ad8877cd90903d174e5a07a45178a620d3"
+      "sha256": "eb5ffc28b84fc784399cbe7770f9a956a9f36b156da6c65175b16185902e74eb",
+      "kind": "unchanged",
+      "sourceSha256": "eb5ffc28b84fc784399cbe7770f9a956a9f36b156da6c65175b16185902e74eb"
     },
     {
       "source": "scripts/constants/payment-constants.js",
       "destination": "src/domain/constants/payment-constants.js",
-      "sha256": "005a23ec180a9ac967277e8ced5e43b527df0d6940827886b251343d385c0e6c"
+      "sha256": "ed1cfaf6826b48ae9f9a43610b982e530b0958d8cf7fc17126fb29e87c05ed0e",
+      "kind": "unchanged",
+      "sourceSha256": "ed1cfaf6826b48ae9f9a43610b982e530b0958d8cf7fc17126fb29e87c05ed0e"
     },
     {
       "source": "scripts/constants/runtime-constants.js",
       "destination": "src/domain/constants/runtime-constants.js",
-      "sha256": "6070c2710e59b48bfa8f7c7e9aad60bd31d7c4a04b5e9466e13d873839c1f030"
+      "sha256": "181f395f7c86735cfcee67d841f3ca191d8dcb638b6c86a27aa6ede844ca2400",
+      "kind": "unchanged",
+      "sourceSha256": "181f395f7c86735cfcee67d841f3ca191d8dcb638b6c86a27aa6ede844ca2400"
     },
     {
       "source": "scripts/config/product-sources.js",
       "destination": "src/domain/config/product-sources.js",
-      "sha256": "1b8a9e15a9932b351a995a2ded72bc64cbafc2af13c2999cd26d7aef92f711da"
+      "sha256": "9816cc23052c477c0f0b869913b0812c2888cc74db494baa27d11772eaf35d5d",
+      "kind": "unchanged",
+      "sourceSha256": "9816cc23052c477c0f0b869913b0812c2888cc74db494baa27d11772eaf35d5d"
     },
     {
       "source": "scripts/selectors/product-variant-selectors.js",
       "destination": "src/domain/selectors/product-variant-selectors.js",
-      "sha256": "d3b4130aad164eaeab672e6e889fdd76c0b290aa9b3fc719a756fec6cf8d9a76"
+      "sha256": "9615d0fa2b7e8c102ab6ff363a548310c429c2b91996ee2cd3c544334c6e1a01",
+      "kind": "unchanged",
+      "sourceSha256": "9615d0fa2b7e8c102ab6ff363a548310c429c2b91996ee2cd3c544334c6e1a01"
     },
     {
       "source": "scripts/selectors/related-product-selectors.js",
       "destination": "src/domain/selectors/related-product-selectors.js",
-      "sha256": "914b71c5dfa746156f0e9b157bdaf7426c85e6a473f68af9cdba626fd63e61e4"
+      "sha256": "f796f8afebc3809f1eb8dcf83b677aed72f3ec1ec96f2508588c8fcc9c49fbc8",
+      "kind": "unchanged",
+      "sourceSha256": "f796f8afebc3809f1eb8dcf83b677aed72f3ec1ec96f2508588c8fcc9c49fbc8"
     },
     {
       "source": "scripts/services/product-service.js",
       "destination": "src/domain/services/product-service.js",
-      "sha256": "74981f84b1a30dc2e80572162674719beca1c376e8cfc4ace7341fe5c7f2f76f"
+      "sha256": "1b868cd28ab20e307c23346d4abf388eb0cca4ee3afb1a223bd9c51836941550",
+      "kind": "unchanged",
+      "sourceSha256": "1b868cd28ab20e307c23346d4abf388eb0cca4ee3afb1a223bd9c51836941550"
     },
     {
       "source": "scripts/services/product-normalizer.js",
       "destination": "src/domain/services/product-normalizer.js",
-      "sha256": "5b28d9cb10433f35951e203d92b95cd4609c99feea0c60b56ac706ffc953d124"
+      "sha256": "723c0ee4ca6ae1efaabb8add8e1b947c33d319048114478810131c0c1fefb0c4",
+      "kind": "unchanged",
+      "sourceSha256": "723c0ee4ca6ae1efaabb8add8e1b947c33d319048114478810131c0c1fefb0c4"
     },
     {
       "source": "scripts/forms/schema.js",
       "destination": "src/domain/forms/schema.js",
-      "sha256": "af48ec7bbc7fd478cf4c1c6dcf32258d0967a56b4eda92c7fcbcd10cc11e1e33"
+      "sha256": "0d1b77213cede95df50e4d145498420d1b3b98fcbe653d4fbbbe03c1c9f9c7a2",
+      "kind": "unchanged",
+      "sourceSha256": "0d1b77213cede95df50e4d145498420d1b3b98fcbe653d4fbbbe03c1c9f9c7a2"
     },
     {
       "source": "scripts/forms/validation.js",
       "destination": "src/domain/forms/validation.js",
-      "sha256": "7e644d24448cab7c9c31fe38e043c89552be3df8665838d120c901715fd99544"
+      "sha256": "d6187c4f8a078d8d858882874d29dc52ee66a0cd1994be3e73c14ff9a1adbd99",
+      "kind": "unchanged",
+      "sourceSha256": "d6187c4f8a078d8d858882874d29dc52ee66a0cd1994be3e73c14ff9a1adbd99"
     },
     {
       "source": "data/products.json",
       "destination": "src/data/products.json",
-      "sha256": "d4edec1020d6e205211a0451b0e58fa0fcce9ccad5ff6b39ef3a09f25ed27a8c"
+      "sha256": "4f468c43aab7fb4d4aba9ffb94236b9440e8725b6b8f3f41f7d47c3271e5f129",
+      "kind": "unchanged",
+      "sourceSha256": "4f468c43aab7fb4d4aba9ffb94236b9440e8725b6b8f3f41f7d47c3271e5f129"
     },
     {
       "source": "styles/tokens.css",
       "destination": "src/styles/tokens.css",
-      "sha256": "8ae375385021d626a7250c30bec1aef6541d398dd1bb82679c3c00de433c81b9"
+      "sha256": "edbc5ff77737c3a046806459732c9650098630a5d36c26f011f6031776d479fa",
+      "kind": "unchanged",
+      "sourceSha256": "edbc5ff77737c3a046806459732c9650098630a5d36c26f011f6031776d479fa"
     },
     {
       "source": "LICENSE",
       "destination": "LICENSE",
-      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "kind": "unchanged",
+      "sourceSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     {
       "source": "icons/arrow-right.svg",
       "destination": "public/icons/arrow-right.svg",
-      "sha256": "831f8c62075e5ef6680c304e5a57bbb6a24a17e654418931dad360a0a2eb3439"
+      "sha256": "3f557fdd24d5e3d26c68511a1324104cf9425ff0303288e100e5c9397d58da6a",
+      "kind": "unchanged",
+      "sourceSha256": "3f557fdd24d5e3d26c68511a1324104cf9425ff0303288e100e5c9397d58da6a"
     },
     {
       "source": "icons/calendar.svg",
       "destination": "public/icons/calendar.svg",
-      "sha256": "57c37d11fbe0e12facc8090a3c12f201df17cf690ce7294ad8aedef5d038d99c"
+      "sha256": "d640369d8c84cf8efa348b803bb4eed202c979c4f6120785886a08fe16aa2559",
+      "kind": "unchanged",
+      "sourceSha256": "d640369d8c84cf8efa348b803bb4eed202c979c4f6120785886a08fe16aa2559"
     },
     {
       "source": "icons/cart.svg",
       "destination": "public/icons/cart.svg",
-      "sha256": "bc257a0a4022bf66e37f160aedeb4ed1a5eed784444d96650b12fc6642293289"
+      "sha256": "e5060d48d62c49444fd51507626923fce46408760bafb22f340f343f1082b3d0",
+      "kind": "unchanged",
+      "sourceSha256": "e5060d48d62c49444fd51507626923fce46408760bafb22f340f343f1082b3d0"
     },
     {
       "source": "icons/check.svg",
       "destination": "public/icons/check.svg",
-      "sha256": "d3222abc54f862ef5d74552f0e3cc5820bdeef17498ff533d26662410b2c93b2"
+      "sha256": "330b97cd5f4862bdcf8ffd9faa2aa7e74a0c0de7a78ab0f19e0c3fa8a3d555ef",
+      "kind": "unchanged",
+      "sourceSha256": "330b97cd5f4862bdcf8ffd9faa2aa7e74a0c0de7a78ab0f19e0c3fa8a3d555ef"
     },
     {
       "source": "icons/chevron-down.svg",
       "destination": "public/icons/chevron-down.svg",
-      "sha256": "c6b62baccabf93c61fc76485063b27a6ff402efaeac834dec837b2a7404a83e5"
+      "sha256": "197fa79b777d0e08a13d82005615716e9219b2cca04c0beff78d49593816fea2",
+      "kind": "unchanged",
+      "sourceSha256": "197fa79b777d0e08a13d82005615716e9219b2cca04c0beff78d49593816fea2"
     },
     {
       "source": "icons/clock.svg",
       "destination": "public/icons/clock.svg",
-      "sha256": "b468bd8d0f2a5d675c4aeb6115d7379931c2516b191e045d22726593217b9dd0"
+      "sha256": "11ded3e2f21fe94c443837ce1b6abb6de98c8a5172b7c8177108179f0ceff4d7",
+      "kind": "unchanged",
+      "sourceSha256": "11ded3e2f21fe94c443837ce1b6abb6de98c8a5172b7c8177108179f0ceff4d7"
     },
     {
       "source": "icons/close.svg",
       "destination": "public/icons/close.svg",
-      "sha256": "f083ee0017dfa290279b20ccfea7111c7a758d81aee739a18f7b30ae502a952d"
+      "sha256": "5c2f5e7b332087bea1838a795c0eed1695333b9cbe5b917531151cff23579792",
+      "kind": "unchanged",
+      "sourceSha256": "5c2f5e7b332087bea1838a795c0eed1695333b9cbe5b917531151cff23579792"
     },
     {
       "source": "icons/copy.svg",
       "destination": "public/icons/copy.svg",
-      "sha256": "820a9832134be43775177a68e8bf815fc1d35203ce6db31756792c3de57c7a67"
+      "sha256": "5594a4c4f8bdbbee19f60befdff56aa362810687cb9a1dea2ee5432cb4cbd27f",
+      "kind": "unchanged",
+      "sourceSha256": "5594a4c4f8bdbbee19f60befdff56aa362810687cb9a1dea2ee5432cb4cbd27f"
     },
     {
       "source": "icons/credit-card.svg",
       "destination": "public/icons/credit-card.svg",
-      "sha256": "d70d550545024c80cb52e616b7863f37912214ff68527826a09f2df10f49d3ee"
+      "sha256": "ef376b2a699f7c45022446751d01a5193d9916228a5253d8ca24de98f59f8e99",
+      "kind": "unchanged",
+      "sourceSha256": "ef376b2a699f7c45022446751d01a5193d9916228a5253d8ca24de98f59f8e99"
     },
     {
       "source": "icons/edit.svg",
       "destination": "public/icons/edit.svg",
-      "sha256": "6b20775dbc967c004bb463422cee4738dc164b1ee770f9bdb55bea025584e128"
+      "sha256": "02bebd8d771260c1dcd865ecff5eda5bc9e89e2850daa532445c7c771ae1db6e",
+      "kind": "unchanged",
+      "sourceSha256": "02bebd8d771260c1dcd865ecff5eda5bc9e89e2850daa532445c7c771ae1db6e"
     },
     {
       "source": "icons/eye-off.svg",
       "destination": "public/icons/eye-off.svg",
-      "sha256": "0676532a8b772bd1499ef5e09a10c69fbfbf333936c5abd03020bb44788a442d"
+      "sha256": "978afecdeeba7dc8ede1514d362d6fa23c402cef242b4fbeecacccfee6067ed7",
+      "kind": "unchanged",
+      "sourceSha256": "978afecdeeba7dc8ede1514d362d6fa23c402cef242b4fbeecacccfee6067ed7"
     },
     {
       "source": "icons/eye.svg",
       "destination": "public/icons/eye.svg",
-      "sha256": "d1866d5ebf71bf59485cf2a758da5333a5b49e83d3b9395cba4608ca519d5f78"
+      "sha256": "90ec5f6fa3050e368c5c10305b70c7e1f5960b486ff96cefe2ea399d6feac9d3",
+      "kind": "unchanged",
+      "sourceSha256": "90ec5f6fa3050e368c5c10305b70c7e1f5960b486ff96cefe2ea399d6feac9d3"
     },
     {
       "source": "icons/heart.svg",
       "destination": "public/icons/heart.svg",
-      "sha256": "fd159a5a474cf9c7aa9d117027502743b097353a38b1936b1469f45d7d79ad2d"
+      "sha256": "f13b9fc9bc27041384c12b464a3f91fc376e8983fbcba92ef6b8413dc45d6e9f",
+      "kind": "unchanged",
+      "sourceSha256": "f13b9fc9bc27041384c12b464a3f91fc376e8983fbcba92ef6b8413dc45d6e9f"
     },
     {
       "source": "icons/laptop-dark.svg",
       "destination": "public/icons/laptop-dark.svg",
-      "sha256": "4eb588adcdc9182e292962239dde71b52ca616deba1b2066501b1b068910c324"
+      "sha256": "86e7dc879036c559a26dcdc1073b290a09192deb3af1667384ce4fa33e0eb180",
+      "kind": "unchanged",
+      "sourceSha256": "86e7dc879036c559a26dcdc1073b290a09192deb3af1667384ce4fa33e0eb180"
     },
     {
       "source": "icons/laptop-silver.svg",
       "destination": "public/icons/laptop-silver.svg",
-      "sha256": "d41c530e34084c827302e174b777b43f02a8ba81605a2cb1aacb1d2ea070a255"
+      "sha256": "8e1fbf42e0e9d6969fe99092863d1d5ab97ac08bbbe6f773cf130acda5e70c0f",
+      "kind": "unchanged",
+      "sourceSha256": "8e1fbf42e0e9d6969fe99092863d1d5ab97ac08bbbe6f773cf130acda5e70c0f"
     },
     {
       "source": "icons/laptop.svg",
       "destination": "public/icons/laptop.svg",
-      "sha256": "2a8b2bde4b6a64d5d0a9ecbd449911114b011077e68c5cc7d2ef3debef344102"
+      "sha256": "1468c14492f91532651c5d8548a39d645bbdab96467340e06edce02b80d6ecb9",
+      "kind": "unchanged",
+      "sourceSha256": "1468c14492f91532651c5d8548a39d645bbdab96467340e06edce02b80d6ecb9"
     },
     {
       "source": "icons/location.svg",
       "destination": "public/icons/location.svg",
-      "sha256": "1be5d150206c5f04cdb6a77824aff97042050b6c29425b1906ee88e7112b75ed"
+      "sha256": "fa70daf312dc8ea482dec58741df3fafe4615f10eb0880aa1bf72a7774105673",
+      "kind": "unchanged",
+      "sourceSha256": "fa70daf312dc8ea482dec58741df3fafe4615f10eb0880aa1bf72a7774105673"
     },
     {
       "source": "icons/lock.svg",
       "destination": "public/icons/lock.svg",
-      "sha256": "9294bbd36e7b51c29d6bcb7ceec761280cddebdfc45ef63a0594a1f77a73df8b"
+      "sha256": "20ecbed28fd1d6a888ab3e500a44537927e0153d96685e9a3ad71cc4b544470e",
+      "kind": "unchanged",
+      "sourceSha256": "20ecbed28fd1d6a888ab3e500a44537927e0153d96685e9a3ad71cc4b544470e"
     },
     {
       "source": "icons/logout.svg",
       "destination": "public/icons/logout.svg",
-      "sha256": "efabef1de4f424decea621ab7a03cfdc5b1c03adb915c30dd863167e3214df2c"
+      "sha256": "0f28cf23edd51c2b7c28efcbdf343c3dba142ddb0bd7fcc85ac9c39bdc6e0bb6",
+      "kind": "unchanged",
+      "sourceSha256": "0f28cf23edd51c2b7c28efcbdf343c3dba142ddb0bd7fcc85ac9c39bdc6e0bb6"
     },
     {
       "source": "icons/mail.svg",
       "destination": "public/icons/mail.svg",
-      "sha256": "065653669cc06f6d4847c49db0c149d4ab06a3a951ff44e93c41ade4773f2fbb"
+      "sha256": "5ca7555cfbcd693173cebfdc488afe8ebff67c688fb33c39064112876f562aff",
+      "kind": "unchanged",
+      "sourceSha256": "5ca7555cfbcd693173cebfdc488afe8ebff67c688fb33c39064112876f562aff"
     },
     {
       "source": "icons/package.svg",
       "destination": "public/icons/package.svg",
-      "sha256": "185054911d5647bceb7b59d5672f8b75de35186c2a347c8713b337a3263f5271"
+      "sha256": "9cadc7f5c702a5da7551b2fb691af01d32bfbc2068cec7b3fea12454b4b2769c",
+      "kind": "unchanged",
+      "sourceSha256": "9cadc7f5c702a5da7551b2fb691af01d32bfbc2068cec7b3fea12454b4b2769c"
     },
     {
       "source": "icons/search.svg",
       "destination": "public/icons/search.svg",
-      "sha256": "c74ff5827e4c06b85f028fab13a09588d50a5d69296552c8226a9b7c1c108304"
+      "sha256": "27333e706fc46dce76b7edc64d0bb76f088f26bb84bf6328ba64c4ff19729510",
+      "kind": "unchanged",
+      "sourceSha256": "27333e706fc46dce76b7edc64d0bb76f088f26bb84bf6328ba64c4ff19729510"
     },
     {
       "source": "icons/share.svg",
       "destination": "public/icons/share.svg",
-      "sha256": "e403dadca1f39e98044c476fc518cf684753813395057edaa4dd08cebb2f1fea"
+      "sha256": "1ad28767f0476f79bcc2421fec3bae0a4f38299a7fb6ca83b9514799963b095d",
+      "kind": "unchanged",
+      "sourceSha256": "1ad28767f0476f79bcc2421fec3bae0a4f38299a7fb6ca83b9514799963b095d"
     },
     {
       "source": "icons/store.svg",
       "destination": "public/icons/store.svg",
-      "sha256": "1d687296d6b0fc255f3a6eaf2e3d05bfdbb7e140eeec48cae0d9c280059fe54e"
+      "sha256": "d7beae3eb05647e04f5af4524b8bc61478793582ea8d779a44d0b9d54064239e",
+      "kind": "unchanged",
+      "sourceSha256": "d7beae3eb05647e04f5af4524b8bc61478793582ea8d779a44d0b9d54064239e"
     },
     {
       "source": "icons/trash.svg",
       "destination": "public/icons/trash.svg",
-      "sha256": "5cf7ea05cf1a973b99cade9fe1d63f5693088e355c2e606701395b56c3533068"
+      "sha256": "40ec25552ce0614110a3f155fb66b213b4b37def385ad63c9c2d391888488010",
+      "kind": "unchanged",
+      "sourceSha256": "40ec25552ce0614110a3f155fb66b213b4b37def385ad63c9c2d391888488010"
     },
     {
       "source": "icons/truck.svg",
       "destination": "public/icons/truck.svg",
-      "sha256": "7fdd8932538a2594875064d5aba22c27293ae4eef3e4aeca34e5edc8aff7fc89"
+      "sha256": "37b0acf244197be5e5eb96bc84b12e433dfdc3d81264ff6042a614a81c6cca06",
+      "kind": "unchanged",
+      "sourceSha256": "37b0acf244197be5e5eb96bc84b12e433dfdc3d81264ff6042a614a81c6cca06"
     },
     {
       "source": "icons/user.svg",
       "destination": "public/icons/user.svg",
-      "sha256": "e841bd27fd1ceea77b510cf72058d0e280cada41370d6a1cf572bd8fd526885e"
+      "sha256": "74039a8e4aaa54936435b807182787e6b7449a3386730705238e9d3eeb6efc5c",
+      "kind": "unchanged",
+      "sourceSha256": "74039a8e4aaa54936435b807182787e6b7449a3386730705238e9d3eeb6efc5c"
     },
     {
       "source": "icons/zap.svg",
       "destination": "public/icons/zap.svg",
-      "sha256": "df4065a87e17195a7d870310dff360e81327a5b5461f34ae7b4f962861784eeb"
+      "sha256": "a67abe0c6776b98f609ad2117cc4fc9a98a8bade6e88bcb1683cdec7cef60988",
+      "kind": "unchanged",
+      "sourceSha256": "a67abe0c6776b98f609ad2117cc4fc9a98a8bade6e88bcb1683cdec7cef60988"
     },
     {
       "source": "fonts/roboto-bold.woff2",
       "destination": "public/fonts/roboto-bold.woff2",
-      "sha256": "0f53e8b0a717ca4ce313eec62b90d41db62c2f4946259a65c93bf8e84c5b0c44"
+      "sha256": "0f53e8b0a717ca4ce313eec62b90d41db62c2f4946259a65c93bf8e84c5b0c44",
+      "kind": "unchanged",
+      "sourceSha256": "0f53e8b0a717ca4ce313eec62b90d41db62c2f4946259a65c93bf8e84c5b0c44"
     },
     {
       "source": "fonts/roboto-condensed-bold.woff2",
       "destination": "public/fonts/roboto-condensed-bold.woff2",
-      "sha256": "d4f912f1374a9019d4c71868af13ea4d93c0f17d6f1dc73d68e80a7461dec274"
+      "sha256": "d4f912f1374a9019d4c71868af13ea4d93c0f17d6f1dc73d68e80a7461dec274",
+      "kind": "unchanged",
+      "sourceSha256": "d4f912f1374a9019d4c71868af13ea4d93c0f17d6f1dc73d68e80a7461dec274"
     },
     {
       "source": "fonts/roboto-medium.woff2",
       "destination": "public/fonts/roboto-medium.woff2",
-      "sha256": "3310766b8f58538d07abded74a2babe1acbe1a3ee820d5b8c8265da666f4fb0c"
+      "sha256": "3310766b8f58538d07abded74a2babe1acbe1a3ee820d5b8c8265da666f4fb0c",
+      "kind": "unchanged",
+      "sourceSha256": "3310766b8f58538d07abded74a2babe1acbe1a3ee820d5b8c8265da666f4fb0c"
     },
     {
       "source": "fonts/roboto-regular.woff2",
       "destination": "public/fonts/roboto-regular.woff2",
-      "sha256": "796de064b8d80eba7ccacb8ba67d77fdbcdf4b385c844645d452c24537b3108f"
+      "sha256": "796de064b8d80eba7ccacb8ba67d77fdbcdf4b385c844645d452c24537b3108f",
+      "kind": "unchanged",
+      "sourceSha256": "796de064b8d80eba7ccacb8ba67d77fdbcdf4b385c844645d452c24537b3108f"
+    },
+    {
+      "source": "scripts/state/app-state.js",
+      "destination": "src/domain/state/app-state.js",
+      "kind": "adapted",
+      "sourceSha256": "1a638afcd979a36a2f6680c84ff291d3d070caee5b6e78e4c07df25050cc013e",
+      "sha256": "ba05264d35cba0af0a887fe250932bdc769789d02d2842d8c41ed55229085947",
+      "adaptation": "Injectable state factory with owned identity, Event Bus, catalogue adapters and currency preference; original commands and compatibility singleton exports retained."
+    },
+    {
+      "source": "scripts/config/product-source.js",
+      "destination": "src/domain/config/product-source.js",
+      "kind": "adapted",
+      "sourceSha256": "ffbacc34f6b054674723d269e60f1b44816eb762dc80757ca8ab05fa6365aaad",
+      "sha256": "fb91ed1df889b862ea332dc8441f3d3ccc0d9286d60eb6326cfacec1af7b425c",
+      "adaptation": "Read explicit owned document-source configuration rather than EDS metadata."
+    },
+    {
+      "source": "scripts/models/product-discovery.d.ts",
+      "destination": "src/domain/models/product-discovery.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "9f89bc7e556c582a50de8287b14d1c2ff60b95dc16da2fe3a970704e0b4e2ad6",
+      "sha256": "9f89bc7e556c582a50de8287b14d1c2ff60b95dc16da2fe3a970704e0b4e2ad6"
+    },
+    {
+      "source": "scripts/models/commerce.d.ts",
+      "destination": "src/domain/models/commerce.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "3c5914bc9242168a21871679964aa3cb61d564a2607484f85319442f0ce27611",
+      "sha256": "3c5914bc9242168a21871679964aa3cb61d564a2607484f85319442f0ce27611"
+    },
+    {
+      "source": "scripts/models/customer-http.d.ts",
+      "destination": "src/domain/models/customer-http.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "2e697b1451b2af0cdbe75b5023bbc5a58d6b7ae1d6ae601857f231bdff1d74cc",
+      "sha256": "2e697b1451b2af0cdbe75b5023bbc5a58d6b7ae1d6ae601857f231bdff1d74cc"
+    },
+    {
+      "source": "scripts/models/services.d.ts",
+      "destination": "src/domain/models/services.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "e0525031b1cd9859b8a3687f4c6336cc655381872be43b23c8d91b33006388d7",
+      "sha256": "e0525031b1cd9859b8a3687f4c6336cc655381872be43b23c8d91b33006388d7"
+    },
+    {
+      "source": "scripts/models/order.d.ts",
+      "destination": "src/domain/models/order.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "f30e1b2ff2219649d14d9e6b59da43583e6113b5fe2661590b992310b59be17b",
+      "sha256": "f30e1b2ff2219649d14d9e6b59da43583e6113b5fe2661590b992310b59be17b"
+    },
+    {
+      "source": "scripts/models/checkout.d.ts",
+      "destination": "src/domain/models/checkout.d.ts",
+      "kind": "adapted",
+      "sourceSha256": "bb66d3313e8f0d97473ab436b1274c0aff3fc8c6bdb90ed4224d9c34be4e8ffb",
+      "sha256": "dda8e41a153742e51433bf7f76da0c61a49a5db3e33e92b68c954dbf64959c27",
+      "adaptation": "Declare owned validated checkout schemas, captured customer access and cancellable location dependency instead of authored HTML discovery."
+    },
+    {
+      "source": "scripts/forms/loader.js",
+      "destination": "src/domain/forms/loader.js",
+      "kind": "unchanged",
+      "sourceSha256": "90f0c894f7df67ca50a185b269b8447a4a1e62e2e155d719d29150cc772ec573",
+      "sha256": "90f0c894f7df67ca50a185b269b8447a4a1e62e2e155d719d29150cc772ec573"
+    },
+    {
+      "source": "scripts/utils/configuration-loader.js",
+      "destination": "src/domain/utils/configuration-loader.js",
+      "kind": "unchanged",
+      "sourceSha256": "3f964f2ce63bba3557db38b44f1bb3cd6c66ad94593a796a8bea56f2686fe258",
+      "sha256": "3f964f2ce63bba3557db38b44f1bb3cd6c66ad94593a796a8bea56f2686fe258"
+    },
+    {
+      "source": "scripts/config/shipping-presentation.js",
+      "destination": "src/domain/config/shipping-presentation.js",
+      "kind": "unchanged",
+      "sourceSha256": "bc12eed54808884f6a4bfdd3732858ed15f4a879514dfa8b349189101d15f85d",
+      "sha256": "bc12eed54808884f6a4bfdd3732858ed15f4a879514dfa8b349189101d15f85d"
+    },
+    {
+      "source": "scripts/config/checkout.js",
+      "destination": "src/domain/config/checkout.js",
+      "kind": "unchanged",
+      "sourceSha256": "9eec26765855f3e55084d6287175951f46059cbcc79a40ae752780094afec2f6",
+      "sha256": "9eec26765855f3e55084d6287175951f46059cbcc79a40ae752780094afec2f6"
+    },
+    {
+      "source": "scripts/models/account.d.ts",
+      "destination": "src/domain/models/account.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "e434c237153407bd338f3aa4c4591648c67055f13d46893357267ecdd66ac947",
+      "sha256": "e434c237153407bd338f3aa4c4591648c67055f13d46893357267ecdd66ac947"
+    },
+    {
+      "source": "scripts/models/auth.d.ts",
+      "destination": "src/domain/models/auth.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "38b2c26d78f3bebc9fff9e343302eeb5c24a21d919613eadc0c28873d6537bd4",
+      "sha256": "38b2c26d78f3bebc9fff9e343302eeb5c24a21d919613eadc0c28873d6537bd4"
+    },
+    {
+      "source": "scripts/models/customer-payment.d.ts",
+      "destination": "src/domain/models/customer-payment.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "116c873ca0e79805009456cf46e4e2cb0843e90b3f76ba30be64d6428d7b59b4",
+      "sha256": "116c873ca0e79805009456cf46e4e2cb0843e90b3f76ba30be64d6428d7b59b4"
+    },
+    {
+      "source": "scripts/models/api.d.ts",
+      "destination": "src/domain/models/api.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "6e86aea25ae5b21ceceafe70063f0d52b4ab0726a4f80b7deed3b40d27123fbf",
+      "sha256": "6e86aea25ae5b21ceceafe70063f0d52b4ab0726a4f80b7deed3b40d27123fbf"
+    },
+    {
+      "source": "scripts/models/contact.d.ts",
+      "destination": "src/domain/models/contact.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "e6361a5cb56680be48ef254187c7441907d55f2ea5c309a34150414ead938b85",
+      "sha256": "e6361a5cb56680be48ef254187c7441907d55f2ea5c309a34150414ead938b85"
+    },
+    {
+      "source": "scripts/models/payment.d.ts",
+      "destination": "src/domain/models/payment.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "0a09fedc6d4f3fd2776108ea8a04fc8cb35ec75815d3e6cc9216284c2746cc87",
+      "sha256": "0a09fedc6d4f3fd2776108ea8a04fc8cb35ec75815d3e6cc9216284c2746cc87"
+    },
+    {
+      "source": "scripts/events/application-events.js",
+      "destination": "src/domain/events/application-events.js",
+      "kind": "unchanged",
+      "sourceSha256": "d2296d2cd6559956199752c3aa01afa2932406e5e005fa23c9ac401cd328784b",
+      "sha256": "d2296d2cd6559956199752c3aa01afa2932406e5e005fa23c9ac401cd328784b"
+    },
+    {
+      "source": "scripts/config/auth.js",
+      "destination": "src/domain/config/auth.js",
+      "kind": "unchanged",
+      "sourceSha256": "6b6fee22ced9037d2365aa124e4f2f6ea9f0dd039e5f191614cddfd91d455311",
+      "sha256": "6b6fee22ced9037d2365aa124e4f2f6ea9f0dd039e5f191614cddfd91d455311"
+    },
+    {
+      "source": "scripts/config/customer-http.js",
+      "destination": "src/domain/config/customer-http.js",
+      "kind": "adapted",
+      "sourceSha256": "30585568bd89c1b724831384bf4b873c75caecad0dc262a46951c4e2efd92680",
+      "sha256": "708ba2651207dfaf49a5261b23363555901a3cad48ea6c67a8bb8bdea837335c",
+      "adaptation": "Approve only localhost:4191 with the existing localhost:3003 synthetic API; hosted transport remains disabled."
+    },
+    {
+      "source": "scripts/config/returns.js",
+      "destination": "src/domain/config/returns.js",
+      "kind": "unchanged",
+      "sourceSha256": "82dacabe1740d037122b6f2aa1dcd492172bcdefce5dfc261d1b184c54659271",
+      "sha256": "82dacabe1740d037122b6f2aa1dcd492172bcdefce5dfc261d1b184c54659271"
+    },
+    {
+      "source": "scripts/forms/customer-details-validation.js",
+      "destination": "src/domain/forms/customer-details-validation.js",
+      "kind": "unchanged",
+      "sourceSha256": "152f297ae6646a2858347c42405ff7f5faa6e4e86165d23794bce9ce46e682d2",
+      "sha256": "152f297ae6646a2858347c42405ff7f5faa6e4e86165d23794bce9ce46e682d2"
+    },
+    {
+      "source": "scripts/config/customer-details.js",
+      "destination": "src/domain/config/customer-details.js",
+      "kind": "unchanged",
+      "sourceSha256": "0628a09e999c59f082d95dda5b64add5c16d0ed9c2553ce359bf07a8d7bd1c15",
+      "sha256": "0628a09e999c59f082d95dda5b64add5c16d0ed9c2553ce359bf07a8d7bd1c15"
+    },
+    {
+      "source": "scripts/config/account.js",
+      "destination": "src/domain/config/account.js",
+      "kind": "unchanged",
+      "sourceSha256": "4bb120152abbbf48e58a505fb7e5005c8568aeb1011644a7f5082c226720edbe",
+      "sha256": "4bb120152abbbf48e58a505fb7e5005c8568aeb1011644a7f5082c226720edbe"
+    },
+    {
+      "source": "scripts/config/countries.js",
+      "destination": "src/domain/config/countries.js",
+      "kind": "unchanged",
+      "sourceSha256": "8f65cf2ebf90c236ec15e1ec42e988acfb4ab4f4db7a019a7681fc3423093afc",
+      "sha256": "8f65cf2ebf90c236ec15e1ec42e988acfb4ab4f4db7a019a7681fc3423093afc"
+    },
+    {
+      "source": "scripts/models/returns.d.ts",
+      "destination": "src/domain/models/returns.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "2b399954e41977ec1dabd558c9c386b2e98f4fe954ef87f2b172a5d58302647a",
+      "sha256": "2b399954e41977ec1dabd558c9c386b2e98f4fe954ef87f2b172a5d58302647a"
+    },
+    {
+      "source": "scripts/events/application-events.types.d.ts",
+      "destination": "src/domain/events/application-events.types.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "b9b7882218b2b40d8498530b18d50b3007a272b8eec1a86425e6031738263bff",
+      "sha256": "b9b7882218b2b40d8498530b18d50b3007a272b8eec1a86425e6031738263bff"
+    },
+    {
+      "source": "scripts/config/currency.js",
+      "destination": "src/domain/config/currency.js",
+      "kind": "unchanged",
+      "sourceSha256": "45f3a908a945c9477e233e87b9a0d5dcade56abe376bf97b42104e6cf2380516",
+      "sha256": "45f3a908a945c9477e233e87b9a0d5dcade56abe376bf97b42104e6cf2380516"
+    },
+    {
+      "source": "scripts/services/currency-preference-service.js",
+      "destination": "src/domain/services/currency-preference-service.js",
+      "kind": "adapted",
+      "sourceSha256": "0a5c7d3db6707b30f62a27d43711240d10cddaa894504a1d0118f2efe0002b01",
+      "sha256": "d5f028b2435462ea5e10c2acf252ca845eb40c7149dfaeded2eb244269d078fa",
+      "adaptation": "Read the owned INR default rather than document metadata."
+    },
+    {
+      "source": "scripts/services/commerce-persistence-service.js",
+      "destination": "src/domain/services/commerce-persistence-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "4c4b51db04f06080f88c8d49bea181f4c57877bb9eb905c67e20da05c2b73a3f",
+      "sha256": "4c4b51db04f06080f88c8d49bea181f4c57877bb9eb905c67e20da05c2b73a3f"
+    },
+    {
+      "source": "scripts/services/product-service-resolver.js",
+      "destination": "src/domain/services/product-service-resolver.js",
+      "kind": "adapted",
+      "sourceSha256": "de76dcf3646a987f2fc0153b01cfffb722c3f15936f99e4394d8b35f892c7a24",
+      "sha256": "9c0e941fe01dc483164b4dd20d70d08a252dbb6693c93c8118eea42a7c2aae0e",
+      "adaptation": "Allow explicit catalogue adapter injection while retaining source validation and default adapters."
+    },
+    {
+      "source": "scripts/services/local-product-adapter.js",
+      "destination": "src/domain/services/local-product-adapter.js",
+      "kind": "unchanged",
+      "sourceSha256": "ed7d2a9d76e24d6be2927bbc291ff03c5cee219dfbb3f23b87dd50f3bc83f045",
+      "sha256": "ed7d2a9d76e24d6be2927bbc291ff03c5cee219dfbb3f23b87dd50f3bc83f045"
+    },
+    {
+      "source": "scripts/services/dummyjson-product-service.js",
+      "destination": "src/domain/services/dummyjson-product-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "51dfef540781f64ee1e2b5696297ede8693be7bbb51ef2195dd7403c64e7865d",
+      "sha256": "51dfef540781f64ee1e2b5696297ede8693be7bbb51ef2195dd7403c64e7865d"
+    },
+    {
+      "source": "scripts/config/product-discovery.js",
+      "destination": "src/domain/config/product-discovery.js",
+      "kind": "unchanged",
+      "sourceSha256": "79069dd4dcedde8793966cd5ab65c7de62d1d887f6bb0ace896d1fbd25852bd8",
+      "sha256": "79069dd4dcedde8793966cd5ab65c7de62d1d887f6bb0ace896d1fbd25852bd8"
+    },
+    {
+      "source": "scripts/config/product-enrichment.js",
+      "destination": "src/domain/config/product-enrichment.js",
+      "kind": "unchanged",
+      "sourceSha256": "bf623145b1784b308257699515c99b1089b72362006966caee049d864d3fe458",
+      "sha256": "bf623145b1784b308257699515c99b1089b72362006966caee049d864d3fe458"
+    },
+    {
+      "source": "scripts/selectors/cart-selectors.js",
+      "destination": "src/domain/selectors/cart-selectors.js",
+      "kind": "unchanged",
+      "sourceSha256": "b49932aa93a39a166d6ffbb38b7f0f69cd2aa9453d9d5887a385d951bd909ca6",
+      "sha256": "b49932aa93a39a166d6ffbb38b7f0f69cd2aa9453d9d5887a385d951bd909ca6"
+    },
+    {
+      "source": "scripts/selectors/commerce-selectors.js",
+      "destination": "src/domain/selectors/commerce-selectors.js",
+      "kind": "unchanged",
+      "sourceSha256": "39a3642177ce58117de417676d998dc24adb13bd73d23a6c5e135cddf5f3f1e5",
+      "sha256": "39a3642177ce58117de417676d998dc24adb13bd73d23a6c5e135cddf5f3f1e5"
+    },
+    {
+      "source": "scripts/config/payment.js",
+      "destination": "src/domain/config/payment.js",
+      "kind": "adapted",
+      "sourceSha256": "f20fa9b4e3329d916e7fd3685e55140c221f604a2eae59eb95561af695b3c62d",
+      "sha256": "ebac2381a56d49cdeccb7ed894e4eaecff960eea09f80a926e2752311cfaca57",
+      "adaptation": "Require account-cart payments independently of the disabled-by-default customer API lifecycle."
+    },
+    {
+      "source": "scripts/config/commerce.js",
+      "destination": "src/domain/config/commerce.js",
+      "kind": "unchanged",
+      "sourceSha256": "251fbbd87a9dd714b6e2de79a64c75de7fba05dfe03e0f52bb4a557490099cb5",
+      "sha256": "251fbbd87a9dd714b6e2de79a64c75de7fba05dfe03e0f52bb4a557490099cb5"
+    },
+    {
+      "source": "scripts/state/internal/payment-commands.js",
+      "destination": "src/domain/state/internal/payment-commands.js",
+      "kind": "unchanged",
+      "sourceSha256": "c2883dec1611c1624ee3b504e0972a9ea20c3e7ee1bbaa28cfc05f7b42ff4f74",
+      "sha256": "c2883dec1611c1624ee3b504e0972a9ea20c3e7ee1bbaa28cfc05f7b42ff4f74"
+    },
+    {
+      "source": "scripts/services/payment-service.js",
+      "destination": "src/domain/services/payment-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "9f5a4f1ec5d8004654470e3c0b98e4d8a4ccf2575f90fff81194bb13725e6ad6",
+      "sha256": "9f5a4f1ec5d8004654470e3c0b98e4d8a4ccf2575f90fff81194bb13725e6ad6"
+    },
+    {
+      "source": "scripts/config/coupons.js",
+      "destination": "src/domain/config/coupons.js",
+      "kind": "unchanged",
+      "sourceSha256": "69b36e439dc6b514245c5563589c0e883696b0cb2be017a8b25a53cd1f931c37",
+      "sha256": "69b36e439dc6b514245c5563589c0e883696b0cb2be017a8b25a53cd1f931c37"
+    },
+    {
+      "source": "scripts/services/customer-http-service.js",
+      "destination": "src/domain/services/customer-http-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "01a3a6e00f10d98f8697feb970a79cf381d9babab94fdf5b4642f64625c71702",
+      "sha256": "01a3a6e00f10d98f8697feb970a79cf381d9babab94fdf5b4642f64625c71702"
+    },
+    {
+      "source": "scripts/config/orders.js",
+      "destination": "src/domain/config/orders.js",
+      "kind": "unchanged",
+      "sourceSha256": "284b95540fc08fd68322acf4922193d6b682fd326f839a06abaad7699853194d",
+      "sha256": "284b95540fc08fd68322acf4922193d6b682fd326f839a06abaad7699853194d"
+    },
+    {
+      "source": "scripts/models/order-history.d.ts",
+      "destination": "src/domain/models/order-history.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "67c730d52ff30b083ca191ccddc5799102915d11cd72a49eb83d5448c673fcd0",
+      "sha256": "67c730d52ff30b083ca191ccddc5799102915d11cd72a49eb83d5448c673fcd0"
+    },
+    {
+      "source": "scripts/services/account-service.js",
+      "destination": "src/domain/services/account-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "8f4070467ad11d694fba533460e92f55542b49550f13533a9d451e0c7015678c",
+      "sha256": "8f4070467ad11d694fba533460e92f55542b49550f13533a9d451e0c7015678c"
+    },
+    {
+      "source": "scripts/state/auth-state.js",
+      "destination": "src/domain/state/auth-state.js",
+      "kind": "unchanged",
+      "sourceSha256": "e8ffadf12d2bc758aa6dd361f808f63196d8140f404bb413af419e67117babf4",
+      "sha256": "e8ffadf12d2bc758aa6dd361f808f63196d8140f404bb413af419e67117babf4"
+    },
+    {
+      "source": "scripts/state/internal/checkout-details-commands.js",
+      "destination": "src/domain/state/internal/checkout-details-commands.js",
+      "kind": "adapted",
+      "sourceSha256": "26c4035822b91677182bf203fa42b5bc58c31bb9aa0af7de4ba74a01f02a56de",
+      "sha256": "de07e78644f309082f5df1089d033eb0da113da943d13a739b48e75d227520a3",
+      "adaptation": "Explicit disposal releases schema capabilities, expiry timer and draft access without deleting persisted owner-scoped drafts."
+    },
+    {
+      "source": "scripts/services/checkout-draft-service.js",
+      "destination": "src/domain/services/checkout-draft-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "c60f69c4a0d11f5bfeb827efdb4e52f0aba2bce6612fc14726acbaa77fbeac20",
+      "sha256": "c60f69c4a0d11f5bfeb827efdb4e52f0aba2bce6612fc14726acbaa77fbeac20"
+    },
+    {
+      "source": "scripts/checkout/contact.js",
+      "destination": "src/domain/checkout/contact.js",
+      "kind": "unchanged",
+      "sourceSha256": "04f8390e1c9acf9f3a15779852d6ce92042e12b0b2cdbdfb18e9cb0459e3e8fd",
+      "sha256": "04f8390e1c9acf9f3a15779852d6ce92042e12b0b2cdbdfb18e9cb0459e3e8fd"
+    },
+    {
+      "source": "scripts/checkout/field-policy.js",
+      "destination": "src/domain/checkout/field-policy.js",
+      "kind": "unchanged",
+      "sourceSha256": "85248f6ee21d6f52121ba44a0a0516e93e8089d4f3ac7631a29d581d5c0d85a9",
+      "sha256": "85248f6ee21d6f52121ba44a0a0516e93e8089d4f3ac7631a29d581d5c0d85a9"
+    },
+    {
+      "source": "scripts/services/location-service.js",
+      "destination": "src/domain/services/location-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "a303eba716431049a6f53ab5e60bd7b4ef61c7afd67795e23563e8e21e654d90",
+      "sha256": "a303eba716431049a6f53ab5e60bd7b4ef61c7afd67795e23563e8e21e654d90"
+    },
+    {
+      "source": "scripts/checkout/address.js",
+      "destination": "src/domain/checkout/address.js",
+      "kind": "unchanged",
+      "sourceSha256": "a233dd8a59b77b33c7cf5931e7b7db042018f86b86644d465641f8174b44c40a",
+      "sha256": "a233dd8a59b77b33c7cf5931e7b7db042018f86b86644d465641f8174b44c40a"
+    },
+    {
+      "source": "scripts/forms/runtime.js",
+      "destination": "src/domain/forms/runtime.js",
+      "kind": "unchanged",
+      "sourceSha256": "07f6856b8d27684a1c633dab3c25dfaf5241829449f34b87ada5447f330a4998",
+      "sha256": "07f6856b8d27684a1c633dab3c25dfaf5241829449f34b87ada5447f330a4998"
+    },
+    {
+      "source": "scripts/config/address-geography.js",
+      "destination": "src/domain/config/address-geography.js",
+      "kind": "unchanged",
+      "sourceSha256": "d3bcf28dda2e39f390bd6aab9551c863a345abe71832ca03a87d50b2f0a90653",
+      "sha256": "d3bcf28dda2e39f390bd6aab9551c863a345abe71832ca03a87d50b2f0a90653"
+    },
+    {
+      "source": "scripts/state/internal/checkout-preferences-commands.js",
+      "destination": "src/domain/state/internal/checkout-preferences-commands.js",
+      "kind": "unchanged",
+      "sourceSha256": "539f83a8a533b1574faaf34d5a2ad804c8accc2acd72446649301f94a705de5a",
+      "sha256": "539f83a8a533b1574faaf34d5a2ad804c8accc2acd72446649301f94a705de5a"
+    },
+    {
+      "source": "scripts/services/checkout-persistence-service.js",
+      "destination": "src/domain/services/checkout-persistence-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "5980850d5bd5557c67bc212e60b9c4096c3de2825ef21d5b23535b452dc7907c",
+      "sha256": "5980850d5bd5557c67bc212e60b9c4096c3de2825ef21d5b23535b452dc7907c"
+    },
+    {
+      "source": "scripts/services/coupon-service.js",
+      "destination": "src/domain/services/coupon-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "a35584da01dcc7c3fc4937093716074e1517ef243f8b5fbe6f76c571bb848dc3",
+      "sha256": "a35584da01dcc7c3fc4937093716074e1517ef243f8b5fbe6f76c571bb848dc3"
+    },
+    {
+      "source": "scripts/selectors/order-selectors.js",
+      "destination": "src/domain/selectors/order-selectors.js",
+      "kind": "unchanged",
+      "sourceSha256": "00e24f6afc871882ea4a8a8779c7a3907ef83f388e720a487672a258ffa87c66",
+      "sha256": "00e24f6afc871882ea4a8a8779c7a3907ef83f388e720a487672a258ffa87c66"
+    },
+    {
+      "source": "scripts/state/internal/commerce-commands.js",
+      "destination": "src/domain/state/internal/commerce-commands.js",
+      "kind": "unchanged",
+      "sourceSha256": "3355e87b6cff5de7d1f607b4a4bfd8850ce3ad70969d14f716d408f9ff83ee11",
+      "sha256": "3355e87b6cff5de7d1f607b4a4bfd8850ce3ad70969d14f716d408f9ff83ee11"
+    },
+    {
+      "source": "scripts/services/commerce-validation.js",
+      "destination": "src/domain/services/commerce-validation.js",
+      "kind": "unchanged",
+      "sourceSha256": "53b44088c8f658cdbbcee03a033111ae6f5afd7fff9905eb6c5e73f6461fcb3b",
+      "sha256": "53b44088c8f658cdbbcee03a033111ae6f5afd7fff9905eb6c5e73f6461fcb3b"
+    },
+    {
+      "source": "scripts/services/commerce-service.js",
+      "destination": "src/domain/services/commerce-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "bc2ebdf247cd40af252440c2979cd278f21ce98e79b9c110a6fa530121108ce1",
+      "sha256": "bc2ebdf247cd40af252440c2979cd278f21ce98e79b9c110a6fa530121108ce1"
+    },
+    {
+      "source": "scripts/state/account-state.js",
+      "destination": "src/domain/state/account-state.js",
+      "kind": "unchanged",
+      "sourceSha256": "45aaf86e38c9b385109f27e0088860bc91eed33aad873f22e4996ae0d69ce14f",
+      "sha256": "45aaf86e38c9b385109f27e0088860bc91eed33aad873f22e4996ae0d69ce14f"
+    },
+    {
+      "source": "scripts/controllers/auth-controller.js",
+      "destination": "src/domain/controllers/auth-controller.js",
+      "kind": "adapted",
+      "sourceSha256": "6a4697fd614ebeb6ed11651c81b2440ac548a0397433666354ac9853a8e78cb3",
+      "sha256": "779f736954e2e80ea6342ed0d71641b3bef4db14818f3d531736f750a684ea51",
+      "adaptation": "Inject the application-owned Event Bus instead of requiring its default singleton."
+    },
+    {
+      "source": "scripts/services/auth-service.js",
+      "destination": "src/domain/services/auth-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "730279f080bceca14af8ba36c93fca256a6ce26f98930d3b7745d51eab272b30",
+      "sha256": "730279f080bceca14af8ba36c93fca256a6ce26f98930d3b7745d51eab272b30"
+    },
+    {
+      "source": "scripts/controllers/account-controller.js",
+      "destination": "src/domain/controllers/account-controller.js",
+      "kind": "unchanged",
+      "sourceSha256": "6b6b81e61c02492084df5eab747aad60acc9485d6bb084e65c0f98eb89ee2cfd",
+      "sha256": "6b6b81e61c02492084df5eab747aad60acc9485d6bb084e65c0f98eb89ee2cfd"
+    },
+    {
+      "source": "scripts/controllers/commerce-controller.js",
+      "destination": "src/domain/controllers/commerce-controller.js",
+      "kind": "unchanged",
+      "sourceSha256": "01477f72e8d4cf65f46c1099e20f78aa4752ebac5068b5bc029a8cee825ed4e9",
+      "sha256": "01477f72e8d4cf65f46c1099e20f78aa4752ebac5068b5bc029a8cee825ed4e9"
+    },
+    {
+      "source": "scripts/services/commerce-coordination-service.js",
+      "destination": "src/domain/services/commerce-coordination-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "d31b72c85872a788405fed69314c2f1b3c868ce4e9f5baa148c3cbe44096f764",
+      "sha256": "d31b72c85872a788405fed69314c2f1b3c868ce4e9f5baa148c3cbe44096f764"
+    },
+    {
+      "source": "scripts/services/commerce-recovery-service.js",
+      "destination": "src/domain/services/commerce-recovery-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "25f78239d44887a48f4e474939953a6bd9c8407f418aedd749be7b56ee8acaf9",
+      "sha256": "25f78239d44887a48f4e474939953a6bd9c8407f418aedd749be7b56ee8acaf9"
+    },
+    {
+      "source": "scripts/services/commerce-recovery-validation.js",
+      "destination": "src/domain/services/commerce-recovery-validation.js",
+      "kind": "unchanged",
+      "sourceSha256": "21e781547ffade2475729a41a33eb752a0f4d2de78e4742d3d8d508a8ab049a7",
+      "sha256": "21e781547ffade2475729a41a33eb752a0f4d2de78e4742d3d8d508a8ab049a7"
+    },
+    {
+      "source": "scripts/controllers/internal/commerce-operation-recovery.js",
+      "destination": "src/domain/controllers/internal/commerce-operation-recovery.js",
+      "kind": "unchanged",
+      "sourceSha256": "b61627af4291a61e06211611b9cdb9ebdbd074b42c15124fb461b7e889d5e37d",
+      "sha256": "b61627af4291a61e06211611b9cdb9ebdbd074b42c15124fb461b7e889d5e37d"
+    },
+    {
+      "source": "scripts/controllers/internal/commerce-consumer-commands.js",
+      "destination": "src/domain/controllers/internal/commerce-consumer-commands.js",
+      "kind": "unchanged",
+      "sourceSha256": "f9d881f6d3647b3de93d78826b65c338c69c750a5f7b23e1ca4148ec16352e4e",
+      "sha256": "f9d881f6d3647b3de93d78826b65c338c69c750a5f7b23e1ca4148ec16352e4e"
+    },
+    {
+      "source": "scripts/controllers/commerce-lifecycle.js",
+      "destination": "src/domain/controllers/commerce-lifecycle.js",
+      "kind": "adapted",
+      "sourceSha256": "b60f1372d7d1d3f239362bc90ecca39ecbe17a058d75ef9db9d80ddbb987697a",
+      "sha256": "408d40a9dc05ab81b1b8b3cc9f859b01b1f0bab150fe128096e8b940ef533fb9",
+      "adaptation": "JSDoc accepts the factory command surface without requiring the factory function itself."
+    },
+    {
+      "source": "scripts/services/product-pricing-service.js",
+      "destination": "src/domain/services/product-pricing-service.js",
+      "kind": "adapted",
+      "sourceSha256": "fe8164ee0aebd20dbd37755fd6a7bce70dcba80beb8a42dd33f0cc95e02f8aa2",
+      "sha256": "9a975580c1d11a3af1777bad36f98387cc6bc39025933df66708ed05a9eda911",
+      "adaptation": "Remove the EDS/document-scoped singleton assembly; preserve injectable shared pricing calculations."
+    },
+    {
+      "source": "scripts/config/product-currency.js",
+      "destination": "src/domain/config/product-currency.js",
+      "kind": "adapted",
+      "sourceSha256": "664ab6b0470c18b69e50afcd1b64ff3f0de32987d4e9dcd40fcdc52b3c38dafa",
+      "sha256": "f0ef77ba7422eda6f1077f31f79d58ef0a399c7a41f87007768f27e84871b20b",
+      "adaptation": "Use validated owned currency authority instead of fetching homepage authored HTML."
+    },
+    {
+      "source": "scripts/services/currency-service.js",
+      "destination": "src/domain/services/currency-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "a3163f6b7c7b4356acbab311df9ce4afab17b87624bc7630bf5d4a974c712df5",
+      "sha256": "a3163f6b7c7b4356acbab311df9ce4afab17b87624bc7630bf5d4a974c712df5"
+    },
+    {
+      "source": "scripts/services/currency-rate-cache.js",
+      "destination": "src/domain/services/currency-rate-cache.js",
+      "kind": "unchanged",
+      "sourceSha256": "01c096d72d9f8a0ef4c6ec6b9e6ec3e27e3e08be4c2a49d309b15979690e1dfa",
+      "sha256": "01c096d72d9f8a0ef4c6ec6b9e6ec3e27e3e08be4c2a49d309b15979690e1dfa"
+    },
+    {
+      "source": "scripts/services/frankfurter-rate-provider.js",
+      "destination": "src/domain/services/frankfurter-rate-provider.js",
+      "kind": "unchanged",
+      "sourceSha256": "465a05227e6fb3bd6d53bb24b3d1e3ff9a8d4fb407ae9c308cc4d8da3333941d",
+      "sha256": "465a05227e6fb3bd6d53bb24b3d1e3ff9a8d4fb407ae9c308cc4d8da3333941d"
+    },
+    {
+      "source": "scripts/selectors/product-selectors.js",
+      "destination": "src/domain/selectors/product-selectors.js",
+      "kind": "unchanged",
+      "sourceSha256": "d8163f8417f715a5076c0d511b2e3214fee0276ddad7b6872880143ae3a23761",
+      "sha256": "d8163f8417f715a5076c0d511b2e3214fee0276ddad7b6872880143ae3a23761"
+    },
+    {
+      "source": "scripts/utils/product-navigation.js",
+      "destination": "src/domain/utils/product-navigation.js",
+      "kind": "unchanged",
+      "sourceSha256": "ace0a9f3a739739ebd9fdea37dfb1193a78f6013e70b52665a2b2a7168538623",
+      "sha256": "ace0a9f3a739739ebd9fdea37dfb1193a78f6013e70b52665a2b2a7168538623"
+    },
+    {
+      "source": "scripts/models/product-detail.d.ts",
+      "destination": "src/domain/models/product-detail.d.ts",
+      "kind": "unchanged",
+      "sourceSha256": "cab4d4d590505bb41891653502165136edda9a833f609594876ff8cd99a3260b",
+      "sha256": "cab4d4d590505bb41891653502165136edda9a833f609594876ff8cd99a3260b"
+    },
+    {
+      "source": "scripts/utils/auth-navigation.js",
+      "destination": "src/domain/utils/auth-navigation.js",
+      "kind": "unchanged",
+      "sourceSha256": "18fe56ad836c673826bd8473264d5ad98d54bceffd6ce5b3c1f0efd634d41a82",
+      "sha256": "18fe56ad836c673826bd8473264d5ad98d54bceffd6ce5b3c1f0efd634d41a82"
+    },
+    {
+      "source": "scripts/config/auth-forms.js",
+      "destination": "src/domain/config/auth-forms.js",
+      "kind": "unchanged",
+      "sourceSha256": "209b872125f7cefea09c368e68930026d73102f0bc5ae44c98408e96a4eb3df8",
+      "sha256": "209b872125f7cefea09c368e68930026d73102f0bc5ae44c98408e96a4eb3df8"
+    },
+    {
+      "source": "scripts/config/access-policy.js",
+      "destination": "src/domain/config/access-policy.js",
+      "kind": "unchanged",
+      "sourceSha256": "df8d223fef50ba713f4e6431700ebf7c7f9ff7003103eb02f3fd0ccfcdf43f53",
+      "sha256": "df8d223fef50ba713f4e6431700ebf7c7f9ff7003103eb02f3fd0ccfcdf43f53"
+    },
+    {
+      "source": "scripts/models/navigation.d.ts",
+      "destination": "src/domain/models/navigation.d.ts",
+      "kind": "adapted",
+      "sourceSha256": "5ded6189be8603aa6cef16c2c76637b1049880641e90740a99048b4a7a963179",
+      "sha256": "223d0e0ccb11460e3293af3bb7da8f043458711b4623c55f15766505ee133663",
+      "adaptation": "Declare injected source metadata and Router location update contract."
+    },
+    {
+      "source": "scripts/config/account-navigation.js",
+      "destination": "src/domain/config/account-navigation.js",
+      "kind": "unchanged",
+      "sourceSha256": "1f45906104d05f5a6ba501ea2aba8f326da7cb9febc4a68043ff843e4b5d2dc5",
+      "sha256": "1f45906104d05f5a6ba501ea2aba8f326da7cb9febc4a68043ff843e4b5d2dc5"
+    },
+    {
+      "source": "scripts/checkout/validation.js",
+      "destination": "src/domain/checkout/validation.js",
+      "kind": "unchanged",
+      "sourceSha256": "7f1c007056ee2a0c885e3a36a8e2a19e5626645ea1a569a0d5a68cbdd883ba48",
+      "sha256": "7f1c007056ee2a0c885e3a36a8e2a19e5626645ea1a569a0d5a68cbdd883ba48"
+    },
+    {
+      "source": "scripts/checkout/fulfillment.js",
+      "destination": "src/domain/checkout/fulfillment.js",
+      "kind": "unchanged",
+      "sourceSha256": "ceb36d68ca78703f74515432bf40d3d0f5cfcbb0721b408da32dfda8a3b530e1",
+      "sha256": "ceb36d68ca78703f74515432bf40d3d0f5cfcbb0721b408da32dfda8a3b530e1"
+    },
+    {
+      "source": "scripts/checkout/payment-entry.js",
+      "destination": "src/domain/checkout/payment-entry.js",
+      "kind": "adapted",
+      "sourceSha256": "3ec583ca63a63837bddf9b2c803c1154205a730bf0f2ddef9f6c844c8a348c4f",
+      "sha256": "a104cafe2993e1dd43223cd03eac66513f92a527a522596a299fcd883f83bb54",
+      "adaptation": "Replace checkout HTML discovery with owned shared schemas, current customer capabilities, coalesced initialization, cancellation and explicit disposal."
+    },
+    {
+      "source": "scripts/checkout/payment-workflow.js",
+      "destination": "src/domain/checkout/payment-workflow.js",
+      "kind": "unchanged",
+      "sourceSha256": "b7017b29f673791a1cc30a01bd30bcda0b4dead1a199459054b7e1ec65502ae3",
+      "sha256": "b7017b29f673791a1cc30a01bd30bcda0b4dead1a199459054b7e1ec65502ae3"
+    },
+    {
+      "source": "scripts/services/payment-recovery-service.js",
+      "destination": "src/domain/services/payment-recovery-service.js",
+      "kind": "unchanged",
+      "sourceSha256": "7e26c3020878f7030971bd01a33a47d374ab6256d3470c5b1a4f8b320b4dba8c",
+      "sha256": "7e26c3020878f7030971bd01a33a47d374ab6256d3470c5b1a4f8b320b4dba8c"
+    },
+    {
+      "source": "scripts/reset-token-bootstrap.js",
+      "destination": "src/domain/reset-token-bootstrap.js",
+      "kind": "unchanged",
+      "sourceSha256": "4d9ca785476a8921768dfaa538ac6be7f873fd43fc34d4a688b94f74b834dd5d",
+      "sha256": "4d9ca785476a8921768dfaa538ac6be7f873fd43fc34d4a688b94f74b834dd5d"
+    },
+    {
+      "source": "data/product-enrichment.json",
+      "destination": "src/data/product-enrichment.json",
+      "kind": "unchanged",
+      "sourceSha256": "eb502ce2f9089e0623c1155ad1f756ff5b938740f38189ac529bf32dbbd28efb",
+      "sha256": "eb502ce2f9089e0623c1155ad1f756ff5b938740f38189ac529bf32dbbd28efb"
+    },
+    {
+      "source": "data/coupons.json",
+      "destination": "src/data/coupons.json",
+      "kind": "unchanged",
+      "sourceSha256": "b2ef40929c05de2d2fb78cc8cc345f434bf3519aa0a1c78604950efc74472317",
+      "sha256": "b2ef40929c05de2d2fb78cc8cc345f434bf3519aa0a1c78604950efc74472317"
+    },
+    {
+      "source": "test/fixtures/forms-da-contact.json",
+      "destination": "src/data/configuration/forms-da-contact.json",
+      "kind": "unchanged",
+      "sourceSha256": "b5cb58e422605f16b41fd0015ce0bdf34d8b9122374c7e0dbdcc42d5801f3fd9",
+      "sha256": "b5cb58e422605f16b41fd0015ce0bdf34d8b9122374c7e0dbdcc42d5801f3fd9"
+    },
+    {
+      "source": "test/fixtures/forms-da-address.json",
+      "destination": "src/data/configuration/forms-da-address.json",
+      "kind": "unchanged",
+      "sourceSha256": "35abc62204f0dad1f3b2a784d9ba0b5585323f63587a22825597c4d0fbf96335",
+      "sha256": "35abc62204f0dad1f3b2a784d9ba0b5585323f63587a22825597c4d0fbf96335"
+    },
+    {
+      "source": "test/fixtures/shipping-da-presentation.json",
+      "destination": "src/data/configuration/shipping-da-presentation.json",
+      "kind": "unchanged",
+      "sourceSha256": "cd13e71ffcbce1714ef5da936bb7d800b77d2957da5f4b13380f67090eb15177",
+      "sha256": "cd13e71ffcbce1714ef5da936bb7d800b77d2957da5f4b13380f67090eb15177"
+    },
+    {
+      "source": "scripts/controllers/protected-navigation.js",
+      "destination": "src/domain/controllers/protected-navigation.js",
+      "kind": "adapted",
+      "sourceSha256": "79c583ca14f890f41f2eac551c11ed49499a4e244197e2564b02a37b9de07473",
+      "sha256": "d3a86612a7eadf2d098e5bf4f44b85352e487570fb125a1826474765aa7bfb47",
+      "adaptation": "Inject fixed source metadata and current React Router location; preserve access/privacy/returnTo rules and cache immutable decisions."
+    },
+    {
+      "source": "scripts/selectors/payment-selectors.js",
+      "destination": "src/domain/selectors/payment-selectors.js",
+      "kind": "unchanged",
+      "sourceSha256": "17e39ecd9fdd4d345a619aa2071cadd2414d2f4bc254f716ef71b12c1a192038",
+      "sha256": "17e39ecd9fdd4d345a619aa2071cadd2414d2f4bc254f716ef71b12c1a192038"
+    },
+    {
+      "source": "test/auth-state.test.mjs",
+      "destination": "tests/domain/auth-state.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "b56b2bb890878be8e81f5cfa55464c5c86de87f4d3241663d8020b59906d456e",
+      "sha256": "d2ee4dc72693513da021e4e7b9866623d62e595a31e8ccbcd0945cecc2f27ee4",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/auth-fixtures.mjs",
+      "destination": "tests/domain/auth-fixtures.mjs",
+      "kind": "adapted",
+      "sourceSha256": "15d894999ffe953d1040ebe418e256c2cbcee20fe5637757235ec58ac8444a21",
+      "sha256": "c293eddedcbe21a4f6ab31ee96abe86680745b13271401527602285eae913a50",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/auth-controller.test.mjs",
+      "destination": "tests/domain/auth-controller.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "ce73fd955f4cb772617225f50273ee5509b1a9fbe17bc61279d6222dc8badf29",
+      "sha256": "37e7c30ab2d9ec3bfab3328b60e861d4631e2673cca348706f91d5bf4ee3a00e",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/auth-service.test.mjs",
+      "destination": "tests/domain/auth-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "41878a3d9b1ce928f18f5de45617dacabb8915bb2889558256f03093315b74de",
+      "sha256": "616f001bc52d0aaee84b3192e8a6a4e23cf4bdc693b473dab5c98a94f99df230",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/account-state.test.mjs",
+      "destination": "tests/domain/account-state.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "e697892122a2e36b0c3307db05f929637d234aa49ae9d94fdbd3e4878d2873e6",
+      "sha256": "73d71e23dc3a69c78a1ccaefd2faa76d4122fb51f16bffb6bc898fe0ea74fdfc",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/account-fixtures.mjs",
+      "destination": "tests/domain/account-fixtures.mjs",
+      "kind": "adapted",
+      "sourceSha256": "5cc2a156d8bae349c4b97116b6dd1bbc30bfa0f79638048a636f63ae14ed9001",
+      "sha256": "4edc1ff321a4b663266def1432455968adbf87f7edd1e4fb17a96a1fd60d0d7f",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/account-controller.test.mjs",
+      "destination": "tests/domain/account-controller.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "3f4e313090ba7e5553da36d16498eddf8fd18127c02720e005feabf2a97e0e21",
+      "sha256": "a4de399d3beae999d7d08328830bc25ae2b68dd3ead18483ef0220cd8eff3e18",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/account-service.test.mjs",
+      "destination": "tests/domain/account-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "69befbd157dddb11d9b21df48256e235c60e630ba37409be8967f7c55ee5296d",
+      "sha256": "4a80432047e22d7d417b6f4c90c2195b77eb0d112c9536d6aea19cae1e10f672",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/application-events.test.mjs",
+      "destination": "tests/domain/application-events.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "51298550cfd9d17dccd12dca3ced26a00bda9218a68893bdd88373e95bd05151",
+      "sha256": "2b5a33345197fa6a70602075381f95418080bb763a5c615db8f8122e28aeba8d",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/access-policy.test.mjs",
+      "destination": "tests/domain/access-policy.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "443481716678af4fed474cb6b54a36632d0e7ecf3d92ad0d8457a96e68fbcaa4",
+      "sha256": "f106953ccca3bf4ad5b6a710ea020c404c22430e2268da965e531a2be5250e9f",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-service.test.mjs",
+      "destination": "tests/domain/commerce-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "34fb8ce34bc707871d8ca8c7f890d5d20db3acc3df365ec94ed0ca611aa7ff58",
+      "sha256": "d74619826f615a8d959cacf2a8664eb6b625c90d143a2b416c0ddca6c15d619f",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-state.test.mjs",
+      "destination": "tests/domain/commerce-state.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "72ea5ca2438a5f515d9c7076f685a991f99df558d380b49bfa3595932a7a9731",
+      "sha256": "7cb0f405c995ab73180c1a999152471a0e600271cb6bb722c34b30d38cfa408f",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-controller-fixtures.mjs",
+      "destination": "tests/domain/commerce-controller-fixtures.mjs",
+      "kind": "adapted",
+      "sourceSha256": "5bbf65fe1719f6bf5325523d2017610f629a07c0bef403cf10e13aa728208020",
+      "sha256": "c0eebeab338668f292334e91026e2af0fb18e3661f3786a426048073c3e3dcff",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-controller.test.mjs",
+      "destination": "tests/domain/commerce-controller.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "4645fbb5b2706154b18007e7e11950b24eef67198477b842ec4653261e1ee780",
+      "sha256": "5a63fdc3d9d78e8f4c060d9dfc0e3d6ec41e644e22c2cec25b354e661d8e954b",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-lifecycle.test.mjs",
+      "destination": "tests/domain/commerce-lifecycle.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "51240c34728c00e58dd247685c36543d9b2fe95c408f75ccdb0017aff1ae6423",
+      "sha256": "05589d279af23b759a6beae37bc66432b70ddd1b20f5502de35954584a09f055",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-consumer-commands.test.mjs",
+      "destination": "tests/domain/commerce-consumer-commands.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "80ca0294ea9cb7ed0e26a1ce4599fe1cc0aa874ac8e5d89141631c8cd76c2a14",
+      "sha256": "8958537fe9849094ac7b71bff30ac1de001eee0b0b927d727191345073a8e237",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-coordination.test.mjs",
+      "destination": "tests/domain/commerce-coordination.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "f48e0fc9d13d183fd327484b714f718e1cc9739dfc1c106da0654dcbd96d61c6",
+      "sha256": "96064b76e8df2a2e9660db1dd328fa0d62b5b4f45ace269d95833931bdcf5dcf",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-recovery-service.test.mjs",
+      "destination": "tests/domain/commerce-recovery-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "dbd5c7925e83067bb82fdf9546ab2926c5e4844ac860086789dd20b1962e0167",
+      "sha256": "532793aa5293b73a9a20eba18cebd9ca151dde6a2bdbd02e65f93517e9afa90e",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-merge.test.mjs",
+      "destination": "tests/domain/commerce-merge.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "485efb1e6aee509e777ec1319ab2c64375cac3ea054a213b55abed7ee155d5ae",
+      "sha256": "e714b96870cee6847150c2f3e360f8353ad33867067efd6c3ced8372f2c3e604",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-selectors.test.mjs",
+      "destination": "tests/domain/commerce-selectors.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "ddc5a4bad478f5e096483441848c3354297fbc5d1a251f47c0202082bcbcf514",
+      "sha256": "0203cc7afb5d1f1542c675937bf0fc4b0a33ac27e38d231323200ec1aff54dca",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/cart-selectors.test.mjs",
+      "destination": "tests/domain/cart-selectors.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "55e26d0b7bb9a0a8c8aecbf5dbdf2c0801e8a4250bce66c72f277989bc08398e",
+      "sha256": "f76acc0c747640f9d7becfbfc03dfb051db1e90e32b76e81d87a8a796531177d",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/pdp-variant-fixture.js",
+      "destination": "tests/domain/pdp-variant-fixture.js",
+      "kind": "unchanged",
+      "sourceSha256": "b46b1770d481ce5bfe6aa119e735b7004f2b8a96715eb179f9468ccb75479bbd",
+      "sha256": "b46b1770d481ce5bfe6aa119e735b7004f2b8a96715eb179f9468ccb75479bbd"
+    },
+    {
+      "source": "test/checkout-draft-service.test.mjs",
+      "destination": "tests/domain/checkout-draft-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "4993a438973c944e090620b270e45a2958fe0bac33cda97c2196a7b64ab88247",
+      "sha256": "b0402ba5240832511cfc5712a38a1d4dae0a8fafcebbc336b567c9e3af6d0f72",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/checkout-persistence-service.test.mjs",
+      "destination": "tests/domain/checkout-persistence-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "d6755b8d2fc3fc2eed1cf1f39b24948ad3a9a10f1f0a290196809872a281a989",
+      "sha256": "b0e0351fc0e07ad350baa1aa14fbc581c157f511837ec1d101a18676c934cc2b",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/checkout-details-commands.test.mjs",
+      "destination": "tests/domain/checkout-details-commands.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "d47ad7512c55b58b262bd5fb319dfd2dcc3a7cabc43e9a0ba2fcc25d5621d89c",
+      "sha256": "4e66fba721ba047e2279a3d2348f6de3ea2a905c7905628b2901f7080e63f0da",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/fixtures/location-options.js",
+      "destination": "tests/domain/fixtures/location-options.js",
+      "kind": "adapted",
+      "sourceSha256": "05aa40f60c722e4c7ceaddcdd866d114b7ba058ae1aee8759fb86d8c1e18ebd8",
+      "sha256": "d9d4fcacc470f11ef46eee61897536f468726b89d2c462458704e1273dc05306",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/fixtures/forms-da-contact.json",
+      "destination": "tests/domain/fixtures/forms-da-contact.json",
+      "kind": "unchanged",
+      "sourceSha256": "b5cb58e422605f16b41fd0015ce0bdf34d8b9122374c7e0dbdcc42d5801f3fd9",
+      "sha256": "b5cb58e422605f16b41fd0015ce0bdf34d8b9122374c7e0dbdcc42d5801f3fd9"
+    },
+    {
+      "source": "test/fixtures/forms-da-address.json",
+      "destination": "tests/domain/fixtures/forms-da-address.json",
+      "kind": "unchanged",
+      "sourceSha256": "35abc62204f0dad1f3b2a784d9ba0b5585323f63587a22825597c4d0fbf96335",
+      "sha256": "35abc62204f0dad1f3b2a784d9ba0b5585323f63587a22825597c4d0fbf96335"
+    },
+    {
+      "source": "test/checkout-validation.test.mjs",
+      "destination": "tests/domain/checkout-validation.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "36697d1ba92c487b4fcf84a70ae8797d66121c4ae22214ba765e9925931fc209",
+      "sha256": "2499cfb329cba4c7f93241fb58de14cf8164c44f4545af8be1b96efdcd3ddc38",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/order-selectors.test.mjs",
+      "destination": "tests/domain/order-selectors.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "1f701036af4c94e43527974be2da5aee4d109491295a047145862b0b15cd27b6",
+      "sha256": "91b4387b986409473cc53bf44421a6371dfc76ebbcbcdd42ef7954abe5e72f6a",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/payment-recovery-service.test.mjs",
+      "destination": "tests/domain/payment-recovery-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "306c00eade109c559c7973b194c0b35b504c6d7db8fcf3aa6eef7a6d7d3acad5",
+      "sha256": "439c3b8fb5c5b38948b113d42252661118b3f76d18bbcb97ec208193eb2cc077",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/customer-payment-fixtures.mjs",
+      "destination": "tests/domain/customer-payment-fixtures.mjs",
+      "kind": "adapted",
+      "sourceSha256": "951c23cce923914b8a45d5f2a64e56b03af1b399eb0cdf19935f6de4a13c5651",
+      "sha256": "93b96644b8579434318261c8edbe8fd4320c2a6c551c73aebf89a0a9e825ce92",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/payment-workflow.test.mjs",
+      "destination": "tests/domain/payment-workflow.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "0aba66deeaa42f6d392dfa494cebecc63ef618b6c5fdbbc0726067631502cda3",
+      "sha256": "5b7b0142738b598249fe96d191a710ef2c91193540313dfa9069588f036fcc85",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/coupon-config.test.mjs",
+      "destination": "tests/domain/coupon-config.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "168be9241ccf35aefb0816d075d12fb7b4bab47bcde6f450f9bf35eff4143db9",
+      "sha256": "4df6057b7413d2ce358d09b6fe068019e58b856198fac87699252583b1069e83",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/coupon-service.test.mjs",
+      "destination": "tests/domain/coupon-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "84033ff4f8fcf399433bfe90ada74abb28fe1a1bd721e63af5031ea99ea29a60",
+      "sha256": "d05d2febbe04f90fbf89b4bb920785f66b05f6b37397420a6ba08023b60eefca",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/product-skus.test.mjs",
+      "destination": "tests/domain/product-skus.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "c04fa933f461d5845f8de0900e00b6439ed31299f787634a2b8fa88cd1d422ff",
+      "sha256": "19731c8730fef3bbffdf8953635e7efa2e57c0732dd66bde48eb2543b946e204",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/forms.test.mjs",
+      "destination": "tests/domain/forms.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "d777cf131fa51597deaf8172a57533a3b04e991d9d5812dbca3c53d178bf6262",
+      "sha256": "de3da8ae86c04c5e0bafded6f56179b35928b9ec1ccbaa6747430e1777417e05",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/fixtures/shipping-da-presentation.json",
+      "destination": "tests/domain/fixtures/shipping-da-presentation.json",
+      "kind": "unchanged",
+      "sourceSha256": "cd13e71ffcbce1714ef5da936bb7d800b77d2957da5f4b13380f67090eb15177",
+      "sha256": "cd13e71ffcbce1714ef5da936bb7d800b77d2957da5f4b13380f67090eb15177"
+    },
+    {
+      "source": "test/domain-constants.test.mjs",
+      "destination": "tests/domain/domain-constants.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "c173406378e4774c2f799dfdf848287cf1d837b8ff0f7fc957c0442015aeea3d",
+      "sha256": "9d7b2b9601baf71a163045f2528faade30fd0bfe542a746cfed2c34450cbe66f",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/payment-service.test.mjs",
+      "destination": "tests/domain/payment-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "df6d2f102229c0bfe457a4d769abced5c80d21cf085cd37933092f88d281edad",
+      "sha256": "6969cd0188a1a29f9dcdc95bf0e580dace1e44cf8bdd7cc241835d22ddc02a29",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/product-navigation.test.mjs",
+      "destination": "tests/domain/product-navigation.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "0e0322ef51fd54210cd0aba8a8ff0d421d7665c8371399c13ddf72205236226c",
+      "sha256": "0e8f8a98ad1b205b1bf4730a50f373c7285322da5401ff12696790de48ca3754",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/commerce-persistence-service.test.mjs",
+      "destination": "tests/domain/commerce-persistence-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "97ebcae51b33fc0c3f80c04346b36e50ed6a5c0b23c5ebb1fc19901882829c82",
+      "sha256": "c75e80e6c1ca4cad7e25334125579cdfab604ae0a6795ea022b36c07996c68ab",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/currency-rate-cache.test.mjs",
+      "destination": "tests/domain/currency-rate-cache.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "110aa7cd109160a471d0e576fbc66d937e74b5b33cd41274a91e0dbd4a4094a5",
+      "sha256": "131080231e88a37f0607f0f457a6344d0bdb11b830229bec8bad5e66a9672eff",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/currency-service.test.mjs",
+      "destination": "tests/domain/currency-service.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "0a4d378ff9034a4924c6fc3f9cfe90a3b356db90fb0c1a499788f68264bd51a9",
+      "sha256": "1260be0b28f4334d4bfc8aa8cbe707951f6370f27f3c3e32756858e93b2080c6",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/frankfurter-rate-provider.test.mjs",
+      "destination": "tests/domain/frankfurter-rate-provider.test.mjs",
+      "kind": "adapted",
+      "sourceSha256": "19f71cce9bc09fe74b203e9cd0f500d8f0db1fd9a5f03fa712b156c0a4237621",
+      "sha256": "034003edfd913cfa70844029cf7b51177b65bd57aa439ef5631dc987c2e5a05d",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+    },
+    {
+      "source": "test/event-bus.test.mjs",
+      "destination": "tests/domain/event-bus.test.mjs",
+      "sourceSha256": "e0770d2a4354f042dd15c6bcd33e4fc6a326bed08f9e34ea05ce5921cef5cc2f",
+      "kind": "adapted",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained.",
+      "sha256": "608f8dddbce8cf90f4cafa8303eff3d5198c5de4f5b379edd845c6eea4db30fe"
+    },
+    {
+      "source": "test/product-normalizer.test.mjs",
+      "destination": "tests/domain/product-normalizer.test.mjs",
+      "sourceSha256": "e85504cd542ea0142ebb0de949e8a61dcf77b844e681e4fbe82b92711a6503fb",
+      "kind": "adapted",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained.",
+      "sha256": "be3d5d8469da2fad7eb0508a53ffefe34f4f5758352b8118a88674bd38814815"
+    },
+    {
+      "source": "test/related-product-selectors.test.mjs",
+      "destination": "tests/domain/related-product-selectors.test.mjs",
+      "sourceSha256": "0b019002fe9b2dbdacd458dad0c6ad16677db63a0a2fd99becb4b1234bbd93b3",
+      "kind": "adapted",
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained.",
+      "sha256": "9d8cd6e279e25bfeb2fa08c673ce041e381a2b022ee838e10c280671f49c812b"
+    },
+    {
+      "source": "test/fixtures/forms-options.json",
+      "destination": "tests/domain/fixtures/forms-options.json",
+      "sourceSha256": "dc8aa095922ea5577be97c283c7b0b7e298c8b7b82444ec20336a4b66d91513b",
+      "kind": "unchanged",
+      "sha256": "dc8aa095922ea5577be97c283c7b0b7e298c8b7b82444ec20336a4b66d91513b"
+    },
+    {
+      "source": "test/fixtures/forms-feedback.json",
+      "destination": "tests/domain/fixtures/forms-feedback.json",
+      "sourceSha256": "49ff3a446dc18980e1972d130642ad2f01909c31b6ffc1d4c2191631293f4b07",
+      "kind": "unchanged",
+      "sha256": "49ff3a446dc18980e1972d130642ad2f01909c31b6ffc1d4c2191631293f4b07"
+    },
+    {
+      "source": "test/fixtures/forms-contact.json",
+      "destination": "tests/domain/fixtures/forms-contact.json",
+      "sourceSha256": "6800a1da2aa26a5c72db68fda0b2d7a217254739245461d6b795504dc2596314",
+      "kind": "unchanged",
+      "sha256": "6800a1da2aa26a5c72db68fda0b2d7a217254739245461d6b795504dc2596314"
     }
-  ]
+  ],
+  "schemaVersion": 2
 }

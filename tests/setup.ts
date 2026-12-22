@@ -1,11 +1,15 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, beforeEach, vi } from 'vitest'
+import { afterEach, beforeEach, expect, vi } from 'vitest'
+
+const forbiddenFetch = vi.fn<typeof fetch>(() => {
+  throw new Error('Network requests are forbidden in isolated unit tests.')
+})
+vi.stubGlobal('fetch', forbiddenFetch)
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn(() => {
-    throw new Error('Network requests are forbidden in foundation unit tests.')
-  }))
+  forbiddenFetch.mockClear()
+  vi.stubGlobal('fetch', forbiddenFetch)
   vi.spyOn(XMLHttpRequest.prototype, 'open').mockImplementation(() => {
     throw new Error('XMLHttpRequest is forbidden in foundation unit tests.')
   })
@@ -13,5 +17,6 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  expect(forbiddenFetch, 'Inject service fixtures; do not attempt real network requests.').not.toHaveBeenCalled()
   vi.unstubAllGlobals()
 })
