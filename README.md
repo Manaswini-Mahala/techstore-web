@@ -1,7 +1,8 @@
 # TechStore Web
 
 Independent React / TypeScript / Vite storefront. Phase 3 connects the reusable
-domain runtime; **business feature screens remain explicitly pending**. No EDS or
+domain runtime; Gate 4B adds isolated product presentation foundations.
+**Business feature screens remain explicitly pending**. No EDS or
 DA.live resources are required. Hosted customer API activation is disabled.
 
 ## Run and validate
@@ -153,9 +154,67 @@ VM platform harnesses are not represented as migrated: focused standalone
 runtime/configuration/navigation/checkout tests cover the replaced seams.
 `allowJs` is enabled without claiming a new strict-JS audit (`checkJs: false`).
 
-Design tokens, local fonts and reusable icons retain source bytes. EDS body
+Local fonts and reusable icons retain source bytes. Design tokens retain the
+upstream palette and scale with recorded presentation-only additions. EDS body
 visibility, wrappers and block-status selectors remain excluded. Git attributes
 preserve snapshot bytes.
+
+## Shared presentation foundations (Gate 4B)
+
+`src/components` owns independently styled ProductCard, ProductPrice,
+ProductImage, Rating, Availability, SwatchGroup and native Dialog components,
+alongside the existing Button. CSS Modules own internal layouts; global styles
+only provide tokens, typography, base controls and accessibility utilities.
+Collection pages must not reach into card descendants to style them.
+
+ProductCard accepts readonly normalized product data, a validated root-relative
+product destination, prepared price/availability presentation and optional
+controlled actions. It supports `full` and `summary` presets in grid/list layouts.
+It requires a React Router provider, but never the application runtime. Callers
+own source-lock navigation policy, commerce permission, pricing and state:
+
+```tsx
+<ProductCard
+  product={product}
+  destination={{ to: buildProductUrl(product.id, source), reloadDocument: source !== documentSource }}
+  price={preparedPrice}
+  availability={preparedAvailability}
+  actions={{
+    add: { disabled: !canAdd, pending: adding, onActivate: onAdd },
+    compare: { selected: compared, onChange: onCompare },
+  }}
+/>
+```
+
+`PricePresentation` is `ready` with formatted `text` and optional validated
+`comparison`, or `loading` / `unavailable` with an optional message. The component
+does not convert money, calculate savings or infer an original price from a
+discount. Only pass comparisons permitted by the existing pricing/disclosure
+policy. Availability is likewise supplied, never guessed from quantity.
+
+SwatchGroup takes the existing variant-axis model, controlled selected option ID
+and optional per-option disabled/unavailable states. Unavailable does not mean
+disabled. Text labels always remain available if decorative media fails.
+
+Dialog uses native `showModal`, controlled `open`/`onClose`, optional initial-focus
+ref, exclusive modal ownership and exact scroll/focus cleanup. Its DOM event only
+coordinates modal UI lifecycles; it is not an application-state Event Bus.
+
+Stories use local icons and synthetic fixtures under `src/components/fixtures`.
+No runtime or backend is mounted. Card stories cover both presets/layouts,
+missing/long content, broken media, unavailable/loading/discounted/zero prices,
+disabled/selected/pending controls and controlled interaction. Other public
+presentation components have focused stories; private helpers do not.
+Browser regressions validate those stories, keyboard/focus behavior, responsive
+containment, reduced motion, forced colors and native-dialog cleanup/Strict Mode.
+The documented project `beforeEach` hook publishes a per-story preparation marker
+and clears it on cleanup. Browser setup waits for it within the existing test
+deadline, then asserts rendering separately. Initialization/render failures still
+fail validation; no private Storybook globals, catch-and-continue or longer
+assertion timeouts are used.
+
+Wishlist/recommendation-specific presets, feature routes, domain command wiring
+and PDP context migration are intentionally not implemented in this gate.
 
 ## Checkout boundary and remaining work
 
@@ -179,5 +238,5 @@ owners; disposal cancels its location waiter.
 
 Backend EDS currency fetching and pinned frontend-module packaging remain
 separate, unchanged backend dependencies. No backend/server configuration or
-database is changed. Next phase: discovery/PDP React UI and isolated stories;
+database is changed. Next gate: discovery routes and domain-connected UI;
 then authentication/cart and the checkout/payment recovery assembly.

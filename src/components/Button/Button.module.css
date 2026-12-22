@@ -1,4 +1,5 @@
 .button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8,6 +9,7 @@
   border: 1px solid transparent;
   border-radius: var(--ds-radius-control);
   padding: var(--ds-space-2) var(--ds-space-4);
+  font-family: var(--ds-font-family-body);
   font-size: var(--ds-font-size-product);
   font-weight: var(--ds-font-weight-medium);
   line-height: var(--ds-line-height-control);
@@ -45,6 +47,7 @@
 }
 
 .button[aria-busy='true'] { cursor: progress; }
+.button:focus-visible { outline: var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
 
 .spinner {
   width: 1em;
@@ -57,4 +60,13 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .button:disabled { border-color: GrayText; color: GrayText; }
 }

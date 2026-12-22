@@ -125,8 +125,9 @@
     {
       "source": "styles/tokens.css",
       "destination": "src/styles/tokens.css",
-      "sha256": "edbc5ff77737c3a046806459732c9650098630a5d36c26f011f6031776d479fa",
-      "kind": "unchanged",
+      "sha256": "98df1d5f6d8ec4c85ac883567bbfc7309a80c78c02f41ac410ea57a840f0e1c3",
+      "kind": "adapted",
+      "adaptation": "Preserve the complete upstream palette and scale; add named card-title, swatch-size and dialog-width tokens for independent React presentation.",
       "sourceSha256": "edbc5ff77737c3a046806459732c9650098630a5d36c26f011f6031776d479fa"
     },
     {
@@ -1475,6 +1476,126 @@
       "sourceSha256": "6800a1da2aa26a5c72db68fda0b2d7a217254739245461d6b795504dc2596314",
       "kind": "unchanged",
       "sha256": "6800a1da2aa26a5c72db68fda0b2d7a217254739245461d6b795504dc2596314"
+    },
+    {
+      "source": "components/product-card/product-card.js",
+      "destination": "src/components/ProductCard/ProductCard.tsx",
+      "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
+      "kind": "adapted",
+      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only.",
+      "sha256": "6c34389f5dfc1e7e8d75f851573ea2c829a85091f7a28bb3fd24adc507e18994"
+    },
+    {
+      "source": "components/product-card/product-card.types.d.ts",
+      "destination": "src/components/ProductCard/ProductCard.types.ts",
+      "sourceSha256": "40f4f330194f6d128bc2c26befb5fae306345a6b4ad242b759c0758176980fc1",
+      "kind": "adapted",
+      "adaptation": "Readonly React presentation contract; replace DOM-node callbacks and imperative updates with controlled capabilities. Wishlist/recommendation-specific presets deferred.",
+      "sha256": "a106cafb82ce1462309b810e4bb0cd26d7bd7a02a11bc865be4dba01e4f3046d"
+    },
+    {
+      "source": "components/product-card/product-card.css",
+      "destination": "src/components/ProductCard/ProductCard.module.css",
+      "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
+      "kind": "adapted",
+      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls.",
+      "sha256": "011aae00c64177687523a2b9b49392bbf5a73373c595f36d35efc78cc27a5982"
+    },
+    {
+      "source": "components/product-card/product-card.js",
+      "destination": "src/components/ProductImage/ProductImage.tsx",
+      "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
+      "kind": "adapted",
+      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller.",
+      "sha256": "e8abd49726169f9ee5650ba09f5cf05bb0213f808e6dba5ba8c1cc0fa0d0e510"
+    },
+    {
+      "source": "components/product-card/product-card.css",
+      "destination": "src/components/ProductImage/ProductImage.module.css",
+      "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
+      "kind": "adapted",
+      "adaptation": "Extract independently scoped media dimensions, object-fit and missing/broken-image fallback styles.",
+      "sha256": "6e5bc4731922573b3b7d349ae277c86d17cc1f4f775b51fca5083b2d96682418"
+    },
+    {
+      "source": "blocks/product-information/product-information.js",
+      "destination": "src/components/ProductPrice/ProductPrice.tsx",
+      "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
+      "kind": "adapted",
+      "adaptation": "Extract presentation-only current/original/discount markup with explicit loading/unavailable states. Caller supplies validated formatted comparison; no money or discount calculations.",
+      "sha256": "825fcb2bc005983c75d693bba46f29f032b5a50802c84865c300e0a75cb521bd"
+    },
+    {
+      "source": "components/product-card/product-card.css",
+      "destination": "src/components/ProductPrice/ProductPrice.module.css",
+      "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
+      "kind": "adapted",
+      "adaptation": "Extract token-based compact/regular price typography; add owned detail/comparison state styling without page selectors.",
+      "sha256": "4685ebc73b6450bf13567d308d3c0ec2d5e0c6fb8719ec70c8a22a184e216dba"
+    },
+    {
+      "source": "components/product-card/product-card.js",
+      "destination": "src/components/Rating/Rating.tsx",
+      "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
+      "kind": "adapted",
+      "adaptation": "React compact/fractional-star presentation; preserve zero ratings and accessible review counts, without subscriptions or provider aggregate changes.",
+      "sha256": "f3edb9925aac3f880fdf5b6c9d959a1eece11617dface0d198e93edc0ceec03d"
+    },
+    {
+      "source": "styles/components.css",
+      "destination": "src/components/Rating/Rating.module.css",
+      "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
+      "kind": "adapted",
+      "adaptation": "Scope shared rating/star styling, retaining token colors and visible numeric fallback under forced colors. Fractional fill follows upstream product-card presentation.",
+      "sha256": "fb148e6b7042814f5524ce2f1598dd751dc9ca54215b837b72f79563942e77ba"
+    },
+    {
+      "source": "components/product-card/product-card.js",
+      "destination": "src/components/Availability/Availability.tsx",
+      "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
+      "kind": "adapted",
+      "adaptation": "Extract prepared availability presentation, including explicit unknown; do not infer stock, capacity or commerce eligibility.",
+      "sha256": "1775115c79c00065f69b647aea4c86d1308287a88b7c41b3b33ee462b7bf676c"
+    },
+    {
+      "source": "components/product-card/product-card.css",
+      "destination": "src/components/Availability/Availability.module.css",
+      "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
+      "kind": "adapted",
+      "adaptation": "Extract token-based availability text/status styling into an independent CSS Module.",
+      "sha256": "efcc6d9dc7068bf59b11dc58b09c1ea6b4eef268958265f7ea1020fef89f5837"
+    },
+    {
+      "source": "components/swatch/swatch.js",
+      "destination": "src/components/SwatchGroup/SwatchGroup.tsx",
+      "sourceSha256": "589e2320112eb3c91df1aeb4ac2913b6bf90c21045dde1dbdfd90262969519cb",
+      "kind": "adapted",
+      "adaptation": "React controlled fieldset/radios replace imperative DOM. Retain group/selection/media validation and selectable unavailable options; reuse independent image fallback and instance IDs.",
+      "sha256": "9d244bac508ef2515cd735a22a258e404bdfb855ed7ff2c31ed672101ecabb33"
+    },
+    {
+      "source": "components/swatch/swatch.css",
+      "destination": "src/components/SwatchGroup/SwatchGroup.module.css",
+      "sourceSha256": "7e3ab34d2dd978d7cd494f73a98cd440333ed2ef7877aecaeed3f21ec1e4ea6a",
+      "kind": "adapted",
+      "adaptation": "Scope swatch styles with existing tokens; preserve selected/unavailable/disabled/focus states and expose native radios in forced colors.",
+      "sha256": "00efc511bf0058aa29a8232d48db3eee1ed1f17d30ab8c20050467a1c2f34821"
+    },
+    {
+      "source": "scripts/utils/product-discovery-dialog.js",
+      "destination": "src/components/Dialog/Dialog.tsx",
+      "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
+      "kind": "adapted",
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling.",
+      "sha256": "426ebd5012d568c4bc1d2b3e84d56970ba39d6d88d57e289d708f0f93ee5b232"
+    },
+    {
+      "source": "styles/components.css",
+      "destination": "src/styles/base.css",
+      "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
+      "kind": "adapted",
+      "adaptation": "Retain the owned standalone base; selectively port invalid/disabled controls, checkboxes and visually-hidden utility. No EDS block selectors or lifecycle styles.",
+      "sha256": "9313d21865117b9513d47b5d77826c0cd51494b99cdf045205ee2011984ec463"
     }
   ],
   "schemaVersion": 2

@@ -43,6 +43,36 @@ img { max-width: 100%; }
   color: var(--ds-color-commerce-text);
 }
 
+.ds-control[aria-invalid='true'] { border-color: var(--ds-color-error); }
+
+.ds-control:disabled {
+  border-color: var(--ds-color-disabled-border);
+  background: var(--ds-color-disabled-background);
+  color: var(--ds-color-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.ds-checkbox {
+  flex: none;
+  width: var(--ds-checkbox-size);
+  height: var(--ds-checkbox-size);
+  margin: 0;
+  accent-color: var(--ds-color-action-primary);
+}
+
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

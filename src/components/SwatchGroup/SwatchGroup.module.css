@@ -1,0 +1,78 @@
+.group {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ds-color-commerce-text);
+  font-family: var(--ds-font-family-body);
+  font-size: var(--ds-font-size-product);
+  line-height: var(--ds-line-height-control);
+  overflow-wrap: anywhere;
+}
+
+.legend {
+  max-width: 100%;
+  margin-bottom: var(--ds-space-2);
+  padding: 0;
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.selected { font-weight: var(--ds-font-weight-normal); }
+.options { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-control-height);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: 1px solid var(--ds-color-divider);
+  border-radius: var(--ds-radius-control);
+  font-weight: var(--ds-font-weight-medium);
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  border-color: var(--ds-color-action-primary);
+  color: var(--ds-color-action-primary);
+  background: var(--ds-color-surface-soft);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option:has(:focus-visible) { outline: var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
+.option[data-unavailable='true'] .text { text-decoration: line-through; }
+.status { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-caption); font-weight: var(--ds-font-weight-normal); }
+.option:has(:disabled) { color: var(--ds-color-disabled-text); background: var(--ds-color-disabled-background); cursor: not-allowed; }
+.input:disabled { cursor: not-allowed; }
+
+.color,
+.image {
+  box-sizing: border-box;
+  flex: 0 0 var(--ds-swatch-size);
+  width: var(--ds-swatch-size);
+  height: var(--ds-swatch-size);
+  border: 1px solid var(--ds-color-divider);
+  border-radius: var(--ds-radius-control);
+}
+
+@media (forced-colors: active) {
+  .input { position: static; flex: none; width: var(--ds-checkbox-size); height: var(--ds-checkbox-size); opacity: 1; }
+  .option:has(:checked) { border-color: Highlight; outline: 1px solid Highlight; }
+  .color { forced-color-adjust: none; }
+}

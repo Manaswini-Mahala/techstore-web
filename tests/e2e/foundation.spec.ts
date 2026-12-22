@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test'
 import { pendingRoutes } from '../../src/content/routes'
+import { openStory } from './storybook'
 
 const allowedOrigins = new Set([
   'http://localhost:4191',
@@ -132,22 +133,22 @@ test('password reset fragments are scrubbed before the pending screen renders', 
 })
 
 test('Storybook serves the normal Button without APIs', async ({ page }) => {
-  await page.goto('http://127.0.0.1:6006/iframe.html?id=components-button--normal&viewMode=story')
+  await openStory(page, 'button', 'normal')
   await expect(page.getByRole('button', { name: 'Explore TechStore' })).toBeEnabled()
 })
 
 test('Storybook serves the disabled Button without APIs', async ({ page }) => {
-  await page.goto('http://127.0.0.1:6006/iframe.html?id=components-button--disabled&viewMode=story')
+  await openStory(page, 'button', 'disabled')
   await expect(page.getByRole('button', { name: 'Explore TechStore' })).toBeDisabled()
 })
 
 test('Storybook serves the loading Button without APIs', async ({ page }) => {
-  await page.goto('http://127.0.0.1:6006/iframe.html?id=components-button--loading&viewMode=story')
+  await openStory(page, 'button', 'loading')
   await expect(page.getByRole('button', { name: 'Preparing preview...' })).toHaveAttribute('aria-busy', 'true')
 })
 
 test('Storybook serves the interactive Button without APIs', async ({ page }) => {
-  await page.goto('http://127.0.0.1:6006/iframe.html?id=components-button--interactive&viewMode=story')
+  await openStory(page, 'button', 'interactive')
   await expect(page.getByRole('button', { name: 'Select preview' })).toHaveAttribute('aria-pressed', 'false')
   await page.getByRole('button', { name: 'Select preview' }).click()
   await expect(page.getByRole('button', { name: 'Preview selected' })).toHaveAttribute('aria-pressed', 'true')

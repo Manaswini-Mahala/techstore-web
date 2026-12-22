@@ -40,6 +40,7 @@
   --ds-font-size-heading-xs: var(--ds-font-size-product-title-compact);
   --ds-font-size-product: 14px;
   --ds-font-size-product-title: 20px;
+  --ds-font-size-product-title-card: 18px;
   --ds-font-size-product-title-compact: 16px;
   --ds-font-size-product-description: 16px;
   --ds-font-size-pdp-title: 28px;
@@ -86,6 +87,8 @@
   --ds-control-height: 44px;
   --ds-command-height: 48px;
   --ds-checkbox-size: 20px;
+  --ds-swatch-size: 32px;
+  --ds-dialog-width: 640px;
   --ds-icon-size: 24px;
   --ds-nav-height: 64px;
   --ds-authored-button-padding: 0.5em 1.2em;

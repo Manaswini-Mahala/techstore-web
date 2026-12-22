@@ -13,7 +13,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**', 'storybook-static/**', 'test-results/**', 'playwright-report/**',
-      ...reusedFiles,
+      ...reusedFiles.filter((file) => !file.startsWith('src/components/')),
       'tests/domain/event-bus.test.mjs',
       'tests/domain/product-normalizer.test.mjs',
       'tests/domain/related-product-selectors.test.mjs',

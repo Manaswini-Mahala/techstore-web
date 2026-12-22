@@ -1,0 +1,28 @@
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--ds-color-commerce-text);
+  font-family: var(--ds-font-family-body);
+  font-size: var(--ds-font-size-price-card);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-price);
+  overflow-wrap: anywhere;
+}
+
+.price[data-size='compact'] { font-size: var(--ds-font-size-product-title-compact); }
+.price[data-size='detail'] { font-size: var(--ds-font-size-price-detail); }
+.price:not([data-status='ready']) { color: var(--ds-color-commerce-muted); font-weight: var(--ds-font-weight-normal); }
+
+.original,
+.discount {
+  font-size: var(--ds-font-size-supporting);
+  font-weight: var(--ds-font-weight-normal);
+  line-height: var(--ds-line-height-control);
+}
+
+.original { color: var(--ds-color-commerce-muted); }
+.discount { color: var(--ds-color-success); }
