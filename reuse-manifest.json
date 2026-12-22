@@ -1,0 +1,262 @@
+{
+  "repository": "https://github.com/Manaswini-Mahala/EDS-block-product",
+  "commit": "7d28ce0da1da3f8dc92ff6d4891d452414bc510f",
+  "policy": "Byte-identical source snapshots; never import the sibling repository at runtime.",
+  "files": [
+    {
+      "source": "scripts/events/event-bus.js",
+      "destination": "src/domain/events/event-bus.js",
+      "sha256": "11289b84873408a13b47e36a92c0aa511ccf61054318be02ab41e439104882b1"
+    },
+    {
+      "source": "scripts/events/event-bus.types.d.ts",
+      "destination": "src/domain/events/event-bus.types.d.ts",
+      "sha256": "fa679392fba5c3f20ad4b30b6de9dc65e661030c9bc05a2d9b88ffd2b73d23ff"
+    },
+    {
+      "source": "scripts/models/product.d.ts",
+      "destination": "src/domain/models/product.d.ts",
+      "sha256": "de1159d3deff22f5a2491b459e92e9642b89e99b3a1bc8ab12a585f8add402bf"
+    },
+    {
+      "source": "scripts/models/currency.d.ts",
+      "destination": "src/domain/models/currency.d.ts",
+      "sha256": "7a513ca8693b42099ff2ea85259f43180bcb9368f9a81ea17d60017570184743"
+    },
+    {
+      "source": "scripts/models/forms.d.ts",
+      "destination": "src/domain/models/forms.d.ts",
+      "sha256": "fc1c200d84d476ca32a58c62d6dc1bb30621c704a331a6f05aa195b2a08133ed"
+    },
+    {
+      "source": "scripts/constants/product-constants.js",
+      "destination": "src/domain/constants/product-constants.js",
+      "sha256": "58a947ed243d1510df9a2ebfa2e48abf44ddf779e52055c2402a47d615ee4c13"
+    },
+    {
+      "source": "scripts/constants/form-constants.js",
+      "destination": "src/domain/constants/form-constants.js",
+      "sha256": "57865f6c0f20d700aa79646d5ff6f9ad8877cd90903d174e5a07a45178a620d3"
+    },
+    {
+      "source": "scripts/constants/payment-constants.js",
+      "destination": "src/domain/constants/payment-constants.js",
+      "sha256": "005a23ec180a9ac967277e8ced5e43b527df0d6940827886b251343d385c0e6c"
+    },
+    {
+      "source": "scripts/constants/runtime-constants.js",
+      "destination": "src/domain/constants/runtime-constants.js",
+      "sha256": "6070c2710e59b48bfa8f7c7e9aad60bd31d7c4a04b5e9466e13d873839c1f030"
+    },
+    {
+      "source": "scripts/config/product-sources.js",
+      "destination": "src/domain/config/product-sources.js",
+      "sha256": "1b8a9e15a9932b351a995a2ded72bc64cbafc2af13c2999cd26d7aef92f711da"
+    },
+    {
+      "source": "scripts/selectors/product-variant-selectors.js",
+      "destination": "src/domain/selectors/product-variant-selectors.js",
+      "sha256": "d3b4130aad164eaeab672e6e889fdd76c0b290aa9b3fc719a756fec6cf8d9a76"
+    },
+    {
+      "source": "scripts/selectors/related-product-selectors.js",
+      "destination": "src/domain/selectors/related-product-selectors.js",
+      "sha256": "914b71c5dfa746156f0e9b157bdaf7426c85e6a473f68af9cdba626fd63e61e4"
+    },
+    {
+      "source": "scripts/services/product-service.js",
+      "destination": "src/domain/services/product-service.js",
+      "sha256": "74981f84b1a30dc2e80572162674719beca1c376e8cfc4ace7341fe5c7f2f76f"
+    },
+    {
+      "source": "scripts/services/product-normalizer.js",
+      "destination": "src/domain/services/product-normalizer.js",
+      "sha256": "5b28d9cb10433f35951e203d92b95cd4609c99feea0c60b56ac706ffc953d124"
+    },
+    {
+      "source": "scripts/forms/schema.js",
+      "destination": "src/domain/forms/schema.js",
+      "sha256": "af48ec7bbc7fd478cf4c1c6dcf32258d0967a56b4eda92c7fcbcd10cc11e1e33"
+    },
+    {
+      "source": "scripts/forms/validation.js",
+      "destination": "src/domain/forms/validation.js",
+      "sha256": "7e644d24448cab7c9c31fe38e043c89552be3df8665838d120c901715fd99544"
+    },
+    {
+      "source": "data/products.json",
+      "destination": "src/data/products.json",
+      "sha256": "d4edec1020d6e205211a0451b0e58fa0fcce9ccad5ff6b39ef3a09f25ed27a8c"
+    },
+    {
+      "source": "styles/tokens.css",
+      "destination": "src/styles/tokens.css",
+      "sha256": "8ae375385021d626a7250c30bec1aef6541d398dd1bb82679c3c00de433c81b9"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "source": "icons/arrow-right.svg",
+      "destination": "public/icons/arrow-right.svg",
+      "sha256": "831f8c62075e5ef6680c304e5a57bbb6a24a17e654418931dad360a0a2eb3439"
+    },
+    {
+      "source": "icons/calendar.svg",
+      "destination": "public/icons/calendar.svg",
+      "sha256": "57c37d11fbe0e12facc8090a3c12f201df17cf690ce7294ad8aedef5d038d99c"
+    },
+    {
+      "source": "icons/cart.svg",
+      "destination": "public/icons/cart.svg",
+      "sha256": "bc257a0a4022bf66e37f160aedeb4ed1a5eed784444d96650b12fc6642293289"
+    },
+    {
+      "source": "icons/check.svg",
+      "destination": "public/icons/check.svg",
+      "sha256": "d3222abc54f862ef5d74552f0e3cc5820bdeef17498ff533d26662410b2c93b2"
+    },
+    {
+      "source": "icons/chevron-down.svg",
+      "destination": "public/icons/chevron-down.svg",
+      "sha256": "c6b62baccabf93c61fc76485063b27a6ff402efaeac834dec837b2a7404a83e5"
+    },
+    {
+      "source": "icons/clock.svg",
+      "destination": "public/icons/clock.svg",
+      "sha256": "b468bd8d0f2a5d675c4aeb6115d7379931c2516b191e045d22726593217b9dd0"
+    },
+    {
+      "source": "icons/close.svg",
+      "destination": "public/icons/close.svg",
+      "sha256": "f083ee0017dfa290279b20ccfea7111c7a758d81aee739a18f7b30ae502a952d"
+    },
+    {
+      "source": "icons/copy.svg",
+      "destination": "public/icons/copy.svg",
+      "sha256": "820a9832134be43775177a68e8bf815fc1d35203ce6db31756792c3de57c7a67"
+    },
+    {
+      "source": "icons/credit-card.svg",
+      "destination": "public/icons/credit-card.svg",
+      "sha256": "d70d550545024c80cb52e616b7863f37912214ff68527826a09f2df10f49d3ee"
+    },
+    {
+      "source": "icons/edit.svg",
+      "destination": "public/icons/edit.svg",
+      "sha256": "6b20775dbc967c004bb463422cee4738dc164b1ee770f9bdb55bea025584e128"
+    },
+    {
+      "source": "icons/eye-off.svg",
+      "destination": "public/icons/eye-off.svg",
+      "sha256": "0676532a8b772bd1499ef5e09a10c69fbfbf333936c5abd03020bb44788a442d"
+    },
+    {
+      "source": "icons/eye.svg",
+      "destination": "public/icons/eye.svg",
+      "sha256": "d1866d5ebf71bf59485cf2a758da5333a5b49e83d3b9395cba4608ca519d5f78"
+    },
+    {
+      "source": "icons/heart.svg",
+      "destination": "public/icons/heart.svg",
+      "sha256": "fd159a5a474cf9c7aa9d117027502743b097353a38b1936b1469f45d7d79ad2d"
+    },
+    {
+      "source": "icons/laptop-dark.svg",
+      "destination": "public/icons/laptop-dark.svg",
+      "sha256": "4eb588adcdc9182e292962239dde71b52ca616deba1b2066501b1b068910c324"
+    },
+    {
+      "source": "icons/laptop-silver.svg",
+      "destination": "public/icons/laptop-silver.svg",
+      "sha256": "d41c530e34084c827302e174b777b43f02a8ba81605a2cb1aacb1d2ea070a255"
+    },
+    {
+      "source": "icons/laptop.svg",
+      "destination": "public/icons/laptop.svg",
+      "sha256": "2a8b2bde4b6a64d5d0a9ecbd449911114b011077e68c5cc7d2ef3debef344102"
+    },
+    {
+      "source": "icons/location.svg",
+      "destination": "public/icons/location.svg",
+      "sha256": "1be5d150206c5f04cdb6a77824aff97042050b6c29425b1906ee88e7112b75ed"
+    },
+    {
+      "source": "icons/lock.svg",
+      "destination": "public/icons/lock.svg",
+      "sha256": "9294bbd36e7b51c29d6bcb7ceec761280cddebdfc45ef63a0594a1f77a73df8b"
+    },
+    {
+      "source": "icons/logout.svg",
+      "destination": "public/icons/logout.svg",
+      "sha256": "efabef1de4f424decea621ab7a03cfdc5b1c03adb915c30dd863167e3214df2c"
+    },
+    {
+      "source": "icons/mail.svg",
+      "destination": "public/icons/mail.svg",
+      "sha256": "065653669cc06f6d4847c49db0c149d4ab06a3a951ff44e93c41ade4773f2fbb"
+    },
+    {
+      "source": "icons/package.svg",
+      "destination": "public/icons/package.svg",
+      "sha256": "185054911d5647bceb7b59d5672f8b75de35186c2a347c8713b337a3263f5271"
+    },
+    {
+      "source": "icons/search.svg",
+      "destination": "public/icons/search.svg",
+      "sha256": "c74ff5827e4c06b85f028fab13a09588d50a5d69296552c8226a9b7c1c108304"
+    },
+    {
+      "source": "icons/share.svg",
+      "destination": "public/icons/share.svg",
+      "sha256": "e403dadca1f39e98044c476fc518cf684753813395057edaa4dd08cebb2f1fea"
+    },
+    {
+      "source": "icons/store.svg",
+      "destination": "public/icons/store.svg",
+      "sha256": "1d687296d6b0fc255f3a6eaf2e3d05bfdbb7e140eeec48cae0d9c280059fe54e"
+    },
+    {
+      "source": "icons/trash.svg",
+      "destination": "public/icons/trash.svg",
+      "sha256": "5cf7ea05cf1a973b99cade9fe1d63f5693088e355c2e606701395b56c3533068"
+    },
+    {
+      "source": "icons/truck.svg",
+      "destination": "public/icons/truck.svg",
+      "sha256": "7fdd8932538a2594875064d5aba22c27293ae4eef3e4aeca34e5edc8aff7fc89"
+    },
+    {
+      "source": "icons/user.svg",
+      "destination": "public/icons/user.svg",
+      "sha256": "e841bd27fd1ceea77b510cf72058d0e280cada41370d6a1cf572bd8fd526885e"
+    },
+    {
+      "source": "icons/zap.svg",
+      "destination": "public/icons/zap.svg",
+      "sha256": "df4065a87e17195a7d870310dff360e81327a5b5461f34ae7b4f962861784eeb"
+    },
+    {
+      "source": "fonts/roboto-bold.woff2",
+      "destination": "public/fonts/roboto-bold.woff2",
+      "sha256": "0f53e8b0a717ca4ce313eec62b90d41db62c2f4946259a65c93bf8e84c5b0c44"
+    },
+    {
+      "source": "fonts/roboto-condensed-bold.woff2",
+      "destination": "public/fonts/roboto-condensed-bold.woff2",
+      "sha256": "d4f912f1374a9019d4c71868af13ea4d93c0f17d6f1dc73d68e80a7461dec274"
+    },
+    {
+      "source": "fonts/roboto-medium.woff2",
+      "destination": "public/fonts/roboto-medium.woff2",
+      "sha256": "3310766b8f58538d07abded74a2babe1acbe1a3ee820d5b8c8265da666f4fb0c"
+    },
+    {
+      "source": "fonts/roboto-regular.woff2",
+      "destination": "public/fonts/roboto-regular.woff2",
+      "sha256": "796de064b8d80eba7ccacb8ba67d77fdbcdf4b385c844645d452c24537b3108f"
+    }
+  ]
+}

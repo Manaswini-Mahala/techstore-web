@@ -1,0 +1,27 @@
+# TechStore development
+
+- Use React function components, strict TypeScript and CSS Modules. Keep reusable
+  JavaScript and its declarations; do not perform a full-language migration.
+- UI renders snapshots and sends commands. Controllers coordinate workflows;
+  state owns immutable snapshots; services own transport/storage; selectors own
+  derived business values. Do not duplicate domain algorithms inside components.
+- Reuse first. Check `reuse-manifest.json` and source provenance before changing
+  imported modules. Document intentional adaptations rather than hiding drift.
+- Prefer readable, small changes over abstractions, speculative features or new
+  state libraries. Pending routes must remain visibly pending until implemented.
+- Preserve semantic HTML, labels, keyboard/focus behavior, responsive layouts,
+  reduced-motion support and accessible disabled/loading states.
+- Preserve credentialed HTTP, CSRF, exact origins, ownership/epoch guards,
+  idempotency, revision checks, bounded recovery and uncertain-operation handling.
+  Never retry uncertain mutations automatically or weaken guards to unblock UI.
+- Store snapshots passed to `useSyncExternalStore` must retain identity until
+  publication. Subscribe cleanup must work in React Strict Mode.
+- Storybook uses synthetic fixtures and mocked services only. Never connect it to
+  Railway, customer accounts or the private inbox. Keep outbound requests blocked.
+- Keep native Node tests for reused domain logic; use Vitest for React/adapters
+  and Playwright for browser journeys. Add focused behavioral tests. Run lint,
+  typecheck, affected tests and builds; run network-isolated smoke before release.
+- No EDS/DA.live runtime imports, block decoration, RUM, authored HTML fetching
+  or dependencies on sibling repositories. Own all frontend configuration/assets.
+- Never modify `EDS-block-product` or `EDS-payment-backend` without explicit
+  approval. Do not copy secrets, customer data, databases or dependency folders.
