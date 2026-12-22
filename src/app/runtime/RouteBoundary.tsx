@@ -35,6 +35,9 @@ export function RouteBoundary({ children }: { children: ReactNode }) {
   if ((input.pathname === '/local' || input.pathname === '/local/') && metadata.value !== 'local') {
     return <ScopeBoundary href={`${input.pathname}${input.search}`} />
   }
+  if (input.pathname === '/' && metadata.value !== 'dummyjson') {
+    return <ScopeBoundary href={`${input.pathname}${input.search}`} />
+  }
   if (policy.kind === 'invalid') return <NotFoundPage />
   if (policy.kind === 'protected') {
     if (access.kind === 'signin-required') {

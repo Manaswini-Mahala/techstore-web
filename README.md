@@ -1,8 +1,9 @@
 # TechStore Web
 
 Independent React / TypeScript / Vite storefront. Phase 3 connects the reusable
-domain runtime; Gate 4B adds isolated product presentation foundations.
-**Business feature screens remain explicitly pending**. No EDS or
+domain runtime; Gate 4B adds isolated product presentation foundations and Gate 4C
+connects product discovery. **PDP, comparison views and commerce screens remain
+explicitly pending**. No EDS or
 DA.live resources are required. Hosted customer API activation is disabled.
 
 ## Run and validate
@@ -124,7 +125,7 @@ Existing product ID/source/SKU checks, safe `returnTo`, protected-route restorat
 and anonymous redirects are connected. Invalid/missing products fail explicitly;
 unverified sessions cannot render protected pending screens. `/`, `/local`,
 `/product`, root/local cart-checkout-payment-confirmation and authentication/account
-routes exist, but none claims its feature UI is implemented.
+routes exist. Only `/` and `/local` implement feature UI at this gate.
 
 ## Reuse provenance
 
@@ -213,8 +214,58 @@ deadline, then asserts rendering separately. Initialization/render failures stil
 fail validation; no private Storybook globals, catch-and-continue or longer
 assertion timeouts are used.
 
-Wishlist/recommendation-specific presets, feature routes, domain command wiring
-and PDP context migration are intentionally not implemented in this gate.
+Wishlist/recommendation-specific presets and PDP context migration remain deferred.
+
+## Product discovery (Gate 4C)
+
+`/` uses DummyJSON and `/local` uses the owned local catalogue. Navigation between
+sources reloads the document; the route boundary also rejects client-side scope
+mismatches. The foundation showcase has been retired. Unrelated pending screens
+and access policies remain intact.
+
+`src/features/discovery` owns:
+
+- `DiscoveryPage`: runtime composition, media lifecycle, grid/list choice and result
+  windows. Desktop uses six products per page; mobile starts with eight and appends
+  eight. Criteria, catalogue or 1065px mode changes reset the window. An
+  IntersectionObserver progressively appends; Load More is always available as a
+  keyboard-accessible fallback. Observers/media listeners are released on cleanup.
+- `ProductResults`: status presentation and the existing independently styled
+  ProductCard. No discovery CSS reaches into card internals.
+- `DiscoveryToolbar` / `Pagination`: controlled presentation. Mobile reuses the
+  sort control in a sticky sort/filter action bar.
+- `SearchFilters`: debounced search and invalid numeric drafts, desktop sidebar,
+  mobile full-screen native Dialog and filter-group navigation. Valid edits call
+  domain commands immediately. Apply only closes the dialog; invalid prices keep
+  the last valid domain criteria and focus their inline error on Apply.
+- `FacetOptions` / `FilterSummary`: full-catalogue alphabetical facet choices,
+  prefix-only option search, anchored native View All popovers, removable chips
+  and Clear All. Native popovers dismiss on Escape/outside interaction and restore
+  focus. Removing a focused chip focuses the next chip or Clear All.
+- `presentation.ts`: pure catalogue facets, window identity and price presentation.
+  Price amounts/comparisons come only from the shared validated pricing snapshot.
+  The runtime exposes its existing pure `formatMoney` function so React never
+  calls legacy expiry-checking pricing getters during rendering.
+
+`useAppState` and `usePricingState` remain the authoritative subscriptions.
+`selectProducts(snapshot)` retains title-only all-term search, canonical USD
+filter thresholds and existing sorting. Components call `applyFilters`,
+`clearFilters`, `setSort` and `setComparisonSelected`; there is no second filter
+store or Event Bus listener. Comparison selection retains the existing ordered
+three-item limit; comparison views remain Gate 4D work.
+
+Search debounces for the existing 300ms. Clearing search/Clear All and unmounting
+cancel pending work. Sort/comparison/pricing publications do not replace drafts.
+Price fields/chips explicitly say USD even while card prices use authoritative
+INR. Invalid/missing pricing fails closed, without USD display fallback; discount
+and demonstration-content policies stay in the shared service. Cart/wishlist
+controls use runtime commerce readiness and the existing controller commands,
+never direct guest-state mutations. They remain disabled under the default
+customer-API-off runtime. No customer or payment activation is introduced.
+
+New discovery stories use synthetic fixtures only. Filter stories use an isolated,
+uninitialized command instance solely for validation; no application runtime,
+catalogue initialization, FX or customer service is started.
 
 ## Checkout boundary and remaining work
 

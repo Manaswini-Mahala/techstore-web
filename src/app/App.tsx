@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { pendingRoutes } from '../content/routes'
 import { AppLayout } from './layouts/AppLayout'
-import { FoundationPage } from './FoundationPage'
+import { DiscoveryPage } from '../features/discovery/DiscoveryPage'
 import { PendingPage } from './PendingPage'
 import { NotFoundPage } from './NotFoundPage'
 import { RouterRuntime } from './runtime/RouterRuntime'
@@ -13,7 +13,8 @@ export function App() {
       <RouterRuntime />
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<FoundationPage />} />
+          <Route index element={<RouteBoundary><DiscoveryPage /></RouteBoundary>} />
+          <Route path="/local" element={<RouteBoundary><DiscoveryPage /></RouteBoundary>} />
           {pendingRoutes.map(({ path, title, scope }) => (
             <Route key={path} path={path} element={<RouteBoundary><PendingPage title={title} scope={scope} /></RouteBoundary>} />
           ))}

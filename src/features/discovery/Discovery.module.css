@@ -1,0 +1,33 @@
+.discovery { color: var(--ds-color-commerce-text); min-width: 0; }
+.intro { margin-bottom: var(--ds-space-6); overflow-wrap: anywhere; }
+.intro h1 { margin: 0 0 var(--ds-space-2); font-size: var(--ds-font-size-heading-s); }
+.intro p { margin: 0; color: var(--ds-color-commerce-muted); }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--ds-space-6); }
+.results { min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); padding-block: var(--ds-space-4); border-block: 1px solid var(--ds-color-divider); }
+.count { flex: 1 1 120px; margin: 0; }
+.sort { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); min-width: 0; }
+.sort select { width: auto; max-width: 100%; }
+.views { display: flex; gap: var(--ds-space-1); }
+.views [aria-pressed='true'], .pagination [aria-current='page'] { background: var(--ds-color-selected); box-shadow: var(--ds-shadow-selected); }
+.notice { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-supporting); }
+.products { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); list-style: none; margin: var(--ds-space-5) 0; padding: 0; }
+.products > li { display: grid; min-width: 0; }
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-4); }
+.pageNumber { display: inline-flex; gap: var(--ds-space-2); align-items: center; }
+.progress { text-align: center; margin-block: var(--ds-space-4); }
+.mobileActions { position: sticky; bottom: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) 0 max(var(--ds-space-2), env(safe-area-inset-bottom)); border-top: 1px solid var(--ds-color-divider); background: var(--ds-color-surface); }
+.mobileActions select { width: 100%; }
+
+@media (450px <= width < 1065px) {
+  .products[data-layout='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 1065px) {
+  .columns { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); }
+  .products[data-layout='grid'] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-6); }
+}
+
+@media (forced-colors: active) {
+  .views [aria-pressed='true'], .pagination [aria-current='page'] { outline: 2px solid Highlight; }
+}

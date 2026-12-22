@@ -7,6 +7,7 @@ export interface DialogProps {
   readonly open: boolean
   readonly title: string
   readonly description?: string
+  readonly size?: 'regular' | 'fullscreen'
   readonly initialFocusRef?: RefObject<HTMLElement | null>
   readonly onClose: () => void
   readonly children: ReactNode
@@ -20,7 +21,7 @@ function canFocus(element: Element | null): element is HTMLElement {
     && !element.closest('[hidden], [inert]') && element.getClientRects().length > 0
 }
 
-export function Dialog({ open, title, description, initialFocusRef, onClose, children }: DialogProps) {
+export function Dialog({ open, title, description, size = 'regular', initialFocusRef, onClose, children }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -112,6 +113,7 @@ export function Dialog({ open, title, description, initialFocusRef, onClose, chi
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-size={size}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       tabIndex={-1}

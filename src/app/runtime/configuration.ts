@@ -41,7 +41,7 @@ export function createConfiguration(input: unknown, href: string) {
   ))
   const shipping = validateShippingPresentation(shippingFixture)
   const navigation = Object.freeze([
-    Object.freeze({ label: 'Foundation', path: '/', source: 'dummyjson' as const }),
+    Object.freeze({ label: 'Products', path: '/', source: 'dummyjson' as const }),
     Object.freeze({ label: 'Local catalogue', path: '/local/', source: 'local' as const }),
     Object.freeze({ label: 'My account', path: '/account/profile', source: null }),
   ])
@@ -56,9 +56,13 @@ export function createConfiguration(input: unknown, href: string) {
     }),
     navigation,
     pages: Object.freeze({
+      discovery: Object.freeze({
+        dummyjson: Object.freeze({ heading: 'Explore our products', description: 'Discover products from the DummyJSON catalogue. Enriched specifications and variants may include demonstration content.' }),
+        local: Object.freeze({ heading: 'Local product listing', description: 'Explore the TechStore local catalogue. Enriched specifications and variants may include demonstration content.' }),
+      }),
       foundation: Object.freeze({
         heading: 'Runtime foundation',
-        description: 'Shared domain services are connected. Storefront feature UI remains pending.',
+        description: 'Shared domain services are connected. Customer operations and payment submission remain disabled.',
       }),
       contact: Object.freeze({ heading: 'Contact information', description: 'How we can contact you about this order.' }),
       address: Object.freeze({ heading: 'Delivery address', description: 'Where this order should be delivered.' }),

@@ -1586,8 +1586,8 @@
       "destination": "src/components/Dialog/Dialog.tsx",
       "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
       "kind": "adapted",
-      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling.",
-      "sha256": "426ebd5012d568c4bc1d2b3e84d56970ba39d6d88d57e289d708f0f93ee5b232"
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gate 4C adds an explicit full-screen presentation size without altering lifecycle behavior.",
+      "sha256": "0f32d51a8d14843a0072c7c9e42b30e6f6217d128744f7b3ae757417b77d31cc"
     },
     {
       "source": "styles/components.css",
@@ -1596,6 +1596,94 @@
       "kind": "adapted",
       "adaptation": "Retain the owned standalone base; selectively port invalid/disabled controls, checkboxes and visually-hidden utility. No EDS block selectors or lifecycle styles.",
       "sha256": "9313d21865117b9513d47b5d77826c0cd51494b99cdf045205ee2011984ec463"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.js",
+      "destination": "src/features/discovery/DiscoveryPage.tsx",
+      "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
+      "kind": "adapted",
+      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup.",
+      "sha256": "952ddb5db6d40b30f286013ceb3c287846ab9a1b420bb6c8a8f9c29a72525100"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.js",
+      "destination": "src/features/discovery/DiscoveryToolbar.tsx",
+      "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
+      "kind": "adapted",
+      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants; share the sort control between desktop toolbar and mobile actions.",
+      "sha256": "96f4d1c9b003a63929acba03077309d534b2c762731bfbcfb54cab5c08584d3b"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.js",
+      "destination": "src/features/discovery/ProductResults.tsx",
+      "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
+      "kind": "adapted",
+      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes.",
+      "sha256": "5a545aa7f27225875a039f1cf15d6913a1cafa78c29f7dd631f944888427cdc8"
+    },
+    {
+      "source": "blocks/advanced-search-filter/advanced-search-filter.js",
+      "destination": "src/features/discovery/SearchFilters.tsx",
+      "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
+      "kind": "adapted",
+      "adaptation": "React owns only search/numeric drafts and filter presentation. Retain the existing debounce, immediate validated domain commands, canonical USD fields and mobile group navigation. Native shared Dialog replaces EDS lifecycle/pairing. Invalid numeric controls preserve both previous valid bounds; Apply closes rather than commits.",
+      "sha256": "34140f4a530e8ca774bc013672b97b21ee7e2db5376fd72bb25306fd040a1a56"
+    },
+    {
+      "source": "blocks/advanced-search-filter/advanced-search-filter.js",
+      "destination": "src/features/discovery/FacetOptions.tsx",
+      "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
+      "kind": "adapted",
+      "adaptation": "Controlled React facets retain three desktop choices, View All, full-catalogue counts, alphabetic groups and case-insensitive prefix search. A native anchored nonmodal popover replaces imperative options dialogs; clean scroll/resize/observer resources and restore keyboard focus.",
+      "sha256": "4ac81e26adba3832988e138bd84d296558539e5c18c941d15b2e4d30be3889f3"
+    },
+    {
+      "source": "components/filter-summary/filter-summary.js",
+      "destination": "src/features/discovery/FilterSummary.tsx",
+      "sourceSha256": "e6a7663e6c5b104405f9884872071e7fd3a4c94315ab4bb69fabbd36a7213821",
+      "kind": "adapted",
+      "adaptation": "React-controlled chips replace imperative button maps. Project the same discovery criteria into removable labels and Clear All, retaining next-chip/clear focus restoration and native button accessibility.",
+      "sha256": "64398ff948898a16db732fb2ee9093a7ccbf2f15fcccb1f811a4fe025c70d20c"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.js",
+      "destination": "src/features/discovery/Pagination.tsx",
+      "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
+      "kind": "adapted",
+      "adaptation": "Controlled React pagination retains first/last and five neighboring pages, ellipses, Previous/Next boundaries and aria-current. Window ownership stays in the page rather than a second domain store.",
+      "sha256": "438640278270fba5a6a56233f121776ea9fc13d7fdd68755443faeb665707736"
+    },
+    {
+      "source": "blocks/advanced-search-filter/advanced-search-filter.js",
+      "destination": "src/features/discovery/presentation.ts",
+      "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
+      "kind": "adapted",
+      "adaptation": "Extract full-catalogue facet counting, alphabetic initials and prefix matching as pure TypeScript projections. Also project criteria identity from blocks/product-listing/product-listing.js and validated amounts/comparisons from the already-recorded scripts/services/product-pricing-service.js, using the existing pure currency formatter; never recalculate rates or discounts or invoke expiry-checking getters while rendering.",
+      "sha256": "1eff945dfb7db7f572cfc54bee76cff5ed4bf33f5369537d015a9b1185cede74"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.css",
+      "destination": "src/features/discovery/Discovery.module.css",
+      "sourceSha256": "0054ec5a045c263b179caf6e02065abbaff8a9c03c7b22c8750421539d8f0765",
+      "kind": "adapted",
+      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split, mobile single/two-column behavior and sticky actions. Card internals are exclusively styled by Gate 4B.",
+      "sha256": "43059897a5d865654724acb2d4d4f351c2b6aa209e47ce19177d1ca06fb9f3d1"
+    },
+    {
+      "source": "blocks/advanced-search-filter/advanced-search-filter.css",
+      "destination": "src/features/discovery/SearchFilters.module.css",
+      "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
+      "kind": "adapted",
+      "adaptation": "Scope filter groups, chips, anchored options and mobile group navigation using existing tokens. Remove EDS wrappers, authored layouts and block selectors; preserve keyboard focus and forced-colors selection cues.",
+      "sha256": "8a49406704bfbf000a5681a279f3c7c0f3a5c74f9c8e2ae029c3f60ceeb60ff7"
+    },
+    {
+      "source": "blocks/advanced-search-filter/advanced-search-filter.css",
+      "destination": "src/components/Dialog/Dialog.module.css",
+      "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
+      "kind": "adapted",
+      "adaptation": "Retain the owned Gate 4B dialog styles and add an explicit full-screen size adapted from the mobile filter dialog. The shared primitive owns dimensions; feature CSS does not override its descendants or lifecycle.",
+      "sha256": "ef9be85a866d93d554846a3557f276f77c6ceeb4d05a4758d8d343d66ed6bdfd"
     }
   ],
   "schemaVersion": 2

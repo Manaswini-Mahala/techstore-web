@@ -167,7 +167,8 @@ export function createRuntime({
 
   return Object.freeze({
     configuration, state, identity, accountState, authentication, account, commerce,
-    events, pricing, pricingState, commerceState, access, accessState, checkout, paymentEntry,
+    events, pricing, pricingState, formatMoney: currency.formatMoney,
+    commerceState, access, accessState, checkout, paymentEntry,
     start,
     connectNavigation(navigate: (destination: string, replace: boolean) => void) {
       if (routerNavigate) throw new Error('React Router already owns runtime navigation.')
