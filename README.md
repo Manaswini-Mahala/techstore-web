@@ -41,6 +41,13 @@ static-file errors. Development permits Vite's inline refresh preamble; producti
 scripts remain same-origin. Deployment is not configured or authorized here.
 App and Storybook builds currently emit non-blocking large-chunk warnings.
 
+Approved deployment preparations are documented in
+[Cloudflare Pages deployment](docs/DEPLOYMENT.md), including exact build settings,
+directory-scoped asset errors and publication checks. Static builds reject customer
+API activation in every Vite mode; the local development opt-in is unchanged.
+Font, icon and runtime dependency notices ship at `/THIRD-PARTY-NOTICES.txt`.
+Remote creation, push and deployment still require separate approval.
+
 ## Gate 4G closure
 
 Manual visual acceptance was approved on **2026-12-24**. Phase 4 product discovery,
