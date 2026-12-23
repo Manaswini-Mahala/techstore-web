@@ -13,6 +13,8 @@ import { DiscoverySort, DiscoveryToolbar } from './DiscoveryToolbar'
 import { ProductResults } from './ProductResults'
 import { SearchFilters } from './SearchFilters'
 import { Pagination } from './Pagination'
+import { ProductComparison } from '../comparison/ProductComparison'
+import { prepareProductPrice } from '../../components/ProductPrice/presentation'
 import { catalogueFacets, discoveryPresentation, resultCriteria } from './presentation'
 import styles from './Discovery.module.css'
 
@@ -30,7 +32,7 @@ export function DiscoveryPage() {
   const prices = usePricingState()
   const [desktop, setDesktop] = useState(() => window.matchMedia(discoveryDesktopMedia).matches)
   const [layout, setLayout] = useState<'grid' | 'list'>('grid')
-  const [filterDialogOpen, setFilterDialogOpen] = useState(false)
+  const [overlay, setOverlay] = useState<'filters' | 'comparison' | null>(null)
   const [feedback, setFeedback] = useState('')
   const criteria = resultCriteria(app)
   const [windowState, setWindowState] = useState<ResultWindow>({
@@ -55,7 +57,11 @@ export function DiscoveryPage() {
   const end = Math.min(products.length, desktop ? offset + discoveryPresentation.desktopPageSize : windowState.visible)
   const shown = products.slice(offset, end)
   const hasMore = !desktop && app.status === 'ready' && end < products.length
-  if (filterDialogOpen && (desktop || app.status !== 'ready')) setFilterDialogOpen(false)
+  if (overlay !== null && (desktop || app.status !== 'ready' || (overlay === 'comparison' && !app.comparisonIds.length))) setOverlay(null)
+  const comparisonEntries = useMemo(() => app.status !== 'ready' ? [] : app.comparisonIds.flatMap((id) => {
+    const product = app.products.find((candidate) => candidate.id === id)
+    return product ? [{ product, price: prepareProductPrice(product, prices, runtime.formatMoney) }] : []
+  }), [app.status, app.comparisonIds, app.products, prices, runtime])
   const applyFilters = useCallback((changes: Partial<ProductFilters>) => { runtime.state.applyFilters(changes) }, [runtime])
   const clearFilters = useCallback(() => { runtime.state.clearFilters() }, [runtime])
   const loadMore = useCallback(() => {
@@ -105,13 +111,14 @@ export function DiscoveryPage() {
       </header>
       <div className={styles.columns}>
         <SearchFilters filters={app} facets={facets} desktop={desktop} ready={app.status === 'ready'}
-          dialogOpen={filterDialogOpen} onCloseDialog={() => setFilterDialogOpen(false)} onFilters={applyFilters} onClear={clearFilters} />
+          dialogOpen={overlay === 'filters'} onCloseDialog={() => setOverlay((current) => current === 'filters' ? null : current)}
+          onFilters={applyFilters} onClear={clearFilters} />
         <div className={styles.results} aria-busy={app.status === 'idle' || app.status === 'loading'}>
           <DiscoveryToolbar count={products.length} start={products.length ? offset + 1 : 0} end={end}
             ready={app.status === 'ready'} sort={app.sort} layout={layout} desktop={desktop}
             onSort={runtime.state.setSort} onLayout={setLayout} />
           <p className={styles.notice}>Customer operations are disabled in this preview. Cart and wishlist controls remain unavailable.</p>
-          <p role="status">{app.comparisonIds.length} of {app.comparisonLimit} selected for comparison. The comparison view is pending.</p>
+          <p role="status">{app.comparisonIds.length} of {app.comparisonLimit} selected for comparison.</p>
           {feedback && <p role="alert">{feedback}</p>}
           <ProductResults products={shown} snapshot={app} prices={prices} formatMoney={runtime.formatMoney}
             source={runtime.configuration.catalogue.source} layout={layout}
@@ -143,14 +150,22 @@ export function DiscoveryPage() {
               <p role="status">{end} of {products.length} products shown.</p>
             </div>
           )}
-          {!desktop && (
-            <div className={styles.mobileActions}>
-              <DiscoverySort sort={app.sort} ready={app.status === 'ready'} onSort={runtime.state.setSort} />
-              <Button variant="outline" aria-haspopup="dialog" disabled={app.status !== 'ready'} onClick={() => setFilterDialogOpen(true)}>Filters</Button>
-            </div>
-          )}
         </div>
       </div>
+      <ProductComparison entries={comparisonEntries} limit={app.comparisonLimit} status={app.status} desktop={desktop}
+        open={overlay === 'comparison'} onClose={() => setOverlay((current) => current === 'comparison' ? null : current)} fallbackFocusRef={resultsHeading}
+        onRemove={(id) => { runtime.state.setComparisonSelected(id, false) }} onClear={runtime.state.clearComparison} />
+      {!desktop && (
+        <div className={styles.mobileActions}>
+          {app.comparisonIds.length > 0 && (
+            <Button className={styles.compareAction} aria-haspopup="dialog" aria-expanded={overlay === 'comparison'}
+              aria-label={`Expand product comparison, ${app.comparisonIds.length} of ${app.comparisonLimit} selected`}
+              onClick={() => setOverlay('comparison')}>Compare ({app.comparisonIds.length}/{app.comparisonLimit})</Button>
+          )}
+          <DiscoverySort sort={app.sort} ready={app.status === 'ready'} onSort={runtime.state.setSort} />
+          <Button variant="outline" aria-haspopup="dialog" disabled={app.status !== 'ready'} onClick={() => setOverlay('filters')}>Filters</Button>
+        </div>
+      )}
     </section>
   )
 }

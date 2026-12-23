@@ -7,7 +7,7 @@ export interface DialogProps {
   readonly open: boolean
   readonly title: string
   readonly description?: string
-  readonly size?: 'regular' | 'fullscreen'
+  readonly size?: 'regular' | 'fullscreen' | 'sheet'
   readonly initialFocusRef?: RefObject<HTMLElement | null>
   readonly onClose: () => void
   readonly children: ReactNode

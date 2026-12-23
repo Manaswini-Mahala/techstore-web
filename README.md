@@ -242,7 +242,8 @@ and access policies remain intact.
   prefix-only option search, anchored native View All popovers, removable chips
   and Clear All. Native popovers dismiss on Escape/outside interaction and restore
   focus. Removing a focused chip focuses the next chip or Clear All.
-- `presentation.ts`: pure catalogue facets, window identity and price presentation.
+- `presentation.ts`: pure catalogue facets and window identity.
+  Shared price presentation lives in `src/components/ProductPrice/presentation.ts`.
   Price amounts/comparisons come only from the shared validated pricing snapshot.
   The runtime exposes its existing pure `formatMoney` function so React never
   calls legacy expiry-checking pricing getters during rendering.
@@ -252,7 +253,7 @@ and access policies remain intact.
 filter thresholds and existing sorting. Components call `applyFilters`,
 `clearFilters`, `setSort` and `setComparisonSelected`; there is no second filter
 store or Event Bus listener. Comparison selection retains the existing ordered
-three-item limit; comparison views remain Gate 4D work.
+three-item limit; comparison presentation is implemented in Gate 4D.
 
 Search debounces for the existing 300ms. Clearing search/Clear All and unmounting
 cancel pending work. Sort/comparison/pricing publications do not replace drafts.
@@ -266,6 +267,38 @@ customer-API-off runtime. No customer or payment activation is introduced.
 New discovery stories use synthetic fixtures only. Filter stories use an isolated,
 uninitialized command instance solely for validation; no application runtime,
 catalogue initialization, FX or customer service is started.
+
+## Product comparison (Gate 4D)
+
+`src/features/comparison` owns the independently renderable `ProductComparison`,
+its CSS Module, pure specification projection, unit tests and synthetic stories.
+Discovery resolves selected IDs against the complete catalogue in insertion
+order. Existing `setComparisonSelected` and `clearComparison` commands remain
+the only selection writers. Filtering, sorting, result windows and layout changes
+cannot replace comparison selection. There is no comparison store, controller,
+fetch path, singleton access or Event Bus subscription.
+
+The semantic table has product-only columns, spanning specification groups and
+labels, and explicit product/group/label header associations on every value cell.
+The projection preserves upstream section order, supplied labels and key insertion
+order, omits wholly absent rows and uses `Not available` for individual gaps.
+Numeric zero and boolean false remain meaningful. Runtime catalogue validation
+still requires string specifications; the presentation boundary also supports
+scalar fixtures without relaxing domain validation.
+
+The same table renders outside the desktop sidebar or in a mobile bottom sheet.
+The shared native Dialog adds opt-in `sheet` sizing; regular/fullscreen behavior
+is unchanged. One UI-local overlay choice coordinates Filters and Comparison.
+The mobile action bar exposes selected count, sorting and Filters. Removing the
+last product closes the sheet and returns focus to the discovery heading; ordinary
+closure restores its trigger. Responsive transition restores focus to the desktop
+comparison region. Focused removal advances to the next removal control.
+
+Cards and comparison share the existing pure price projection. Only validated
+INR snapshots reach presentation; pricing expiry, resume refresh, discount policy
+and fail-closed behavior remain owned by the unchanged runtime/service lifecycle.
+No customer or payment functionality is activated. Comparison stories do not
+initialize runtime or make external requests.
 
 ## Checkout boundary and remaining work
 
@@ -289,5 +322,5 @@ owners; disposal cancels its location waiter.
 
 Backend EDS currency fetching and pinned frontend-module packaging remain
 separate, unchanged backend dependencies. No backend/server configuration or
-database is changed. Next gate: discovery routes and domain-connected UI;
-then authentication/cart and the checkout/payment recovery assembly.
+database is changed. Next gate: PDP (Gate 4E); authentication/cart and the
+checkout/payment recovery assembly remain separately deferred.

@@ -1,9 +1,6 @@
 import type { Product } from '../../domain/models/product'
-import type { ProductDiscoveryState, ProductPricingSnapshot } from '../../domain/models/product-discovery'
-import type { CurrencyServiceContract } from '../../domain/models/services'
-import type { PricePresentation } from '../../components/ProductPrice/ProductPrice'
+import type { ProductDiscoveryState } from '../../domain/models/product-discovery'
 import { selectAvailability } from '../../domain/selectors/product-selectors.js'
-import { selectCartUnitPrice } from '../../domain/selectors/cart-selectors.js'
 
 export const discoveryPresentation = Object.freeze({
   desktopPageSize: 6,
@@ -51,27 +48,6 @@ export function facetInitial(value: string) {
 export function matchingFacetOptions(options: readonly FacetOption[], query: string) {
   const prefix = query.trim().toLocaleLowerCase('en')
   return options.filter(({ label }) => label.trim().toLocaleLowerCase('en').startsWith(prefix))
-}
-
-export function prepareProductPrice(
-  product: Readonly<Product>, snapshot: ProductPricingSnapshot, formatMoney: CurrencyServiceContract['formatMoney'],
-): PricePresentation {
-  if (!Number.isFinite(product.price) || snapshot.status === 'error') return { status: 'unavailable' }
-  if (snapshot.status !== 'ready') return { status: 'loading' }
-  const amount = selectCartUnitPrice(snapshot, product.id, undefined)
-  if (!amount) return { status: 'unavailable' }
-  const comparison = Object.hasOwn(snapshot.comparisons, product.id) ? snapshot.comparisons[product.id] : undefined
-  return {
-    status: 'ready', text: formatMoney(amount),
-    ...(comparison ? {
-      comparison: {
-        originalText: formatMoney(comparison.original),
-        ...(comparison.percentage > 0 ? {
-          discountLabel: `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(comparison.percentage)}% off`,
-        } : {}),
-      },
-    } : {}),
-  }
 }
 
 export function resultCriteria(state: ProductDiscoveryState) {

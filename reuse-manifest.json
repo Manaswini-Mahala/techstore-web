@@ -1586,8 +1586,8 @@
       "destination": "src/components/Dialog/Dialog.tsx",
       "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
       "kind": "adapted",
-      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gate 4C adds an explicit full-screen presentation size without altering lifecycle behavior.",
-      "sha256": "0f32d51a8d14843a0072c7c9e42b30e6f6217d128744f7b3ae757417b77d31cc"
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior.",
+      "sha256": "a166d83d64a5c8050d6cbbd76bb0826f3975d017a9330894478154a61736c8c3"
     },
     {
       "source": "styles/components.css",
@@ -1603,7 +1603,7 @@
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
       "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup.",
-      "sha256": "952ddb5db6d40b30f286013ceb3c287846ab9a1b420bb6c8a8f9c29a72525100"
+      "sha256": "93b0e47d21753261d04849446cfcebfe9e0fb56c4878bccd7b733abfc5353a77"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -1619,7 +1619,7 @@
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
       "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes.",
-      "sha256": "5a545aa7f27225875a039f1cf15d6913a1cafa78c29f7dd631f944888427cdc8"
+      "sha256": "b8435031be05b9e3702c4671e26ba4889533e01430f629a89a0737080ba8c0eb"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
@@ -1658,8 +1658,8 @@
       "destination": "src/features/discovery/presentation.ts",
       "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
       "kind": "adapted",
-      "adaptation": "Extract full-catalogue facet counting, alphabetic initials and prefix matching as pure TypeScript projections. Also project criteria identity from blocks/product-listing/product-listing.js and validated amounts/comparisons from the already-recorded scripts/services/product-pricing-service.js, using the existing pure currency formatter; never recalculate rates or discounts or invoke expiry-checking getters while rendering.",
-      "sha256": "1eff945dfb7db7f572cfc54bee76cff5ed4bf33f5369537d015a9b1185cede74"
+      "adaptation": "Extract full-catalogue facet counting, alphabetic initials and prefix matching as pure TypeScript projections. Also project criteria identity from blocks/product-listing/product-listing.js. Gate 4D moves the unchanged validated-price projection into the shared ProductPrice presentation module.",
+      "sha256": "02e190cfe6e70200b245a08e79a2ee07222406593f1e56257d31ca25ee7fe47f"
     },
     {
       "source": "blocks/product-listing/product-listing.css",
@@ -1667,7 +1667,7 @@
       "sourceSha256": "0054ec5a045c263b179caf6e02065abbaff8a9c03c7b22c8750421539d8f0765",
       "kind": "adapted",
       "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split, mobile single/two-column behavior and sticky actions. Card internals are exclusively styled by Gate 4B.",
-      "sha256": "43059897a5d865654724acb2d4d4f351c2b6aa209e47ce19177d1ca06fb9f3d1"
+      "sha256": "455770d886fde3dc400be6d73bce5ca5f3fa1f2e98740a779c183a52014e7ec2"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.css",
@@ -1682,8 +1682,64 @@
       "destination": "src/components/Dialog/Dialog.module.css",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4B dialog styles and add an explicit full-screen size adapted from the mobile filter dialog. The shared primitive owns dimensions; feature CSS does not override its descendants or lifecycle.",
-      "sha256": "ef9be85a866d93d554846a3557f276f77c6ceeb4d05a4758d8d343d66ed6bdfd"
+      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Regular and full-screen sizes and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants.",
+      "sha256": "4c39f856abf4ae7d38db4325e507c595b6da40a3fe3cee4ecd955aa68f2cc91d"
+    },
+    {
+      "source": "scripts/services/product-pricing-service.js",
+      "destination": "src/components/ProductPrice/presentation.ts",
+      "sourceSha256": "fe8164ee0aebd20dbd37755fd6a7bce70dcba80beb8a42dd33f0cc95e02f8aa2",
+      "kind": "adapted",
+      "adaptation": "Move the existing Gate 4C pure price projection unchanged into shared presentation for cards and comparison. Use validated pricing snapshots, selectCartUnitPrice and the pure currency formatter; never calculate rates or discounts or call publishing legacy pricing getters during React rendering.",
+      "sha256": "2ed08937710716824071229fcd5c5ff176eb5185a4273f48385f50636b07a590"
+    },
+    {
+      "source": "blocks/product-comparison/product-comparison.js",
+      "destination": "src/features/comparison/presentation.ts",
+      "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59",
+      "kind": "adapted",
+      "adaptation": "Extract upstream section classification, supplied-key insertion order, base attributes and missing-value presentation into a pure TypeScript projection. Preserve zero and false scalars explicitly while keeping normalized catalogue contracts unchanged. No invented specifications or business-state calculations.",
+      "sha256": "5ca92eac566b9e0b5c79005acfd2485acca303bd8a9a4a6ccde4022e0551e791"
+    },
+    {
+      "source": "blocks/product-comparison/product-comparison.js",
+      "destination": "src/features/comparison/ProductComparison.tsx",
+      "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59",
+      "kind": "adapted",
+      "adaptation": "Replace EDS DOM decoration, context lookup and Event Bus pairing with controlled React presentation. Retain product-only semantic table columns, spanning groups/labels, explicit header associations and focus-aware removal. Reuse shared ProductImage, ProductPrice, Button and native Dialog. Discovery supplies ordered complete-catalogue entries and owns the exclusive mobile overlay choice.",
+      "sha256": "d60e4f58b28b793fa3eda2bc8ec4429e06533cfac6e47678c7bfa57854d7c784"
+    },
+    {
+      "source": "blocks/product-comparison/product-comparison.css",
+      "destination": "src/features/comparison/ProductComparison.module.css",
+      "sourceSha256": "38f5180f9445845af20e8ea1ad63f6f1fb4a599d04158ec79febe95e3bded4b8",
+      "kind": "adapted",
+      "adaptation": "Scope comparison typography, product-only column alignment, spanning specification groups and sticky labels to a CSS Module. Preserve upstream 220px minimum product columns, contained horizontal scrolling and 1065px behavior using existing tokens. Shared Dialog owns bottom-sheet dimensions; discovery owns its combined mobile action bar, avoiding imperative positioning observers.",
+      "sha256": "db0407528e50a8377cf822adf71587ea7963761f1a75c049e5d9001584cb1878"
+    },
+    {
+      "source": "test/product-comparison.browser.js",
+      "destination": "src/features/comparison/presentation.test.ts",
+      "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
+      "kind": "adapted",
+      "adaptation": "Translate upstream dynamic-attribute, insertion-order, missing-key and zero-value expectations into isolated pure projection tests; extend explicit numeric-zero/boolean-false scalar cases without modifying domain input validation.",
+      "sha256": "a9bd8a2c0e2311766d093bc254a84841bb52fe77b155ff8f04f1ee7122ae51ee"
+    },
+    {
+      "source": "test/product-comparison.browser.js",
+      "destination": "src/features/comparison/ProductComparison.test.tsx",
+      "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
+      "kind": "adapted",
+      "adaptation": "Adapt upstream table header-association, controlled removal/focus and empty-heading expectations to independently rendered React presentation with synthetic data and callbacks.",
+      "sha256": "0874a99d639bf7484517e466f3f1c94e058d8d5bf80d5c30208725b747b5859f"
+    },
+    {
+      "source": "test/product-comparison.browser.js",
+      "destination": "tests/e2e/discovery.spec.ts",
+      "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
+      "kind": "adapted",
+      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts.",
+      "sha256": "abc517b4056288397683aee44f4f4aa7088538f96bb32e3b9e2520c15621dde2"
     }
   ],
   "schemaVersion": 2

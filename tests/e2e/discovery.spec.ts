@@ -9,6 +9,11 @@ interface SyntheticProduct {
   brand: string
   category: string
   description: string
+  rating?: number
+  availability?: boolean
+  specifications?: Record<string, string>
+  warrantyInformation?: string
+  shippingInformation?: string
 }
 interface DiscoveryFixture {
   products: SyntheticProduct[]
@@ -191,7 +196,7 @@ test('three comparison selections remain ordered across pages and allow deselect
   await expect(comparisons.nth(0)).toBeChecked()
   await comparisons.nth(1).uncheck()
   await comparisons.nth(3).check()
-  await expect(page.getByText('3 of 3 selected for comparison. The comparison view is pending.')).toBeVisible()
+  await expect(page.getByText('3 of 3 selected for comparison.', { exact: true })).toBeVisible()
 })
 
 test('mobile progressive fallback appends eight and resets on sort with two-column cards', async ({ page, discoveryFixture: fixture }) => {
@@ -353,5 +358,229 @@ test('discovery filter and pagination stories stay isolated without runtime prov
     await page.goto(`http://127.0.0.1:6006/iframe.html?id=${story}&viewMode=story`)
     await page.waitForFunction((id) => document.documentElement.dataset.storybookPrepared === id, story)
     await expect(page.getByRole('button', { name: control, exact: true })).toBeVisible()
+  }
+})
+
+for (const path of ['/', '/local']) {
+  test(`${path} comparison preserves complete-catalogue order, synchronization, pricing and table associations`, async ({ page, discoveryFixture: fixture }) => {
+    fixture.products[0] = {
+      ...fixture.products[0]!, rating: 0, availability: false,
+      specifications: { Memory: '16GB', Weight: '1kg', Blank: '', toString: 'Supplied' },
+      warrantyInformation: '1 year', shippingInformation: '3 days',
+    }
+    fixture.products[1] = {
+      ...fixture.products[1]!, specifications: { Resolution: '4K', Memory: '8GB', Ports: '0', Wireless: 'false' },
+      warrantyInformation: '2 years',
+    }
+    await page.goto(path)
+    const section = page.getByRole('region', { name: 'Product Comparison', exact: true })
+    await expect(section.getByRole('heading', { name: 'Product Comparison', level: 2 })).toBeVisible()
+    await expect(section.getByText('Select products to compare their features and specifications.')).toBeVisible()
+    await expect(section.getByText(/Select up to/)).toHaveCount(0)
+    const list = page.getByRole('list', { name: 'Products', exact: true })
+    const checks = list.getByRole('checkbox', { name: /^Compare / })
+    await checks.nth(1).check()
+    await checks.nth(0).check()
+    await checks.nth(2).check()
+    const table = section.getByRole('table')
+    await expect(table.getByRole('columnheader')).toHaveText([
+      /Red Tablet 02/, /Blue Laptop 01/, /Blue Laptop 03/,
+    ])
+    await expect(table).toContainText('900.00')
+    await expect(table).toContainText('0 out of 5')
+    if (path === '/local') {
+      await expect(table.locator('[data-attribute="spec:Memory"]')).toHaveText('8GB16GBNot available')
+      await expect(table.locator('[data-attribute="spec:Wireless"]')).toHaveText('falseNot availableNot available')
+      await expect(table.locator('[data-attribute="spec:Blank"]')).toHaveCount(0)
+    } else {
+      await expect(table.locator('[data-attribute="spec:Warranty"]')).toHaveText('2 years1 yearNot available')
+    }
+    const associations = await table.evaluate((element) => [...element.querySelectorAll('td')].every((cell) => {
+      const headers = cell.headers.split(' ').map((id) => document.getElementById(id))
+      return headers.length === 3 && headers[0]?.getAttribute('scope') === 'col'
+        && headers[1]?.getAttribute('scope') === 'rowgroup' && headers[2]?.getAttribute('scope') === 'row'
+        && headers.slice(1).every((header) => header?.getAttribute('colspan') === '3')
+    }))
+    expect(associations).toBe(true)
+    await expect(checks.nth(3)).toBeDisabled()
+    await expect(checks.nth(0)).toBeEnabled()
+    await page.getByRole('button', { name: 'Page 2', exact: true }).click()
+    await page.getByRole('combobox', { name: 'Sort products' }).selectOption('name-desc')
+    await page.getByRole('button', { name: 'List', exact: true }).click()
+    await page.getByRole('searchbox', { name: 'Search products', exact: true }).fill('no matches')
+    await expect(page.getByText('No products match your filters.')).toBeVisible()
+    await expect(table.getByRole('columnheader')).toHaveText([/Red Tablet 02/, /Blue Laptop 01/, /Blue Laptop 03/])
+    const remove = table.getByRole('button', { name: 'Remove Blue Laptop 01 from comparison', exact: true })
+    await remove.focus()
+    await page.keyboard.press('Enter')
+    await expect(table.getByRole('button', { name: 'Remove Blue Laptop 03 from comparison', exact: true })).toBeFocused()
+    await page.getByRole('button', { name: 'Clear search', exact: true }).click()
+    await page.getByRole('combobox', { name: 'Sort products' }).selectOption('price-asc')
+    await expect(checks.nth(0)).not.toBeChecked()
+    await expect(checks.nth(3)).toBeEnabled()
+    await checks.nth(3).check()
+    await expect(table.getByRole('columnheader')).toHaveText([/Red Tablet 02/, /Blue Laptop 03/, /Red Tablet 04/])
+    await section.getByRole('button', { name: 'Clear Comparison', exact: true }).click()
+    await expect(table).toHaveCount(0)
+    await expect(section).toBeFocused()
+    await expect(section.getByRole('heading', { level: 2 })).toBeVisible()
+    await expect(checks.nth(1)).not.toBeChecked()
+    expect(fixture.catalogueRequests).toHaveLength(1)
+    expect(fixture.pricingRequests).toHaveLength(1)
+  })
+}
+
+test('mobile comparison sheet traps focus, restores the trigger and closes on final removal or Clear All', async ({ page, discoveryFixture: fixture }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/')
+  const checks = page.getByRole('list', { name: 'Products', exact: true }).getByRole('checkbox')
+  await checks.nth(0).check()
+  await checks.nth(1).check()
+  const trigger = page.getByRole('button', { name: 'Expand product comparison, 2 of 3 selected', exact: true })
+  await expect(trigger).toHaveText('Compare (2/3)')
+  await page.evaluate(() => scrollTo(0, 0))
+  await expect(trigger).toBeInViewport()
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const sheet = page.getByRole('dialog', { name: 'Product Comparison', exact: true })
+  await expect(sheet).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden')
+  await expect(sheet.getByRole('button', { name: 'Close Product Comparison', exact: true })).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(sheet.getByRole('button', { name: 'Clear Comparison', exact: true })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(sheet.getByRole('button', { name: 'Close Product Comparison', exact: true })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  await trigger.click()
+  await sheet.getByRole('button', { name: 'Remove Blue Laptop 01 from comparison', exact: true }).click()
+  await expect(sheet.getByRole('button', { name: 'Remove Red Tablet 02 from comparison', exact: true })).toBeFocused()
+  await sheet.getByRole('button', { name: 'Remove Red Tablet 02 from comparison', exact: true }).click()
+  await expect(sheet).not.toBeVisible()
+  await expect(page.getByRole('button', { name: /^Expand product comparison/ })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Explore our products', exact: true })).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  await checks.nth(0).check()
+  await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+  await sheet.getByRole('button', { name: 'Clear Comparison', exact: true }).click()
+  await expect(sheet).not.toBeVisible()
+  await expect(checks.nth(0)).not.toBeChecked()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  expect(fixture.catalogueRequests).toHaveLength(1)
+  expect(fixture.pricingRequests).toHaveLength(1)
+})
+
+test('Filter and Comparison requests are exclusive and release scrolling on route departure', async ({ page }) => {
+  await page.setViewportSize({ width: 540, height: 900 })
+  await page.goto('/')
+  await page.getByRole('checkbox', { name: 'Compare Blue Laptop 01', exact: true }).check()
+  await page.getByRole('button', { name: 'Filters', exact: true }).click()
+  const filters = page.getByRole('dialog', { name: 'Filters', exact: true })
+  await expect(filters).toBeVisible()
+  // Dispatch a competing UI request while the other trigger is inert.
+  await page.getByRole('button', { name: /^Expand product comparison/, includeHidden: true }).evaluate((button: HTMLButtonElement) => button.click())
+  const comparison = page.getByRole('dialog', { name: 'Product Comparison', exact: true })
+  await expect(comparison).toBeVisible()
+  await expect(filters).not.toBeVisible()
+  expect(await page.locator('dialog[open]').count()).toBe(1)
+  await page.getByRole('button', { name: 'Filters', exact: true, includeHidden: true }).evaluate((button: HTMLButtonElement) => button.click())
+  await expect(filters).toBeVisible()
+  await expect(comparison).not.toBeVisible()
+  expect(await page.locator('dialog[open]').count()).toBe(1)
+  await page.keyboard.press('Escape')
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+  await page.evaluate(() => {
+    history.pushState(null, '', '/product?productId=1001&source=dummyjson')
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await expect(page.getByRole('heading', { name: 'Product detail', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  expect(await page.locator('dialog[open]').count()).toBe(0)
+})
+
+test('1064px/1065px comparison transitions preserve selection and move focus out of the closed sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 1064, height: 900 })
+  await page.goto('/local')
+  await page.getByRole('checkbox', { name: 'Compare Blue Laptop 01', exact: true }).check()
+  await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+  const sheet = page.getByRole('dialog', { name: 'Product Comparison', exact: true })
+  await expect(sheet).toBeVisible()
+  await page.setViewportSize({ width: 1065, height: 900 })
+  await expect(sheet).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Selected product comparison', exact: true })).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  await expect(page.getByRole('columnheader', { name: 'Blue Laptop 01', exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 1064, height: 900 })
+  await expect(page.getByRole('button', { name: 'Expand product comparison, 1 of 3 selected', exact: true })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Product Comparison', exact: true })).not.toBeVisible()
+  await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+  await expect(sheet.getByRole('columnheader')).toHaveCount(1)
+})
+
+test('comparison contains long content in a narrow sheet with aligned product columns and spanning labels', async ({ page, discoveryFixture: fixture }) => {
+  const long = 'LongUnbrokenContent'.repeat(30)
+  fixture.products = fixture.products.slice(0, 3).map((product, index) => ({
+    ...product, name: `${product.name} ${long}`, title: `${product.title} ${long}`,
+    specifications: { [`Memory ${long}`]: `${index} ${long}` },
+  }))
+  await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' })
+  await page.setViewportSize({ width: 320, height: 812 })
+  await page.goto('/local')
+  const checks = page.getByRole('list', { name: 'Products', exact: true }).getByRole('checkbox')
+  for (let index = 0; index < 3; index += 1) await checks.nth(index).check()
+  await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+  const sheet = page.getByRole('dialog', { name: 'Product Comparison', exact: true })
+  const region = sheet.getByRole('region', { name: 'Selected product comparison', exact: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(await region.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true)
+  const aligned = await sheet.getByRole('table').evaluate((table) => {
+    const headers = [...table.querySelectorAll('thead th')].map((cell) => cell.getBoundingClientRect())
+    return [...table.querySelectorAll('tbody tr[data-attribute]')].every((row) =>
+      [...row.children].every((cell, index) => {
+        const bounds = cell.getBoundingClientRect()
+        return Math.abs(bounds.left - headers[index]!.left) < 1 && Math.abs(bounds.width - headers[index]!.width) < 1
+      }))
+  })
+  expect(aligned).toBe(true)
+  await region.focus()
+  await expect(region).toHaveCSS('outline-width', '3px')
+  await page.keyboard.press('Escape')
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+})
+
+test('comparison shares loading and fail-closed INR pricing without extra requests', async ({ page, discoveryFixture: fixture }) => {
+  let release = () => {}
+  fixture.pricingGate = new Promise<void>((resolve) => { release = resolve })
+  fixture.ratesFail = true
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('checkbox', { name: 'Compare Red Tablet 02', exact: true }).check()
+  const comparison = page.getByRole('region', { name: 'Product Comparison', exact: true })
+  await expect(comparison.getByText('Loading price...', { exact: true })).toBeVisible()
+  release()
+  await expect(comparison.getByText('Price unavailable', { exact: true })).toBeVisible()
+  await expect(comparison).not.toContainText('USD')
+  expect(fixture.pricingRequests).toHaveLength(1)
+  expect(fixture.catalogueRequests).toHaveLength(1)
+})
+
+test('comparison stories render and remove synthetic products without runtime or external requests', async ({ page }) => {
+  for (const story of ['empty', 'one-product', 'two-products', 'mixed-specifications', 'missing-and-zero-values', 'loading-price', 'unavailable-price', 'long-content', 'narrow-sheet']) {
+    const id = `features-productcomparison--${story}`
+    if (story === 'narrow-sheet') await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(`http://127.0.0.1:6006/iframe.html?id=${id}&viewMode=story`)
+    await page.waitForFunction((storyId) => document.documentElement.dataset.storybookPrepared === storyId, id)
+    await expect(page.getByRole('heading', { name: 'Product Comparison', exact: true }).first()).toBeVisible()
+    if (story === 'narrow-sheet') {
+      await page.getByRole('button', { name: 'Compare (3/3)', exact: true }).click()
+      await expect(page.getByRole('dialog', { name: 'Product Comparison', exact: true })).toBeVisible()
+      await page.keyboard.press('Escape')
+    } else if (story === 'mixed-specifications') {
+      await page.getByRole('button', { name: /^Remove .* from comparison$/ }).first().click()
+      await expect(page.getByRole('columnheader')).toHaveCount(2)
+      await page.getByRole('button', { name: 'Clear Comparison', exact: true }).click()
+      await expect(page.getByRole('table')).toHaveCount(0)
+    }
   }
 })

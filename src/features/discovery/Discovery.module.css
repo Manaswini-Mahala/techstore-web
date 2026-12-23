@@ -18,6 +18,7 @@
 .progress { text-align: center; margin-block: var(--ds-space-4); }
 .mobileActions { position: sticky; bottom: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) 0 max(var(--ds-space-2), env(safe-area-inset-bottom)); border-top: 1px solid var(--ds-color-divider); background: var(--ds-color-surface); }
 .mobileActions select { width: 100%; }
+.compareAction { grid-column: 1 / -1; width: 100%; }
 
 @media (450px <= width < 1065px) {
   .products[data-layout='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
