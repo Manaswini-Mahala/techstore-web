@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router-dom'
 import { ProductComparison } from './ProductComparison'
 import type { ProductComparisonProps } from './ProductComparison'
 
@@ -8,11 +9,11 @@ const props: ProductComparisonProps = {
     { product: { id: 'one', name: 'First product', sourceCurrency: 'USD', rating: 0, specifications: { Memory: '0', Wireless: false } }, price: { status: 'ready', text: 'INR 0.00' } },
     { product: { id: 'two', name: 'Second product', sourceCurrency: 'USD', specifications: { Resolution: '4K' } }, price: { status: 'loading' } },
   ],
-  limit: 3, status: 'ready', desktop: true, open: false, onClose: vi.fn(), onRemove: vi.fn(), onClear: vi.fn(),
+  source: 'local', limit: 3, status: 'ready', desktop: true, open: false, onClose: vi.fn(), onRemove: vi.fn(), onClear: vi.fn(),
 }
 describe('independent product comparison', () => {
   it('renders only product columns with explicit product, group and label header associations', () => {
-    render(<ProductComparison {...props} />)
+    render(<ProductComparison {...props} />, { wrapper: MemoryRouter })
     const table = screen.getByRole('table')
     expect(within(table).getAllByRole('columnheader')).toHaveLength(2)
     expect(within(table).getByRole('columnheader', { name: 'First product' })).toBeVisible()
@@ -35,7 +36,7 @@ describe('independent product comparison', () => {
   it('uses controlled removal and Clear All, restoring focus after a removed column', () => {
     const onRemove = vi.fn()
     const onClear = vi.fn()
-    const { rerender } = render(<ProductComparison {...props} onRemove={onRemove} onClear={onClear} />)
+    const { rerender } = render(<ProductComparison {...props} onRemove={onRemove} onClear={onClear} />, { wrapper: MemoryRouter })
     const first = screen.getByRole('button', { name: 'Remove First product from comparison' })
     first.focus()
     fireEvent.click(first)
@@ -48,7 +49,7 @@ describe('independent product comparison', () => {
   })
 
   it('retains the H2 and empty prompt, without a table or selected-only description', () => {
-    render(<ProductComparison {...props} entries={[]} />)
+    render(<ProductComparison {...props} entries={[]} />, { wrapper: MemoryRouter })
     expect(screen.getByRole('heading', { name: 'Product Comparison', level: 2 })).toBeVisible()
     expect(screen.getByRole('status')).toHaveTextContent('Select products to compare their features and specifications.')
     expect(screen.queryByText(/Select up to/)).not.toBeInTheDocument()

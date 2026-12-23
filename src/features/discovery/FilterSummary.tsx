@@ -1,16 +1,18 @@
 import { useLayoutEffect, useRef } from 'react'
+import type { RefObject } from 'react'
 import { Button } from '../../components/Button/Button'
 import type { ProductFilters } from '../../domain/models/product-discovery'
-import styles from './SearchFilters.module.css'
+import styles from './SearchFilters.module.scss'
 
 export interface FilterSummaryProps {
   readonly filters: ProductFilters
   readonly onRemove: (changes: Partial<ProductFilters>) => void
   readonly onClear: () => void
   readonly disabled?: boolean
+  readonly externalClearRef?: RefObject<HTMLButtonElement | null>
 }
 
-export function FilterSummary({ filters, onRemove, onClear, disabled }: FilterSummaryProps) {
+export function FilterSummary({ filters, onRemove, onClear, disabled, externalClearRef }: FilterSummaryProps) {
   const list = useRef<HTMLUListElement>(null)
   const clear = useRef<HTMLButtonElement>(null)
   const removedFocusIndex = useRef<number | null>(null)
@@ -38,9 +40,9 @@ export function FilterSummary({ filters, onRemove, onClear, disabled }: FilterSu
     if (index === null) return
     removedFocusIndex.current = null
     const buttons = list.current?.querySelectorAll('button')
-    const next = buttons?.[Math.min(index, buttons.length - 1)] ?? clear.current
+    const next = buttons?.[Math.min(index, buttons.length - 1)] ?? (externalClearRef ?? clear).current
     next?.focus({ preventScroll: true })
-  }, [chips.length])
+  }, [chips.length, externalClearRef])
   return (
     <section className={styles.summary} aria-label="Applied filters">
       <p role="status">{chips.length} active {chips.length === 1 ? 'filter' : 'filters'}</p>
@@ -52,7 +54,7 @@ export function FilterSummary({ filters, onRemove, onClear, disabled }: FilterSu
           }}>{label} <span aria-hidden="true">x</span></Button></li>
         ))}
       </ul>
-      <Button ref={clear} variant="outline" disabled={disabled} onClick={onClear}>Clear all</Button>
+      {!externalClearRef && <Button ref={clear} variant="outline" disabled={disabled} onClick={onClear}>Clear all</Button>}
     </section>
   )
 }

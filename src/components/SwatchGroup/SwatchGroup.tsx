@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { ProductVariantAxis, ProductVariantPresentation } from '../../domain/models/product'
 import { ProductImage } from '../ProductImage/ProductImage'
-import styles from './SwatchGroup.module.css'
+import styles from './SwatchGroup.module.scss'
 
 export interface SwatchOptionState {
   readonly disabled?: boolean

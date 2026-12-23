@@ -40,13 +40,15 @@ const test = base.extend<{ networkGuard: undefined }>({
   }, { auto: true }],
 })
 
-test('development shell renders, navigates and uses local fonts without external requests', async ({ page }) => {
+test('storefront shell renders, navigates and uses local fonts without diagnostics or unexpected requests', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore our products')
-  await expect(page.getByTestId('catalogue-status')).toContainText('dummyjson: ready (1 products)')
-  await expect(page.getByTestId('pricing-status')).toHaveText('INR: ready')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article').locator('p[data-status="ready"]')).toContainText('₹9,000.00')
+  await expect(page.getByRole('complementary', { name: 'Application runtime' })).toHaveCount(0)
+  await expect(page.getByText('Storefront preview', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'List', exact: true }).click()
   await expect(page.getByRole('button', { name: 'List', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('link', { name: 'Local catalogue', exact: true }).click()
@@ -84,7 +86,7 @@ for (const { path, title } of pendingRoutes) {
       await expect(page.getByRole('alert')).toContainText('Your session could not be verified')
     } else {
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-      await expect(page.getByText('This route is not implemented.', { exact: false })).toBeVisible()
+      await expect(page.getByText('This page is currently unavailable.', { exact: false })).toBeVisible()
     }
     await expect(page.getByRole('button')).toHaveCount(0)
   })
@@ -98,14 +100,15 @@ test('route changes retain one catalogue/pricing initialization and keep custome
     if (request.url().startsWith('https://api.frankfurter.dev/')) rates.push(request.url())
   })
   await page.goto('/')
-  await expect(page.getByTestId('pricing-status')).toHaveText('INR: ready')
+  await expect(page.getByRole('article').locator('p[data-status="ready"]')).toContainText('₹9,000.00')
   await page.getByRole('link', { name: 'My account', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Protected page unavailable' })).toBeVisible()
   await page.getByRole('link', { name: 'Products', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore our products')
   expect(catalogues).toHaveLength(1)
   expect(rates).toHaveLength(1)
-  await expect(page.getByText('Disabled; no customer API requests', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Add Synthetic laptop to cart', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Add Synthetic laptop to wishlist', exact: true })).toBeDisabled()
 })
 
 test('missing and invalid product references never become successful products', async ({ page }) => {
@@ -120,8 +123,9 @@ test('missing and invalid product references never become successful products', 
 test('an unavailable INR rate stays unavailable rather than displaying USD fallback prices', async ({ context, page }) => {
   await context.route('https://api.frankfurter.dev/**', (route) => route.fulfill({ status: 503, json: { error: 'Synthetic outage' } }))
   await page.goto('/')
-  await expect(page.getByTestId('catalogue-status')).toContainText('ready')
-  await expect(page.getByTestId('pricing-status')).toHaveText('INR: error - Prices are unavailable.')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article').locator('p[data-status="unavailable"]')).toHaveText('Price unavailable')
+  await expect(page.getByRole('article').locator('p[data-status="ready"]')).toHaveCount(0)
 })
 
 test('password reset fragments are scrubbed before the pending screen renders', async ({ page }) => {
@@ -134,6 +138,13 @@ test('password reset fragments are scrubbed before the pending screen renders', 
 test('Storybook serves the normal Button without APIs', async ({ page }) => {
   await openStory(page, 'button', 'normal')
   await expect(page.getByRole('button', { name: 'Explore TechStore' })).toBeEnabled()
+})
+
+test('runtime diagnostics are available only in an isolated developer story without provider initialization', async ({ page }) => {
+  await page.goto('http://127.0.0.1:6006/iframe.html?id=development-runtimestatus--isolated&viewMode=story')
+  await page.waitForFunction(() => document.documentElement.dataset.storybookPrepared === 'development-runtimestatus--isolated')
+  await expect(page.getByTestId('catalogue-status')).toHaveText('local: idle (0 products)')
+  await expect(page.getByText('Disabled; no customer API requests', { exact: true })).toBeVisible()
 })
 
 test('Storybook serves the disabled Button without APIs', async ({ page }) => {

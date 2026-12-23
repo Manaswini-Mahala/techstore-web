@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../../components/Button/Button'
 import { syntheticProduct } from '../../components/fixtures/products'
@@ -24,7 +25,8 @@ function ControlledComparison(args: ProductComparisonProps) {
 }
 const meta = {
   title: 'Features/ProductComparison', component: ProductComparison,
-  args: { entries, limit: 3, status: 'ready', desktop: true, open: false, onClose: () => {}, onRemove: () => {}, onClear: () => {} },
+  args: { entries, source: 'local', limit: 3, status: 'ready', desktop: true, open: false, onClose: () => {}, onRemove: () => {}, onClear: () => {} },
+  decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
   render: (args) => <ControlledComparison {...args} />,
 } satisfies Meta<typeof ProductComparison>
 export default meta
@@ -48,3 +50,8 @@ export const LongContent: Story = {
   } })) },
 }
 export const NarrowSheet: Story = { args: { desktop: false } }
+export const EnrichedSpecifications: Story = {
+  args: { entries: [{ ...entries[0]!, product: { ...entries[0]!.product,
+    pdpContentOrigins: { specifications: { Ports: { kind: 'demonstration', source: 'Synthetic port fixture' } } },
+  } }, entries[1]!] },
+}

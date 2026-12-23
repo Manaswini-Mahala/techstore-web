@@ -5,7 +5,7 @@ import { Rating } from '../../components/Rating/Rating'
 import type { Product, ProductSource } from '../../domain/models/product'
 import createReviewStorage, { validReview } from '../../domain/services/product-review-storage.js'
 import { REVIEW_MAX_RATING, REVIEW_NAME_MAX_LENGTH, REVIEW_TEXT_MAX_LENGTH, SAVED_REVIEW_LIMIT } from '../../domain/constants/product-constants.js'
-import styles from './ProductReviews.module.css'
+import styles from './ProductReviews.module.scss'
 
 export type ReviewStorage = ReturnType<typeof createReviewStorage>
 export interface ProductReviewsProps {

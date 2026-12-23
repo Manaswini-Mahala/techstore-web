@@ -48,4 +48,26 @@ describe('comparison specification presentation', () => {
     expect(products[0]).toBe(second)
     expect(first.specifications?.Memory).toBe('16GB')
   })
+
+  it('discloses only applied demonstration values, preserving authoritative, empty, zero and false cells', () => {
+    const demonstration = { kind: 'demonstration' as const }
+    const products: ComparisonProduct[] = [{
+      ...first, description: 'Supplementary overview',
+      specifications: { Memory: '16GB', Zero: 0, False: false, Blank: '' },
+      pdpContentOrigins: {
+        description: demonstration,
+        specifications: { Memory: { kind: 'provider' }, Zero: demonstration, False: demonstration, Blank: demonstration },
+      },
+    }, { ...second, specifications: { Blank: 'Supplied value' } }]
+    const rows = comparisonSpecificationGroups(products).flatMap(({ rows }) => rows)
+    const row = (key: string) => rows.find((entry) => entry.key === key)!
+    expect(row('spec:Memory').disclosures).toBeUndefined()
+    expect(row('spec:Blank').values).toEqual(['Not available', 'Supplied value'])
+    expect(row('spec:Blank').disclosures).toBeUndefined()
+    expect(row('spec:Zero').values).toEqual(['0', 'Not available'])
+    expect(row('spec:False').values).toEqual(['false', 'Not available'])
+    for (const key of ['description', 'spec:Zero', 'spec:False']) {
+      expect(row(key).disclosures).toEqual(['Sample content, not manufacturer-verified. Confirm details with the seller.', null])
+    }
+  })
 })

@@ -4,6 +4,7 @@ import { fn } from 'storybook/test'
 import { resolveSelectedSku, resolveEffectiveProduct, updateVariantSelections } from '../../domain/selectors/product-variant-selectors.js'
 import { syntheticDetailProducts, syntheticVariantState } from './fixtures'
 import { ProductActions } from './ProductActions'
+import { ProductVariants } from './ProductVariants'
 import type { ProductActionsProps } from './ProductActions'
 
 const product = syntheticDetailProducts[0]!
@@ -14,10 +15,12 @@ function InteractiveActions(args: ProductActionsProps) {
   const sku = resolveSelectedSku(product, selections)
   const effective = sku ? resolveEffectiveProduct(product, sku.id) : null
   return <>
+    <ProductVariants variants={{ ...args.variants, variantSelections: selections, selectedSkuId: sku?.id ?? null }}
+      onSelect={(group, option) => setSelections(updateVariantSelections(product, selections, group, option))} />
     <ProductActions {...args} product={effective} capacity={Math.max(0, (effective?.stock ?? 0) - added)}
       variants={{ ...args.variants, variantSelections: selections, selectedSkuId: sku?.id ?? null }}
       wishlisted={selected} inCart={added} onWishlist={() => setSelected(!selected)}
-      onAdd={(quantity) => setAdded(added + quantity)} onVariant={(group, option) => setSelections(updateVariantSelections(product, selections, group, option))} />
+      onAdd={(quantity) => setAdded(added + quantity)} />
     <p role="status">Synthetic cart callbacks: {added}</p>
   </>
 }
@@ -25,7 +28,7 @@ const meta = {
   title: 'Features/ProductActions', component: ProductActions,
   args: {
     product, variants: syntheticVariantState(), canMutate: true, capacity: 5, inCart: 0, wishlisted: false,
-    adding: false, wishing: false, onVariant: fn(), onAdd: fn(), onWishlist: fn(),
+    adding: false, wishing: false, onAdd: fn(), onWishlist: fn(),
   },
   decorators: [(Story) => <div style={{ width: 'min(320px, calc(100vw - 48px))' }}><Story /></div>],
 } satisfies Meta<typeof ProductActions>

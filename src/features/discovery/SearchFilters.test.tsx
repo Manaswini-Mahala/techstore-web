@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createAppState } from '../../domain/state/app-state.js'
 import { useExternalStore } from '../../hooks/useExternalStore'
 import { syntheticProduct } from '../../components/fixtures/products'
 import { SearchFilters } from './SearchFilters'
+import { FilterSummary } from './FilterSummary'
 import { catalogueFacets, matchingFacetOptions } from './presentation'
 
 function fixture() {
@@ -27,6 +28,26 @@ function fixture() {
 afterEach(() => { vi.useRealTimers() })
 
 describe('discovery filter drafts', () => {
+  it('returns focus to the fixed mobile Clear All control when the final chip is removed', () => {
+    const state = createAppState({ readSource: () => ({ count: 1, value: 'local' }) })
+    state.applyFilters({ selectedCategories: ['Laptops'] })
+    function SummaryWithFooter() {
+      const filters = useExternalStore({ subscribe: state.subscribe, getSnapshot: state.getState })
+      const clear = useRef<HTMLButtonElement>(null)
+      return <>
+        <FilterSummary filters={filters} onRemove={state.applyFilters} onClear={state.clearFilters} externalClearRef={clear} />
+        <button ref={clear} onClick={() => state.clearFilters()}>Clear all filters</button>
+      </>
+    }
+    render(<SummaryWithFooter />)
+    const chip = screen.getByRole('button', { name: 'Remove Category: Laptops' })
+    chip.focus()
+    fireEvent.click(chip)
+    expect(state.getState().selectedCategories).toEqual([])
+    expect(screen.getByRole('button', { name: 'Clear all filters' })).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Clear all' })).not.toBeInTheDocument()
+  })
+
   it('debounces for 300ms and preserves the draft across unrelated publications', () => {
     vi.useFakeTimers()
     const f = fixture()

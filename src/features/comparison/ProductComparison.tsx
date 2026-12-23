@@ -1,14 +1,17 @@
 import { Fragment, useEffect, useId, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
 import { Dialog } from '../../components/Dialog/Dialog'
 import { ProductImage } from '../../components/ProductImage/ProductImage'
 import { ProductPrice } from '../../components/ProductPrice/ProductPrice'
 import type { PricePresentation } from '../../components/ProductPrice/ProductPrice'
 import type { ProductDiscoveryState } from '../../domain/models/product-discovery'
+import type { ProductSource } from '../../domain/models/product'
+import { buildProductUrl } from '../../domain/utils/product-navigation.js'
 import { comparisonSpecificationGroups } from './presentation'
 import type { ComparisonProduct } from './presentation'
-import styles from './ProductComparison.module.css'
+import styles from './ProductComparison.module.scss'
 
 export interface ComparisonEntry {
   readonly product: ComparisonProduct
@@ -16,6 +19,7 @@ export interface ComparisonEntry {
 }
 export interface ProductComparisonProps {
   readonly entries: readonly ComparisonEntry[]
+  readonly source: ProductSource
   readonly limit: number
   readonly status: ProductDiscoveryState['status']
   readonly desktop: boolean
@@ -26,7 +30,7 @@ export interface ProductComparisonProps {
   readonly onClear: () => void
 }
 
-export function ProductComparison({ entries, limit, status, desktop, open, fallbackFocusRef, onClose, onRemove, onClear }: ProductComparisonProps) {
+export function ProductComparison({ entries, source, limit, status, desktop, open, fallbackFocusRef, onClose, onRemove, onClear }: ProductComparisonProps) {
   const id = useId()
   const region = useRef<HTMLDivElement>(null)
   const section = useRef<HTMLElement>(null)
@@ -62,9 +66,11 @@ export function ProductComparison({ entries, limit, status, desktop, open, fallb
             <th key={product.id} scope="col" id={`${id}-product-${index}`} aria-labelledby={`${id}-name-${index}`} data-product-id={product.id}>
               <div className={styles.identity}>
                 <ProductImage src={product.image} alt={product.name} className={styles.media} />
-                <h3 id={`${id}-name-${index}`} className={styles.name}>{product.name}</h3>
+                <h3 id={`${id}-name-${index}`} className={styles.name}>
+                  <Link to={buildProductUrl(product.id, source)}>{product.name}</Link>
+                </h3>
                 <p className={styles.brand}>{product.brand?.trim() ? product.brand : 'Not available'}</p>
-                <ProductPrice price={price} />
+                <ProductPrice className={styles.price} price={price} />
                 <Button variant="outline" data-remove-id={product.id} aria-label={`Remove ${product.name} from comparison`}
                   onClick={() => {
                     if (region.current?.contains(document.activeElement)) pendingFocus.current = index
@@ -85,7 +91,9 @@ export function ProductComparison({ entries, limit, status, desktop, open, fallb
                   </th></tr>
                   <tr data-attribute={row.key}>{row.values.map((value, index) => (
                     <td key={entries[index]!.product.id} data-product-id={entries[index]!.product.id}
-                      headers={`${id}-product-${index} ${id}-group-${groupIndex} ${id}-label-${groupIndex}-${rowIndex}`}>{value}</td>
+                      headers={`${id}-product-${index} ${id}-group-${groupIndex} ${id}-label-${groupIndex}-${rowIndex}`}>{value}
+                      {row.disclosures?.[index] && <small className={styles.disclosure}>{row.disclosures[index]}</small>}
+                    </td>
                   ))}</tr>
                 </Fragment>
               ))}
@@ -107,8 +115,7 @@ export function ProductComparison({ entries, limit, status, desktop, open, fallb
         : <p role="status">Select products to compare their features and specifications.</p>}
       {feedback && <p role="status">{feedback}</p>}
       {desktop ? table : (
-        <Dialog open={open && count > 0} title="Product Comparison" size="sheet" onClose={onClose}>
-          <p role="status" aria-atomic="true">{count} of {limit} selected</p>
+        <Dialog open={open && count > 0} title="Product Comparison" size="sheet" headerStatus={`${count} of ${limit} selected`} onClose={onClose}>
           <p className={styles.description}>{description}</p>
           {table}
         </Dialog>

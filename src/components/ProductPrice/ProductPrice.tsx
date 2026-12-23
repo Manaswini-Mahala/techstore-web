@@ -2,7 +2,7 @@ import {
   PRODUCT_PRICE_LOADING_TEXT,
   PRODUCT_PRICE_UNAVAILABLE_TEXT,
 } from '../../domain/constants/product-constants.js'
-import styles from './ProductPrice.module.css'
+import styles from './ProductPrice.module.scss'
 
 export type PricePresentation =
   | {
@@ -19,12 +19,13 @@ export type PricePresentation =
 export interface ProductPriceProps {
   readonly price: PricePresentation
   readonly size?: 'compact' | 'regular' | 'detail'
+  readonly className?: string
 }
 
-export function ProductPrice({ price, size = 'regular' }: ProductPriceProps) {
+export function ProductPrice({ price, size = 'regular', className }: ProductPriceProps) {
   return (
     <p
-      className={styles.price}
+      className={[styles.price, className].filter(Boolean).join(' ')}
       data-size={size}
       data-status={price.status}
       aria-busy={price.status === 'loading' || undefined}
@@ -44,7 +45,7 @@ export function ProductPrice({ price, size = 'regular' }: ProductPriceProps) {
               {price.comparison.discountLabel && (
                 <span className={styles.discount}>{price.comparison.discountLabel}</span>
               )}
-              {size === 'detail' && price.comparison.savingsText && <span>You save {price.comparison.savingsText}</span>}
+              {size === 'detail' && price.comparison.savingsText && <span className={styles.savings}>You save {price.comparison.savingsText}</span>}
             </>
           )}
         </>

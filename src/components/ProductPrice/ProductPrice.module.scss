@@ -15,6 +15,10 @@
 
 .price[data-size='compact'] { font-size: var(--ds-font-size-product-title-compact); }
 .price[data-size='detail'] { font-size: var(--ds-font-size-price-detail); }
+.price[data-size='detail'] > span:first-child { order: 0; }
+.price[data-size='detail'] .discount { order: 1; font-size: var(--ds-font-size-product); font-weight: var(--ds-font-weight-medium); }
+.price[data-size='detail'] .original { order: 2; flex-basis: 100%; }
+.savings { order: 3; flex-basis: 100%; font-size: var(--ds-font-size-product); font-weight: var(--ds-font-weight-medium); }
 .price:not([data-status='ready']) { color: var(--ds-color-commerce-muted); font-weight: var(--ds-font-weight-normal); }
 
 .original,
@@ -25,4 +29,4 @@
 }
 
 .original { color: var(--ds-color-commerce-muted); }
-.discount { color: var(--ds-color-success); }
+.discount { color: var(--ds-color-error); }

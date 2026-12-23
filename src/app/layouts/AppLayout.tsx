@@ -1,8 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
-import styles from './AppLayout.module.css'
+import styles from './AppLayout.module.scss'
 import { useRuntime } from '../runtime/runtime-context'
-import { RuntimeStatus } from '../runtime/RuntimeStatus'
 
 export function AppLayout() {
   const { pathname, search } = useLocation()
@@ -27,15 +26,13 @@ export function AppLayout() {
               <NavLink key={path} to={path} end={path === '/'} reloadDocument={source !== null && source !== configuration.catalogue.source}>{label}</NavLink>
             ))}
           </nav>
-          <span className={styles.badge}>Storefront preview</span>
         </div>
       </header>
       <main className={styles.main} id="main" ref={main} tabIndex={-1}>
         <Outlet />
-        <RuntimeStatus />
       </main>
       <footer className={styles.footer}>
-        Independent TechStore preview. Commerce features are pending migration.
+        TechStore
       </footer>
     </div>
   )

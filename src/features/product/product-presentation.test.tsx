@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ProductGallery } from './ProductGallery'
 import { ProductInformation } from './ProductInformation'
 import { ProductActions } from './ProductActions'
+import { ProductVariants } from './ProductVariants'
 import { syntheticDetailProducts, syntheticVariantState } from './fixtures'
 import createCommerceInteraction from '../../domain/utils/commerce-interaction.js'
 import type { CommerceInteractionResult } from '../../domain/models/commerce'
@@ -51,6 +52,32 @@ describe('pure PDP presentation', () => {
     expect(screen.getByRole('button', { name: 'Expand image' })).toBeDisabled()
   })
 
+  it('retains a loaded shared image but rejects retired events and clears readiness for changed or failed media', () => {
+    const initial = { ...product, images: [product.image!, '/icons/cart.svg'] }
+    const view = render(<ProductGallery product={initial} />)
+    const gallery = screen.getByRole('region', { name: 'Product images' })
+    const image = gallery.querySelector('img')!
+    const expand = within(gallery).getByRole('button', { name: 'Expand image' })
+    fireEvent.load(image)
+    fireEvent.click(within(gallery).getByRole('group', { name: 'Choose product image' }).querySelector('button')!)
+    expect(expand).toBeEnabled()
+    view.rerender(<ProductGallery product={{ ...initial, subtitle: 'Different configuration, same image' }} />)
+    expect(gallery.querySelector('img')).toBe(image)
+    expect(expand).toBeEnabled()
+    view.rerender(<ProductGallery product={{ ...initial, image: '/icons/search.svg', images: [] }} />)
+    const changed = gallery.querySelector('img')!
+    expect(expand).toBeDisabled()
+    fireEvent.load(image)
+    fireEvent.error(image)
+    expect(expand).toBeDisabled()
+    expect(changed).toBeInTheDocument()
+    fireEvent.load(changed)
+    expect(expand).toBeEnabled()
+    fireEvent.error(changed)
+    expect(expand).toBeDisabled()
+    expect(within(gallery).getByText('Image unavailable')).toBeVisible()
+  })
+
   it('retains zero price/rating/review counts and reports a missing review target without fake interaction', () => {
     render(<ProductInformation product={{ ...product, rating: 0, reviewCount: 0, availability: false, stock: 0 }}
       price={{ status: 'ready', text: 'INR 0.00' }} />)
@@ -64,7 +91,7 @@ describe('pure PDP presentation', () => {
   it('validates quantity drafts, preserves stock boundaries and focuses the quantity input rather than a variant radio', () => {
     const onAdd = vi.fn()
     render(<ProductActions product={{ ...product, stock: 2 }} variants={syntheticVariantState()} canMutate capacity={2}
-      inCart={0} wishlisted={false} adding={false} wishing={false} onVariant={vi.fn()} onAdd={onAdd} onWishlist={vi.fn()} />)
+      inCart={0} wishlisted={false} adding={false} wishing={false} onAdd={onAdd} onWishlist={vi.fn()} />)
     const input = screen.getByRole('spinbutton', { name: 'Quantity' })
     const add = screen.getByRole('button', { name: 'Add to cart' })
     for (const value of ['', '0', '-1', '1.5', '3']) {
@@ -81,10 +108,11 @@ describe('pure PDP presentation', () => {
   })
 
   it('distinguishes a sold-out legacy configuration from the unsupported modern SKU policy', () => {
-    render(<ProductActions product={{ ...product, stock: 0 }}
+    render(<><ProductVariants variants={{ ...syntheticVariantState(), canPurchase: false, variantStatus: 'sold-out' }} onSelect={vi.fn()} />
+      <ProductActions product={{ ...product, stock: 0 }}
       variants={{ ...syntheticVariantState(), canPurchase: false, variantStatus: 'sold-out' }}
       canMutate capacity={0} inCart={0} wishlisted={false} adding={false} wishing={false}
-      onVariant={vi.fn()} onAdd={vi.fn()} onWishlist={vi.fn()} />)
+      onAdd={vi.fn()} onWishlist={vi.fn()} /></>)
     expect(screen.getByText('This variant is sold out.')).toBeVisible()
     expect(screen.getByText('Out of stock.')).toBeVisible()
     expect(screen.queryByText('Purchasing SKU configurations is not available yet.')).not.toBeInTheDocument()

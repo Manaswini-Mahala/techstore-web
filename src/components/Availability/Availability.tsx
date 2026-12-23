@@ -1,8 +1,9 @@
-import styles from './Availability.module.css'
+import styles from './Availability.module.scss'
 
 export interface AvailabilityProps {
   readonly status: 'available' | 'unavailable' | 'unknown'
   readonly label?: string
+  readonly className?: string
 }
 
 const labels = {
@@ -11,6 +12,6 @@ const labels = {
   unknown: 'Availability not provided',
 } as const
 
-export function Availability({ status, label }: AvailabilityProps) {
-  return <span className={styles.availability} data-status={status}>{label ?? labels[status]}</span>
+export function Availability({ status, label, className }: AvailabilityProps) {
+  return <span className={[styles.availability, className].filter(Boolean).join(' ')} data-status={status}>{label ?? labels[status]}</span>
 }

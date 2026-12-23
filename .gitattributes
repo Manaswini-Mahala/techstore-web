@@ -2,6 +2,6 @@
 src/domain/** -text
 src/data/** -text
 tests/domain/** -text
-src/styles/tokens.css -text
+src/styles/tokens.scss -text
 public/** -text
 LICENSE -text

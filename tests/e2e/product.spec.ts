@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test'
 import localProducts from '../../src/data/products.json' with { type: 'json' }
 import pdpVariantFixture from '../domain/pdp-variant-fixture.js'
 import currencyConfig from '../../src/domain/config/currency.js'
+import type { ProductEnrichmentConfiguration, ProductVariantGroup } from '../../src/domain/models/product'
 
 const productName = 'Synthetic route laptop'
 const localProduct = {
@@ -11,6 +12,7 @@ const localProduct = {
 interface ProductFixture {
   local: unknown[]
   dummy?: Record<string, unknown>[]
+  enrichment?: ProductEnrichmentConfiguration
   failures: number
   ratesFail: boolean
   catalogueGate?: Promise<void>
@@ -48,7 +50,8 @@ const test = base.extend<{ productFixture: ProductFixture }>({
         }
       } else if (/\/(?:src\/data\/product-enrichment\.json|assets\/product-enrichment-[^/]+\.json)$/.test(url.pathname)) {
         fixture.enrichments.push(url.href)
-        await route.continue()
+        if (fixture.enrichment) await route.fulfill({ json: fixture.enrichment })
+        else await route.continue()
       } else if (url.origin === 'https://api.frankfurter.dev' && url.pathname === '/v2/rates') {
         fixture.rates.push(url.href)
         if (fixture.pricingGate) await fixture.pricingGate
@@ -74,6 +77,128 @@ const test = base.extend<{ productFixture: ProductFixture }>({
     }
   }, { auto: true }],
 })
+
+function loadedImageState(node: Element) {
+  if (!(node instanceof HTMLImageElement)) throw new TypeError('Expected a gallery image.')
+  return { src: node.src, complete: node.complete, naturalWidth: node.naturalWidth }
+}
+
+function configureComparisonFixture(fixture: ProductFixture) {
+  const products = Array.from({ length: 3 }, (_, index) => ({
+    ...localProduct, id: `COMPARE-${index + 1}`, name: `${productName} ${index + 1}`, price: 100 + index * 10,
+    variantGroups: undefined,
+    specifications: index === 0 ? { display: 'Authoritative panel', ports: '0', wireless: 'false' }
+      : index === 2 ? { display: '' } : {},
+  }))
+  const content = {
+    specifications: { display: 'Synthetic supplementary display' },
+    contentProvenance: { kind: 'demonstration' as const, source: 'Synthetic comparison fixture' },
+  }
+  fixture.local = products
+  fixture.dummy = products.map((product, index) => ({
+    ...product, id: 81 + index, title: product.name,
+    thumbnail: 'http://localhost:4191/icons/laptop.svg',
+  }))
+  fixture.enrichment = {
+    local: Object.fromEntries(products.map((product) => [product.id, content])),
+    dummyjson: Object.fromEntries(products.map((_, index) => [String(81 + index), content])),
+  }
+}
+
+for (const source of ['local', 'dummyjson'] as const) {
+  test(`${source} comparison titles navigate to PDP with desktop and mobile cleanup`, async ({ page, productFixture: f }) => {
+    configureComparisonFixture(f)
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(source === 'local' ? '/local' : '/')
+    const checks = page.getByRole('checkbox', { name: /^Compare / })
+    for (const index of [0, 1, 2]) await checks.nth(index).check()
+    const comparison = page.getByRole('region', { name: 'Selected product comparison', exact: true })
+    await expect(comparison.locator('a[href*="/product?"]')).toHaveCount(3)
+    const title = comparison.getByRole('link', { name: `${productName} 1`, exact: true })
+    const destination = `/product?productId=${source === 'local' ? 'COMPARE-1' : '81'}&source=${source}`
+    await expect(title).toHaveAttribute('href', destination)
+    await title.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(destination)
+    await expect(page.getByRole('heading', { level: 1, name: `${productName} 1` })).toBeVisible()
+    await page.goBack()
+    await page.setViewportSize({ width: 375, height: 900 })
+    await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+    await expect(page.getByRole('dialog', { name: 'Product Comparison', exact: true })).toBeVisible()
+    await title.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(destination)
+    await expect(page.getByRole('heading', { level: 1, name: `${productName} 1` })).toBeVisible()
+    await expect(page.locator('dialog[open]')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+    expect(f.catalogues).toHaveLength(1)
+    expect(f.rates).toHaveLength(1)
+    expect(f.enrichments).toHaveLength(1)
+  })
+
+  test(`${source} comparison discloses only enriched specifications and retains table relationships`, async ({ page, productFixture: f }) => {
+    configureComparisonFixture(f)
+    await page.setViewportSize({ width: 375, height: 900 })
+    await page.goto(source === 'local' ? '/local' : '/')
+    const checks = page.getByRole('checkbox', { name: /^Compare / })
+    for (const index of [0, 1, 2]) await checks.nth(index).check()
+    await page.getByRole('button', { name: /^Expand product comparison/ }).click()
+    const comparison = page.getByRole('region', { name: 'Selected product comparison', exact: true })
+    const cells = comparison.locator('[data-attribute="spec:display"] td')
+    await expect(cells.nth(0)).toHaveText('Authoritative panel')
+    await expect(cells.nth(0).locator('small')).toHaveCount(0)
+    await expect(cells.nth(1)).toContainText('Synthetic supplementary display')
+    await expect(cells.nth(1)).toContainText('Sample content, not manufacturer-verified. Confirm details with the seller.')
+    await expect(cells.nth(2)).toHaveText('Not available')
+    await expect(comparison.locator('[data-attribute="spec:ports"] td').first()).toHaveText('0')
+    await expect(comparison.locator('[data-attribute="spec:wireless"] td').first()).toHaveText('false')
+    expect(await cells.evaluateAll((elements) => elements.every((cell) => {
+      const headers = cell.getAttribute('headers')!.split(' ').map((id) => document.getElementById(id))
+      return headers.length === 3 && headers[0]?.getAttribute('scope') === 'col'
+        && headers[1]?.getAttribute('scope') === 'rowgroup' && headers[2]?.getAttribute('scope') === 'row'
+    }))).toBe(true)
+  })
+
+  for (const action of ['variant-with-unchanged-image', 'already-selected-thumbnail']) {
+    test(`${source} gallery remains expandable after ${action}`, async ({ page, productFixture: f }) => {
+      const groups: ProductVariantGroup[] = [{
+        id: 'ram', label: 'RAM', defaultVariantId: 'ram-8', provenance: 'demonstration',
+        options: [
+          { id: 'ram-8', label: '8 GB', sku: 'SYNTH-8', attributes: { ram: '8 GB' }, overrides: { price: 100 } },
+          { id: 'ram-16', label: '16 GB', sku: 'SYNTH-16', attributes: { ram: '16 GB' },
+            overrides: { price: 150, subtitle: '16 GB RAM' } },
+        ],
+      }]
+      f.local = [{ ...localProduct, price: 100, variantGroups: groups }]
+      f.enrichment = { local: {}, dummyjson: { '81': { variantGroups: groups } } }
+      await page.goto(`/product?productId=${source === 'local' ? 'LOCAL-PDP' : '81'}&source=${source}`)
+      const gallery = page.getByRole('region', { name: 'Product images' })
+      const image = gallery.locator('img').first()
+      const expand = gallery.getByRole('button', { name: 'Expand image', exact: true })
+      await expect(expand).toBeEnabled()
+      const before = await image.evaluate(loadedImageState)
+      expect(before.naturalWidth).toBeGreaterThan(0)
+      if (action === 'variant-with-unchanged-image') {
+        await page.getByRole('radio', { name: '16 GB', exact: true }).check()
+        await expect(page.getByRole('status', { name: 'Product price' })).toContainText('13,500.00')
+      } else {
+        await gallery.getByRole('button', { name: `Show ${productName} image 1`, exact: true }).click()
+      }
+      expect(await image.evaluate(loadedImageState)).toEqual(before)
+      await expect(expand).toBeEnabled()
+      await expand.click()
+      const viewer = page.getByRole('dialog', { name: `Enlarged image of ${productName}`, exact: true })
+      await expect(viewer).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(viewer).not.toBeVisible()
+      await expect(expand).toBeFocused()
+      expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+      expect(f.catalogues).toHaveLength(1)
+      expect(f.rates).toHaveLength(1)
+      expect(f.enrichments).toHaveLength(1)
+    })
+  }
+}
 
 for (const source of ['local', 'dummyjson'] as const) {
   test(`${source} enriched tabs preserve source content, manual keyboard activation and device review persistence`, async ({ page, productFixture: f }) => {
@@ -414,10 +539,12 @@ for (const width of [320, 899, 900, 1099, 1100]) {
         info: bounds('[aria-label="Product information"]'), actions: bounds('form'),
         tabs: bounds('section:has(> [role="tablist"])'), related: bounds('[aria-roledescription="carousel"]'),
         areas: getComputedStyle(article).gridTemplateAreas,
+        columnGap: parseFloat(getComputedStyle(article).columnGap),
         first: article.firstElementChild?.tagName,
       }
     })
-    expect(positions.first).toBe('H1')
+    expect(positions.first).toBe(width < 900 ? 'H1' : 'SECTION')
+    await expect(page.getByRole('region', {name:'Product information'}).getByRole('heading', {level:1})).toHaveCount(width < 900 ? 0 : 1)
     if (width < 900) {
       expect(positions.heading.bottom).toBeLessThanOrEqual(positions.gallery.y)
       expect(positions.gallery.bottom).toBeLessThanOrEqual(positions.info.y)
@@ -435,7 +562,9 @@ for (const width of [320, 899, 900, 1099, 1100]) {
       expect(positions.tabs.bottom).toBeLessThan(positions.related.y)
     } else {
       expect(positions.tabs.right).toBeLessThan(positions.related.x)
-      expect((positions.tabs.right - positions.tabs.x) / (positions.related.right - positions.related.x)).toBeCloseTo(2, 1)
+      const tabsWidth = positions.tabs.right - positions.tabs.x + positions.columnGap
+      const relatedWidth = positions.related.right - positions.related.x + positions.columnGap
+      expect(Math.abs(tabsWidth - relatedWidth * 2)).toBeLessThan(1)
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await expect(page.getByRole('img', { name: /^Rating: 0/ })).toHaveCount(1)

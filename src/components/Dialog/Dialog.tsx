@@ -1,13 +1,15 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react'
 import type { ReactNode, RefObject } from 'react'
 import { Button } from '../Button/Button'
-import styles from './Dialog.module.css'
+import styles from './Dialog.module.scss'
 
 export interface DialogProps {
   readonly open: boolean
   readonly title: string
   readonly description?: string
-  readonly size?: 'regular' | 'fullscreen' | 'sheet'
+  readonly size?: 'regular' | 'fullscreen' | 'sheet' | 'viewer'
+  readonly footer?: ReactNode
+  readonly headerStatus?: string
   readonly initialFocusRef?: RefObject<HTMLElement | null>
   readonly onClose: () => void
   readonly children: ReactNode
@@ -21,7 +23,7 @@ function canFocus(element: Element | null): element is HTMLElement {
     && !element.closest('[hidden], [inert]') && element.getClientRects().length > 0
 }
 
-export function Dialog({ open, title, description, size = 'regular', initialFocusRef, onClose, children }: DialogProps) {
+export function Dialog({ open, title, description, size = 'regular', footer, headerStatus, initialFocusRef, onClose, children }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -121,7 +123,8 @@ export function Dialog({ open, title, description, size = 'regular', initialFocu
     >
       <div className={styles.header}>
         <h2 id={titleId} className={styles.title}>{title}</h2>
-        <Button variant="outline" className={styles.close} aria-label={`Close ${title}`} onClick={() => onClose()}>
+        {headerStatus && <p className={styles.headerStatus} role="status" aria-atomic="true">{headerStatus}</p>}
+        <Button variant={size === 'fullscreen' || size === 'viewer' ? 'neutral' : 'quiet'} className={styles.close} aria-label={`Close ${title}`} onClick={() => onClose()}>
           <span className={styles.closeIcon} aria-hidden="true" />
         </Button>
       </div>
@@ -129,6 +132,7 @@ export function Dialog({ open, title, description, size = 'regular', initialFocu
         {description && <p id={descriptionId} className={styles.description}>{description}</p>}
         {children}
       </div>
+      {footer && <div className={styles.footer}>{footer}</div>}
     </dialog>
   )
 }

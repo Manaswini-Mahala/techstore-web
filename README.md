@@ -1,10 +1,10 @@
 # TechStore Web
 
-Independent React / TypeScript / Vite storefront. Phase 3 connects the reusable
-domain runtime; Gate 4B adds isolated product presentation foundations and Gate 4C
-connects product discovery. **PDP, comparison views and commerce screens remain
-explicitly pending**. No EDS or
-DA.live resources are required. Hosted customer API activation is disabled.
+Independent React / TypeScript / Vite storefront with product discovery,
+comparison and a complete Product Detail Page, including variants, tabs,
+device-local reviews, related products and centrally managed demonstration
+enrichment. Commerce screens remain explicitly pending, and customer operations
+and payment submission remain disabled. No EDS or DA.live resources are required.
 
 ## Run and validate
 
@@ -41,7 +41,63 @@ static-file errors. Development permits Vite's inline refresh preamble; producti
 scripts remain same-origin. Deployment is not configured or authorized here.
 App and Storybook builds currently emit non-blocking large-chunk warnings.
 
+## Gate 4G closure
+
+Manual visual acceptance was approved on **2026-12-24**. Phase 4 product discovery,
+comparison and PDP integration is complete. The approved closure includes the
+gallery loaded-image fix, source-aware comparison links, field-scoped comparison
+disclosures, EDS visual corrections and the complete SCSS migration.
+
+| Approved implementation validation | Result |
+| --- | --- |
+| Native domain suite | 780 passed |
+| React/integration suite | 125 passed across 20 files |
+| Serial Playwright, fresh servers | 154 passed |
+| Additional source/viewport journeys | 26 passed |
+| ESLint / TypeScript | Passed |
+| Production / Storybook builds | Passed; 103 stories |
+
+The full suites ran against the approved implementation before this documentation
+closure; documentation-only updates do not imply another full browser run.
+All 264 provenance entries and 275 pinned references retain the original 260/263
+baseline. Both original repositories remain unchanged at their pins.
+Matched synthetic EDS/React captures cover Listing, PDP, Comparison, Filters,
+Specifications and the image viewer. All 42 comparable horizontal geometry checks
+matched within 0.02 CSS px. This is measured layout evidence, not a claim that
+entire pages are pixel-identical.
+
+Remaining limitations: customer APIs, Buy Now, unsupported SKU purchasing and
+payment submission stay disabled; commerce/account feature screens are pending.
+Automated browser evidence is Chromium-based and uses synthetic provider data.
+Owned page copy, required disclosures, factual missing-data messages and approved
+arrow controls intentionally differ where applicable. The production JS bundle
+is 627.10 kB (190.75 kB gzip), CSS 50.77 kB (9.14 kB gzip); existing large-chunk
+warnings remain unsuppressed.
+
+See the [migration tracker and proposed next phase](docs/MIGRATION.md) and
+[architecture and mandatory acceptance rules](docs/ARCHITECTURE.md).
+EDS parity, SCSS Modules, accessibility, regression testing and explicit manual
+visual acceptance are mandatory for future gates. Phase 5 is planning-only until
+separately approved; no hosted activation, push or deployment is authorized.
+
 ## Architecture
+
+### Styling and visual reference
+
+Component styles use Sass CSS Modules (`*.module.scss`); tokens, local fonts and
+the base reset remain global SCSS entry points. Sass is build-only and uses
+Vite's existing integration in both the application and Storybook. Keep design
+tokens as CSS custom properties, and import shared breakpoint/icon mixins with
+`@use '../../styles' as ds`. The shared entry point uses `@forward` and emits no
+CSS, so consuming it does not duplicate global styles.
+
+The pinned EDS blocks are the visual and interaction reference. Preserve shared
+pricing, selectors, immutable snapshots and disabled purchasing when adjusting
+presentation. ProductCard owns its own grid/list/summary styling; Listing supplies
+only layout tracks. Runtime diagnostics are excluded from storefront routes and
+are available as the isolated `Development/RuntimeStatus` Storybook story, which
+never starts runtime providers. The CSP permits product images only from self,
+data URLs and the exact trusted `https://cdn.dummyjson.com` origin.
 
 ```text
 src/
@@ -125,7 +181,8 @@ Existing product ID/source/SKU checks, safe `returnTo`, protected-route restorat
 and anonymous redirects are connected. Invalid/missing products fail explicitly;
 unverified sessions cannot render protected pending screens. `/`, `/local`,
 `/product`, root/local cart-checkout-payment-confirmation and authentication/account
-routes exist. Only `/` and `/local` implement feature UI at this gate.
+routes exist. Product discovery (`/` and `/local`) and product detail (`/product`)
+implement feature UI at this gate.
 
 ## Reuse provenance
 
@@ -164,7 +221,7 @@ preserve snapshot bytes.
 
 `src/components` owns independently styled ProductCard, ProductPrice,
 ProductImage, Rating, Availability, SwatchGroup and native Dialog components,
-alongside the existing Button. CSS Modules own internal layouts; global styles
+alongside the existing Button. SCSS Modules own internal layouts; global styles
 only provide tokens, typography, base controls and accessibility utilities.
 Collection pages must not reach into card descendants to style them.
 
@@ -272,7 +329,7 @@ catalogue initialization, FX or customer service is started.
 ## Product comparison (Gate 4D)
 
 `src/features/comparison` owns the independently renderable `ProductComparison`,
-its CSS Module, pure specification projection, unit tests and synthetic stories.
+its SCSS Module, pure specification projection, unit tests and synthetic stories.
 Discovery resolves selected IDs against the complete catalogue in insertion
 order. Existing `setComparisonSelected` and `clearComparison` commands remain
 the only selection writers. Filtering, sorting, result windows and layout changes
@@ -314,7 +371,8 @@ document reload. Direct entry, refresh and new tabs use the same contract.
 
 - `ProductDetailPage`: route ownership, one semantic H1, composition and
   commerce feedback/pending presentation. A route-identity key retires the old
-  context and pending interaction when query parameters change.
+  context and pending interaction when query parameters change. The H1 precedes
+  Gallery below 900px and belongs to Information at/above 900px, as in EDS.
 - `create-product-detail`: one injected domain context connected through the
   existing cached external-store bridge. Getters remain pure. Effect-owned
   connect/dispose supports Strict Mode replay without disposing the runtime.
@@ -322,15 +380,17 @@ document reload. Direct entry, refresh and new tabs use the same contract.
   next/keyboard selection, missing/broken media and a shared native Dialog viewer.
   Selection/viewer state resets when effective product identity changes.
 - `ProductInformation`: supplied subtitle, highlights, metadata, description,
-  purple rating, zero review count, availability and shared validated pricing.
-  Gate 4F connects the review action to the actual local review form.
-- `ProductActions`: controlled shared SwatchGroups, validated quantity drafts,
+  purple rating, zero review count and shared validated pricing.
+  The review action opens the local review form through Tabs. Controlled
+  `ProductVariants` renders shared SwatchGroups inside Information, including
+  incomplete configurations; it owns no variant resolution or state.
+- `ProductActions`: validated quantity drafts,
   existing stock/capacity policies, controller-only Cart/Wishlist actions and
   supplied policy disclosures. Unknown stock is not displayed as zero or unlimited.
-- `presentation.ts` and `ProductDetail.module.css`: pure supplied-content/status
-  projection and feature-scoped layout. The heading is first in DOM order; layouts
-  are stacked below 900px, gallery/information-actions columns at 900–1099px and
-  Gallery/Information/Actions columns at 1100px and above.
+- `presentation.ts` and `ProductDetail.module.scss`: pure supplied-content/status
+  projection and feature-scoped layout. Layouts are stacked below 900px,
+  gallery/information-actions columns at 900–1099px and a 12-track
+  Gallery/Information/Actions layout at 1100px and above.
 
 The adapted injectable `src/domain/controllers/product-detail-context.js` retains
 upstream statuses, source locking, default/explicit SKU resolution, conflict
@@ -389,7 +449,7 @@ controller, catalogue fetch or additional catalogue/pricing subscription is intr
   The carousel shows one product below 600px and two at/above 600px, preserves
   focus on resize, makes off-window slides inert and supports buttons, scrolling
   and Left/Right/Home/End keys. Listeners, timers and its resize observer clean up.
-- The upper PDP breakpoints and single mobile-first H1 remain unchanged. The
+- The upper PDP breakpoints retain one responsively placed H1. The
   lower region stacks below 1100px and uses the original 8/4 (2:1) Tabs/Related
   arrangement at/above 1100px.
 - Sparse multi-group variants continue to use existing conflict-clearing,
@@ -499,6 +559,7 @@ owners; disposal cancels its location waiter.
 
 Backend EDS currency fetching and pinned frontend-module packaging remain
 separate, unchanged backend dependencies. No backend/server configuration or
-database is changed. Gate 4F stops at complete PDP presentation; authentication/cart
-and checkout/payment recovery assembly remain separately deferred. No Gate 4G
-work or deployment is included.
+database is changed. Gate 4G is closed after integration, regression validation
+and manual visual acceptance. Authentication/cart and checkout/payment recovery
+assembly remain deferred as described in the [migration tracker](docs/MIGRATION.md).
+No next-phase implementation or deployment is included.

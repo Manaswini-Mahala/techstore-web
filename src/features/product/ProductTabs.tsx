@@ -1,10 +1,11 @@
 import { useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { Ref } from 'react'
 import type { Product, ProductSource } from '../../domain/models/product'
+import { contentDisclosure } from '../../components/ProductContent/presentation'
 import { ProductReviews } from './ProductReviews'
 import type { ReviewStorage } from './ProductReviews'
-import { contentDisclosure, demonstrationDisclosure, hasDemonstration, productSpecificationLabel } from './presentation'
-import styles from './ProductTabs.module.css'
+import { demonstrationDisclosure, hasDemonstration, productSpecificationLabel } from './presentation'
+import styles from './ProductTabs.module.scss'
 
 const labels = ['Overview', 'Specifications', 'Reviews', 'Q&A', 'Support'] as const
 export interface ProductTabsHandle { openReviews(): void }
@@ -14,9 +15,10 @@ interface ProductTabsProps {
   readonly revision?: number
   readonly storage?: ReviewStorage
   readonly ref?: Ref<ProductTabsHandle>
+  readonly showDemonstrationNotice?: boolean
 }
 
-export function ProductTabs({ product, source, revision = 0, storage, ref }: ProductTabsProps) {
+export function ProductTabs({ product, source, revision = 0, storage, ref, showDemonstrationNotice = true }: ProductTabsProps) {
   const id = useId()
   const [selected, setSelected] = useState(0)
   const [focused, setFocused] = useState(0)
@@ -105,6 +107,6 @@ export function ProductTabs({ product, source, revision = 0, storage, ref }: Pro
         </>}
       </div>)}
     </div>
-    {product && hasDemonstration(product) && <p className={styles.disclosure}>{demonstrationDisclosure}</p>}
+    {product && showDemonstrationNotice && hasDemonstration(product) && <p className={styles.disclosure}>{demonstrationDisclosure}</p>}
   </section>
 }

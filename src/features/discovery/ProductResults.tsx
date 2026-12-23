@@ -7,7 +7,7 @@ import type { Product, ProductSource } from '../../domain/models/product'
 import type { ProductDiscoveryState, ProductPricingSnapshot } from '../../domain/models/product-discovery'
 import type { CurrencyServiceContract } from '../../domain/models/services'
 import { prepareProductPrice } from '../../components/ProductPrice/presentation'
-import styles from './Discovery.module.css'
+import styles from './Discovery.module.scss'
 
 interface ProductResultsProps {
   readonly products: readonly Product[]

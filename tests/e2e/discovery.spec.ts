@@ -296,7 +296,8 @@ test('client-side source mismatches require a document reload instead of switchi
   await expect(page.getByRole('heading', { name: 'Catalogue reload required', exact: true })).toBeVisible()
   expect(fixture.catalogueRequests).toHaveLength(1)
   await page.getByRole('link', { name: 'Reload with this catalogue', exact: true }).click()
-  await expect(page.getByTestId('catalogue-status')).toContainText('local: ready')
+  await expect(page.getByRole('heading', { name: 'Local product listing', exact: true })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('article')).toHaveCount(6)
   await page.evaluate(() => {
     history.pushState(null, '', '/')
     window.dispatchEvent(new PopStateEvent('popstate'))
@@ -567,13 +568,15 @@ test('comparison shares loading and fail-closed INR pricing without extra reques
 })
 
 test('comparison stories render and remove synthetic products without runtime or external requests', async ({ page }) => {
-  for (const story of ['empty', 'one-product', 'two-products', 'mixed-specifications', 'missing-and-zero-values', 'loading-price', 'unavailable-price', 'long-content', 'narrow-sheet']) {
+  for (const story of ['empty', 'one-product', 'two-products', 'mixed-specifications', 'missing-and-zero-values', 'loading-price', 'unavailable-price', 'long-content', 'enriched-specifications', 'narrow-sheet']) {
     const id = `features-productcomparison--${story}`
     if (story === 'narrow-sheet') await page.setViewportSize({ width: 375, height: 812 })
     await page.goto(`http://127.0.0.1:6006/iframe.html?id=${id}&viewMode=story`)
     await page.waitForFunction((storyId) => document.documentElement.dataset.storybookPrepared === storyId, id)
     await expect(page.getByRole('heading', { name: 'Product Comparison', exact: true }).first()).toBeVisible()
-    if (story === 'narrow-sheet') {
+    if (story === 'enriched-specifications') {
+      await expect(page.getByRole('table')).toContainText('Sample content, not manufacturer-verified. Confirm details with the seller.')
+    } else if (story === 'narrow-sheet') {
       await page.getByRole('button', { name: 'Compare (3/3)', exact: true }).click()
       await expect(page.getByRole('dialog', { name: 'Product Comparison', exact: true })).toBeVisible()
       await page.keyboard.press('Escape')

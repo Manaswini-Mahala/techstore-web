@@ -2,7 +2,7 @@
 .summary { display: grid; gap: var(--ds-space-2); padding-bottom: var(--ds-space-2); border-bottom: 1px solid var(--ds-color-divider); }
 .summary h3, .form h3 { margin: 0; font-size: var(--ds-font-size-heading-xs); font-weight: var(--ds-font-weight-medium); line-height: var(--ds-line-height-heading); }
 .notice { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-supporting); }
-.form { display: grid; gap: var(--ds-space-3); margin-block: var(--ds-space-4); }
+.form { display: grid; gap: var(--ds-space-3); margin-block: var(--ds-space-4); padding: var(--ds-space-4); border: 1px solid var(--ds-color-divider); border-radius: var(--ds-radius-control); background: var(--ds-color-surface-subtle); }
 .form > div { display: grid; min-width: 0; }
 .form :is(input:not([type='radio']), textarea) { box-sizing: border-box; width: 100%; min-width: 0; }
 .form textarea { min-height: 96px; resize: vertical; }
@@ -13,6 +13,10 @@
 .option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .option svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
 .option:where(:has(:checked), :has(~ .option :checked)) svg { fill: currentColor; }
+@media (hover: hover) {
+  .options:has(.option:hover) .option svg { fill: none; }
+  .options .option:where(:hover, :has(~ .option:hover)) svg { fill: currentColor; }
+}
 .option:has(:focus-visible) { outline: var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
 .list, .review + .review { border-top: 1px solid var(--ds-color-divider); }
 .review { display: grid; gap: var(--ds-space-1); padding-block: var(--ds-space-3); }

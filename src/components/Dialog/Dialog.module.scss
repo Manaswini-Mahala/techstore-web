@@ -1,0 +1,48 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(var(--ds-dialog-width), calc(100% - 2 * var(--ds-gutter-mobile)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--ds-gutter-mobile));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-commerce-text);
+  font-family: var(--ds-font-family-body);
+  font-size: var(--ds-font-size-body-m);
+  line-height: var(--ds-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog[data-size='fullscreen'] { width: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+.dialog[data-size='sheet'] { inset: auto 0 0; width: 100%; max-height: 85dvh; margin: 0; border: 0; border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0; overflow: auto; overscroll-behavior: contain; }
+.dialog[data-size='sheet'][open] { display: block; }
+.dialog:is([data-size='fullscreen'], [data-size='sheet'], [data-size='viewer']) { font-size: var(--ds-font-size-product); line-height: var(--ds-line-height-control); }
+.dialog[data-size='viewer'] { width: min(960px, calc(100% - var(--ds-space-8))); max-height: calc(100dvh - var(--ds-space-8)); padding: 56px var(--ds-space-4) var(--ds-space-4); border-color: var(--ds-color-divider); }
+.dialog[data-size='viewer']::backdrop { background: rgb(0 0 0 / 65%); }
+.dialog::backdrop { background: color-mix(in srgb, var(--ds-color-commerce-text) 45%, transparent); }
+.header { display: flex; flex: none; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-4); border-bottom: 1px solid var(--ds-color-divider); }
+.title { flex: 1; min-width: 0; margin: 0; font-size: var(--ds-font-size-heading-s); line-height: var(--ds-line-height-heading); }
+.headerStatus { flex: none; margin: 0; color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-caption); }
+.close { flex: none; width: var(--ds-control-height); padding: var(--ds-space-2); }
+.closeIcon { width: var(--ds-icon-size); height: var(--ds-icon-size); background: currentColor; mask: url('/icons/close.svg') center / contain no-repeat; }
+.body { min-height: 0; padding: var(--ds-space-4); overflow: auto; }
+.footer { flex: none; padding: var(--ds-space-4); border-top: 1px solid var(--ds-color-divider); }
+.dialog[data-size='fullscreen'] .header { align-items: center; gap: var(--ds-space-3); }
+.dialog[data-size='fullscreen'] .close { order: -1; }
+.dialog[data-size='fullscreen'] .body { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0; overflow: hidden; }
+.dialog[data-size='fullscreen'] .footer { padding-bottom: max(var(--ds-space-3), env(safe-area-inset-bottom)); }
+.dialog[data-size='sheet'] .header { align-items: center; gap: var(--ds-space-2); padding-bottom: 0; border-bottom: 0; }
+.dialog[data-size='sheet'] .body { padding-top: 0; overflow: visible; }
+.dialog[data-size='viewer'] .header { position: absolute; z-index: 1; top: var(--ds-space-2); right: var(--ds-space-2); padding: 0; border: 0; }
+.dialog[data-size='viewer'] .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dialog[data-size='viewer'] .body { padding: 0; }
+.description { margin-top: 0; color: var(--ds-color-commerce-muted); }
+
+@media (forced-colors: active) {
+  .dialog { border-color: CanvasText; }
+  .dialog::backdrop { background: Canvas; opacity: 0.7; }
+  .closeIcon { forced-color-adjust: none; background: ButtonText; }
+}

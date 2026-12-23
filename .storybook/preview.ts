@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite'
-import '../src/styles/tokens.css'
-import '../src/styles/fonts.css'
-import '../src/styles/base.css'
+import '../src/styles/tokens.scss'
+import '../src/styles/fonts.scss'
+import '../src/styles/base.scss'
 
 const preview: Preview = {
   beforeEach: ({ id }) => {

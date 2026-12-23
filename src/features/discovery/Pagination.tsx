@@ -1,5 +1,5 @@
 import { Button } from '../../components/Button/Button'
-import styles from './Discovery.module.css'
+import styles from './Discovery.module.scss'
 
 export interface PaginationProps {
   readonly page: number
@@ -13,14 +13,14 @@ export function Pagination({ page, pageCount, onChange }: PaginationProps) {
   const pages = [...new Set([1, ...Array.from({ length: Math.min(pageCount, 5) }, (_, index) => start + index), pageCount])]
   return (
     <nav className={styles.pagination} aria-label="Product pages">
-      <Button variant="outline" disabled={page === 1} onClick={() => onChange(page - 1)}>Previous</Button>
+      <Button variant="neutral" icon="previous" disabled={page === 1} onClick={() => onChange(page - 1)}>Previous</Button>
       {pages.map((value, index) => (
         <span key={value} className={styles.pageNumber}>
           {index > 0 && value - pages[index - 1]! > 1 && <span aria-hidden="true">...</span>}
           <Button variant="outline" aria-label={`Page ${value}`} aria-current={page === value ? 'page' : undefined} onClick={() => onChange(value)}>{value}</Button>
         </span>
       ))}
-      <Button variant="outline" disabled={page === pageCount} onClick={() => onChange(page + 1)}>Next</Button>
+      <Button variant="neutral" icon="next" disabled={page === pageCount} onClick={() => onChange(page + 1)}>Next</Button>
     </nav>
   )
 }

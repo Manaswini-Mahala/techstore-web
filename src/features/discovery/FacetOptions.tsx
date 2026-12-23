@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button'
 import { discoveryPresentation, facetInitial, matchingFacetOptions } from './presentation'
 import type { FacetOption } from './presentation'
-import styles from './SearchFilters.module.css'
+import styles from './SearchFilters.module.scss'
 
 export interface FacetOptionsProps {
   readonly label: string

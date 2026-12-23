@@ -1,6 +1,6 @@
 # TechStore development
 
-- Use React function components, strict TypeScript and CSS Modules. Keep reusable
+- Use React function components, strict TypeScript and SCSS Modules. Keep reusable
   JavaScript and its declarations; do not perform a full-language migration.
 - UI renders snapshots and sends commands. Controllers coordinate workflows;
   state owns immutable snapshots; services own transport/storage; selectors own
@@ -11,6 +11,12 @@
   state libraries. Pending routes must remain visibly pending until implemented.
 - Preserve semantic HTML, labels, keyboard/focus behavior, responsive layouts,
   reduced-motion support and accessible disabled/loading states.
+- Every future gate requires EDS visual/interaction parity, component-owned
+  SCSS Modules, accessibility regression checks and complete regression validation.
+  Compare matching synthetic data and viewports against the pinned EDS reference;
+  passing functional tests alone is not visual acceptance. Obtain explicit manual
+  visual approval before closing a UI gate. Record intentional differences.
+  Follow `docs/ARCHITECTURE.md` and the acceptance checklist in `docs/MIGRATION.md`.
 - Preserve credentialed HTTP, CSRF, exact origins, ownership/epoch guards,
   idempotency, revision checks, bounded recovery and uncertain-operation handling.
   Never retry uncertain mutations automatically or weaken guards to unblock UI.

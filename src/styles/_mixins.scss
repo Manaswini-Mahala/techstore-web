@@ -1,0 +1,32 @@
+@use 'sass:map';
+
+$breakpoints: (
+  cards: 450px,
+  specifications: 480px,
+  carousel: 600px,
+  tablet: 900px,
+  discovery: 1065px,
+  desktop: 1100px,
+);
+
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) { @error 'Unknown breakpoint: #{$name}'; }
+  @return map.get($breakpoints, $name);
+}
+
+@mixin from($name) {
+  @media (width >= breakpoint($name)) { @content; }
+}
+
+@mixin below($name) {
+  @media (width < breakpoint($name)) { @content; }
+}
+
+@mixin icon($name) {
+  display: block;
+  flex: none;
+  width: var(--ds-icon-size);
+  height: var(--ds-icon-size);
+  background: currentColor;
+  mask: url('/icons/#{$name}.svg') center / contain no-repeat;
+}

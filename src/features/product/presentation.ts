@@ -1,11 +1,8 @@
-import type { Product, ProductContentProvenance } from '../../domain/models/product'
+import type { Product } from '../../domain/models/product'
 import type { ProductDetailSnapshot } from '../../domain/models/product-detail'
 import type { AvailabilityProps } from '../../components/Availability/Availability'
 
 export const demonstrationDisclosure = 'Demonstration configurations and supplementary details are not manufacturer-verified. Confirm specifications and policies with the seller.'
-export function contentDisclosure(origin?: ProductContentProvenance) {
-  return origin?.kind === 'demonstration' ? 'Sample content, not manufacturer-verified. Confirm details with the seller.' : null
-}
 export function productSpecificationLabel(key: string) {
   return key.replace(/_+/g, ' ').replace(/\b[a-z]+\b/gi, (word) =>
     ['ram', 'sku', 'cpu', 'gpu', 'ssd', 'hdd', 'usb'].includes(word.toLowerCase())

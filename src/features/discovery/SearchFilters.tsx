@@ -6,7 +6,7 @@ import type { ProductFilters } from '../../domain/models/product-discovery'
 import { FacetOptions } from './FacetOptions'
 import { FilterSummary } from './FilterSummary'
 import type { ChoiceField, catalogueFacets } from './presentation'
-import styles from './SearchFilters.module.css'
+import styles from './SearchFilters.module.scss'
 
 export interface SearchFiltersProps {
   readonly filters: ProductFilters
@@ -35,6 +35,8 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
   const priceFocus = useRef<HTMLInputElement>(null)
   const focusPriceOnChange = useRef(false)
   const priceErrorId = useId()
+  const searchId = useId()
+  const clearFiltersButton = useRef<HTMLButtonElement>(null)
 
   // Only external changes to the corresponding field replace a draft. Sort,
   // comparison, pricing and other snapshot publications must leave it alone.
@@ -110,7 +112,8 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
     { field: 'price', label: 'Price range (USD)' },
     { field: 'selectedAvailability', label: 'Availability' },
   ] as const
-  const summary = <FilterSummary filters={filters} disabled={!ready} onRemove={remove} onClear={clearAll} />
+  const summary = <FilterSummary filters={filters} disabled={!ready} onRemove={remove} onClear={clearAll}
+    externalClearRef={desktop ? undefined : clearFiltersButton} />
   const controls = (
     <div className={styles.filterBody}>
       {!desktop && (
@@ -128,9 +131,13 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
           setActiveGroup(groups[next]!.field)
           buttons[next]?.focus()
         }}>
-          {groups.map(({ field, label }) => (
-            <Button key={field} variant="outline" aria-pressed={field === activeGroup} onClick={() => setActiveGroup(field)}>{label}</Button>
-          ))}
+          {groups.map(({ field, label }) => {
+            const count = field === 'price' ? Number(filters.minPrice !== null) + Number(filters.maxPrice !== null) : filters[field].length
+            return <Button key={field} variant="outline" aria-label={label} aria-description={count ? `${count} selected` : undefined}
+              aria-pressed={field === activeGroup} onClick={() => setActiveGroup(field)}>
+              <span>{label}</span>{count > 0 && <span aria-hidden="true">{count}</span>}
+            </Button>
+          })}
         </nav>
       )}
       <div className={styles.groupOptions}>
@@ -139,7 +146,7 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
             {field === 'price' ? (
               <fieldset className={styles.group} disabled={!ready}>
                 <legend>{label}</legend>
-                <p className={styles.hint}>Filter thresholds use USD. Product prices are displayed in INR.</p>
+                <div className={styles.priceRange}>
                 {(['minimum', 'maximum'] as const).map((key) => (
                   <label key={key} className="ds-label">{key === 'minimum' ? 'Minimum' : 'Maximum'} price (USD)
                     <input className="ds-control" type="number" min="0" step="any" inputMode="decimal"
@@ -148,6 +155,7 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
                       onChange={(event) => changePrice(key, event.currentTarget.value, event.currentTarget.validity.badInput)} />
                   </label>
                 ))}
+                </div>
                 <p className={styles.error} role="status" id={priceErrorId}>{price.error}</p>
               </fieldset>
             ) : (
@@ -161,23 +169,21 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
   )
   return (
     <aside className={styles.filters} aria-label="Product search and filters">
-      <label className="ds-label">Search products
-        <input className="ds-control" type="search" placeholder="Search products" disabled={!ready} value={search.value}
+      <label className="ds-label" htmlFor={searchId}>Search products</label>
+      <div className={styles.searchControl}>
+        <input id={searchId} className="ds-control" type="search" placeholder="Search products" disabled={!ready} value={search.value}
           onChange={(event) => {
             const value = event.currentTarget.value
             cancelSearch()
             if (!value) clearSearch()
             else setSearch({ ...search, value })
           }} />
-      </label>
-      <Button variant="outline" disabled={!ready || !search.value} onClick={clearSearch}>Clear search</Button>
-      {summary}
-      {desktop ? <div className={styles.panel}>{controls}</div> : (
-          <Dialog open={dialogOpen && ready} title="Filters" size="fullscreen" onClose={onCloseDialog}>
-            {controls}
-            {summary}
+        <Button variant="quiet" icon="close" disabled={!ready || !search.value} onClick={clearSearch}>Clear search</Button>
+      </div>
+      {desktop ? <div className={styles.panel}>{controls}{summary}</div> : (
+          <Dialog open={dialogOpen && ready} title="Filters" size="fullscreen" onClose={onCloseDialog} footer={
             <div className={styles.dialogActions}>
-              <Button variant="outline" onClick={clearAll}>Clear all filters</Button>
+              <Button ref={clearFiltersButton} variant="outline" onClick={clearAll}>Clear all filters</Button>
               <Button onClick={() => {
                 if (price.error) {
                   if (activeGroup === 'price') priceFocus.current?.focus()
@@ -186,6 +192,9 @@ export function SearchFilters({ filters, facets, desktop, ready, dialogOpen, onC
                 } else onCloseDialog()
               }}>Apply filters</Button>
             </div>
+          }>
+            {controls}
+            {summary}
           </Dialog>
       )}
     </aside>

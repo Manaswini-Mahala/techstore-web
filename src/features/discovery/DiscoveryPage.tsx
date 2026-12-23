@@ -16,7 +16,7 @@ import { Pagination } from './Pagination'
 import { ProductComparison } from '../comparison/ProductComparison'
 import { prepareProductPrice } from '../../components/ProductPrice/presentation'
 import { catalogueFacets, discoveryPresentation, resultCriteria } from './presentation'
-import styles from './Discovery.module.css'
+import styles from './Discovery.module.scss'
 
 interface ResultWindow {
   criteria: string
@@ -117,7 +117,6 @@ export function DiscoveryPage() {
           <DiscoveryToolbar count={products.length} start={products.length ? offset + 1 : 0} end={end}
             ready={app.status === 'ready'} sort={app.sort} layout={layout} desktop={desktop}
             onSort={runtime.state.setSort} onLayout={setLayout} />
-          <p className={styles.notice}>Customer operations are disabled in this preview. Cart and wishlist controls remain unavailable.</p>
           <p role="status">{app.comparisonIds.length} of {app.comparisonLimit} selected for comparison.</p>
           {feedback && <p role="alert">{feedback}</p>}
           <ProductResults products={shown} snapshot={app} prices={prices} formatMoney={runtime.formatMoney}
@@ -152,7 +151,7 @@ export function DiscoveryPage() {
           )}
         </div>
       </div>
-      <ProductComparison entries={comparisonEntries} limit={app.comparisonLimit} status={app.status} desktop={desktop}
+      <ProductComparison entries={comparisonEntries} source={runtime.configuration.catalogue.source} limit={app.comparisonLimit} status={app.status} desktop={desktop}
         open={overlay === 'comparison'} onClose={() => setOverlay((current) => current === 'comparison' ? null : current)} fallbackFocusRef={resultsHeading}
         onRemove={(id) => { runtime.state.setComparisonSelected(id, false) }} onClear={runtime.state.clearComparison} />
       {!desktop && (
@@ -160,7 +159,7 @@ export function DiscoveryPage() {
           {app.comparisonIds.length > 0 && (
             <Button className={styles.compareAction} aria-haspopup="dialog" aria-expanded={overlay === 'comparison'}
               aria-label={`Expand product comparison, ${app.comparisonIds.length} of ${app.comparisonLimit} selected`}
-              onClick={() => setOverlay('comparison')}>Compare ({app.comparisonIds.length}/{app.comparisonLimit})</Button>
+              onClick={() => setOverlay('comparison')}>Compare ({app.comparisonIds.length}/{app.comparisonLimit})<span className={styles.chevron} aria-hidden="true" /></Button>
           )}
           <DiscoverySort sort={app.sort} ready={app.status === 'ready'} onSort={runtime.state.setSort} />
           <Button variant="outline" aria-haspopup="dialog" disabled={app.status !== 'ready'} onClick={() => setOverlay('filters')}>Filters</Button>

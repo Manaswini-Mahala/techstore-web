@@ -1,0 +1,54 @@
+@use '../../styles' as ds;
+
+.filters { min-width: 0; font-size: var(--ds-font-size-product); line-height: var(--ds-line-height-control); color: var(--ds-color-commerce-text); }
+.filters input { margin-top: var(--ds-space-2); }
+.searchControl { position: relative; }
+.searchControl input { margin: 0; padding-right: var(--ds-control-height); }
+.searchControl > button { position: absolute; inset: 0 0 auto auto; border: 0; background: transparent; }
+.searchControl > button:disabled { visibility: hidden; }
+.panel { margin-top: var(--ds-space-4); border-top: 1px solid var(--ds-color-divider); }
+.group { min-width: 0; margin: var(--ds-space-5) 0; padding: 0; border: 0; }
+.group legend { margin-bottom: var(--ds-space-2); padding: 0; font-weight: var(--ds-font-weight-medium); }
+.options { display: grid; }
+.option { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-control-height); overflow-wrap: anywhere; cursor: pointer; }
+.option > span { min-width: 0; }
+.option > span:last-child { margin-left: auto; color: var(--ds-color-commerce-muted); }
+.hint { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-supporting); }
+.error { margin-block: var(--ds-space-2); color: var(--ds-color-error); font-size: var(--ds-font-size-supporting); }
+.error:empty { margin: 0; }
+.summary { margin-block: var(--ds-space-4); overflow-wrap: anywhere; }
+.summary > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-3); padding: 0; list-style: none; }
+.chips > li { max-width: 100%; }
+.chips button { white-space: normal; text-align: start; max-width: 100%; overflow-wrap: anywhere; border-radius: var(--ds-radius-pill); border-color: transparent; background: var(--ds-color-surface-soft); }
+.priceRange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-3); }
+.filterBody { min-width: 0; }
+.groupOptions { min-width: 0; }
+.groupOptions > [hidden] { display: none; }
+.groupNav { display: flex; flex-direction: column; min-width: 0; background: var(--ds-color-surface-subtle); overflow: auto; }
+.groupNav button { flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--ds-space-1); min-height: 56px; padding: var(--ds-space-1) var(--ds-space-2); white-space: normal; overflow-wrap: anywhere; text-align: start; border: 0; border-left: 3px solid transparent; border-radius: 0; background: transparent; color: var(--ds-color-commerce-text); font-weight: var(--ds-font-weight-normal); }
+.groupNav [aria-pressed='true'] { border-left-color: var(--ds-color-action-primary); background: var(--ds-color-surface); color: var(--ds-color-action-primary); font-weight: var(--ds-font-weight-bold); }
+.dialogActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-3); }
+.dialogActions > button { min-height: var(--ds-command-height); }
+.popover { position: fixed; inset: auto; width: min(720px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 24px)); margin: 0; padding: var(--ds-space-4); overflow: auto; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-card); color: var(--ds-color-commerce-text); background: var(--ds-color-surface); }
+.popupHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); padding-bottom: var(--ds-space-3); border-bottom: 1px solid var(--ds-color-divider); }
+.letters { columns: 200px; column-gap: var(--ds-space-5); }
+.letters > section { break-inside: avoid; }
+.letters h3 { margin-block: var(--ds-space-3); font-size: var(--ds-font-size-product); }
+
+@include ds.below(discovery) {
+  .filterBody { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); }
+  .groupOptions { padding: var(--ds-space-4); overflow: auto; }
+  .group { margin: 0; }
+  .priceRange { grid-template-columns: minmax(0, 1fr); }
+  .summary { flex: none; max-height: 25dvh; margin-inline: var(--ds-space-4); overflow: auto; }
+}
+
+@include ds.from(discovery) {
+  .groupOptions > div + div .group { border-top: 1px solid var(--ds-color-divider); padding-top: var(--ds-space-4); }
+}
+
+@media (forced-colors: active) {
+  .popover { border-color: CanvasText; }
+  .groupNav [aria-pressed='true'] { outline: 2px solid Highlight; }
+}

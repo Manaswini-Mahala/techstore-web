@@ -7,7 +7,7 @@ import { ProductImage } from '../ProductImage/ProductImage'
 import { ProductPrice } from '../ProductPrice/ProductPrice'
 import { Rating } from '../Rating/Rating'
 import type { ProductCardProps } from './ProductCard.types'
-import styles from './ProductCard.module.css'
+import styles from './ProductCard.module.scss'
 
 const headings = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 
@@ -54,19 +54,19 @@ export function ProductCard({
         <Heading id={titleId} className={styles.title}>
           <Link className={styles.link} to={destination.to} reloadDocument={destination.reloadDocument}>{product.name}</Link>
         </Heading>
-        {presentation === 'summary' && product.rating !== undefined && <Rating value={product.rating} />}
-        <ProductPrice price={price} size={presentation === 'summary' || layout === 'list' ? 'compact' : 'regular'} />
+        {presentation === 'summary' && product.rating !== undefined && <Rating className={styles.rating} value={product.rating} />}
+        <ProductPrice className={styles.price} price={price} size={presentation === 'summary' || layout === 'list' ? 'compact' : 'regular'} />
         {presentation === 'full' && (
           <>
-            {product.rating !== undefined && <Rating value={product.rating} />}
+            {product.rating !== undefined && <Rating className={styles.rating} value={product.rating} />}
             {product.description?.trim() && <p className={styles.description}>{product.description}</p>}
-            {availability && <Availability {...availability} />}
+            {availability && <Availability className={styles.availability} {...availability} />}
           </>
         )}
         {(add || compare) && (
           <div className={styles.actions}>
             {compare && (
-              <>
+              <div className={styles.compareAction}>
                 <label className={styles.compare}>
                   <input
                     className="ds-checkbox"
@@ -80,10 +80,10 @@ export function ProductCard({
                   Compare
                 </label>
                 {compare.reason && <p id={compareReasonId} className={styles.hint}>{compare.reason}</p>}
-              </>
+              </div>
             )}
             {add && (
-              <>
+              <div className={styles.addAction}>
                 <Button
                   className={styles.add}
                   onClick={() => add.onActivate()}
@@ -96,7 +96,7 @@ export function ProductCard({
                   {add.label ?? 'Add to cart'}
                 </Button>
                 {add.reason && <p id={addReasonId} className={styles.hint}>{add.reason}</p>}
-              </>
+              </div>
             )}
           </div>
         )}

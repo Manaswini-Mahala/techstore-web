@@ -1,14 +1,17 @@
 import { REVIEW_MAX_RATING } from '../../domain/constants/product-constants.js'
-import styles from './Rating.module.css'
+import styles from './Rating.module.scss'
 
 export interface RatingProps {
   readonly value?: number
   readonly reviewCount?: number
   readonly presentation?: 'compact' | 'stars'
+  readonly className?: string
+  readonly showReviewCount?: boolean
 }
 
-export function Rating({ value, reviewCount, presentation = 'compact' }: RatingProps) {
-  if (value === undefined) return <span className={styles.rating}>Not rated</span>
+export function Rating({ value, reviewCount, presentation = 'compact', className, showReviewCount = true }: RatingProps) {
+  const classes = [styles.rating, className].filter(Boolean).join(' ')
+  if (value === undefined) return <span className={classes}>Not rated</span>
   if (!Number.isFinite(value) || value < 0 || value > REVIEW_MAX_RATING) {
     throw new RangeError(`Rating must be between 0 and ${REVIEW_MAX_RATING}.`)
   }
@@ -20,7 +23,7 @@ export function Rating({ value, reviewCount, presentation = 'compact' }: RatingP
   const stars = presentation === 'compact' ? 1 : REVIEW_MAX_RATING
 
   return (
-    <span className={styles.rating} role="img" aria-label={`Rating: ${value} out of ${REVIEW_MAX_RATING}${countText}`}>
+    <span className={classes} role="img" aria-label={`Rating: ${value} out of ${REVIEW_MAX_RATING}${countText}`}>
       <span className={styles.stars} aria-hidden="true">
         {Array.from({ length: stars }, (_, index) => {
           const fill = presentation === 'compact' ? 100 : Math.max(0, Math.min(1, value - index)) * 100
@@ -34,7 +37,7 @@ export function Rating({ value, reviewCount, presentation = 'compact' }: RatingP
         })}
       </span>
       <span aria-hidden="true">{value}</span>
-      {reviewCount !== undefined && <span className={styles.count} aria-hidden="true">({reviewCount})</span>}
+      {showReviewCount && reviewCount !== undefined && <span className={styles.count} aria-hidden="true">({reviewCount})</span>}
     </span>
   )
 }

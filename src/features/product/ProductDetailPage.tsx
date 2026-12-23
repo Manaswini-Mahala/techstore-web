@@ -13,11 +13,12 @@ import { createProductDetail } from './create-product-detail'
 import { ProductGallery } from './ProductGallery'
 import { ProductInformation } from './ProductInformation'
 import { ProductActions } from './ProductActions'
+import { ProductVariants } from './ProductVariants'
 import { ProductTabs } from './ProductTabs'
 import type { ProductTabsHandle } from './ProductTabs'
 import { RelatedProducts } from './RelatedProducts'
 import { productDetailMessage } from './presentation'
-import styles from './ProductDetail.module.css'
+import styles from './ProductDetail.module.scss'
 
 interface InteractionScope {
   readonly scope: readonly unknown[]
@@ -38,8 +39,17 @@ function ProductDetail({ url }: { readonly url: string }) {
   const [pending, setPending] = useState<PendingInteraction | null>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const tabs = useRef<ProductTabsHandle>(null)
+  const [desktop, setDesktop] = useState(() => matchMedia(`(min-width: ${styles.desktopBreakpoint})`).matches)
   const related = useMemo(() => snapshot.product
     ? selectRelatedProducts(snapshot.product, snapshot.appState.products, 6) : [], [snapshot.product, snapshot.appState.products])
+
+  useEffect(() => {
+    const media = matchMedia(`(min-width: ${styles.desktopBreakpoint})`)
+    const update = () => setDesktop(media.matches)
+    media.addEventListener('change', update)
+    update()
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     detail.connect()
@@ -82,20 +92,25 @@ function ProductDetail({ url }: { readonly url: string }) {
   const isCurrent = (value: InteractionScope | null) => value?.scope.every((part, index) => part === scope[index]) === true
   const visibleFeedback = isCurrent(feedback) ? feedback?.message : ''
   const currentPending = isCurrent(pending) ? pending : null
+  const heading = <h1 className={styles.heading}>{product?.name ?? snapshot.catalogueProduct.name}</h1>
   return <article className={styles.layout} data-product-status={snapshot.status} data-variant-revision={snapshot.variantRevision}>
-    {/* One heading stays first in DOM order; CSS places it in the information column on larger screens. */}
-    <h1 className={styles.heading}>{product?.name ?? snapshot.catalogueProduct.name}</h1>
+    {!desktop && heading}
     {product ? <>
       <ProductGallery product={product} />
       <ProductInformation product={product} price={prepareProductPrice(product, snapshot.pricing, runtime.formatMoney, variantId)}
-        onReview={() => tabs.current?.openReviews()} />
-    </> : <p className={styles.information} role="status">{message}</p>}
-    <ProductActions key={snapshot.catalogueProduct.id} product={product} variants={snapshot}
+        heading={desktop ? heading : undefined} onReview={() => tabs.current?.openReviews()}>
+        <ProductVariants variants={snapshot} onSelect={detail.selectVariant} />
+      </ProductInformation>
+    </> : <div className={styles.information}>
+      {desktop && heading}
+      <p role="status">{message}</p>
+      <ProductVariants variants={snapshot} onSelect={detail.selectVariant} />
+    </div>}
+    <ProductActions key={snapshot.catalogueProduct.id} product={product} variants={snapshot} showDemonstrationNotice={false}
       canMutate={commerce.canMutate} capacity={capacity}
       inCart={commerce.ready && commerce.mode !== 'blocked' ? selectProductCartQuantity(snapshot.appState.cart, snapshot.catalogueProduct.id) : null}
       wishlisted={commerce.ready && commerce.mode !== 'blocked' && snapshot.appState.wishlistIds.includes(snapshot.catalogueProduct.id)}
       adding={currentPending?.adding ?? false} wishing={currentPending?.wishing ?? false}
-      onVariant={detail.selectVariant}
       onAdd={(quantity) => {
         if (!product || !snapshot.canPurchase || !commerce.canMutate) return
         void interaction.current?.run('add', () => runtime.commerce.addToCart(product.id, quantity, variantId), { notice: commerceNotice('add', product.name) })
@@ -109,7 +124,7 @@ function ProductDetail({ url }: { readonly url: string }) {
       }} />
     {visibleFeedback && <p role="status">{visibleFeedback}</p>}
     <div className={styles.lower}>
-      <ProductTabs ref={tabs} product={product} source={snapshot.route.source} revision={snapshot.variantRevision} />
+      <ProductTabs ref={tabs} product={product} source={snapshot.route.source} revision={snapshot.variantRevision} showDemonstrationNotice={false} />
       {product && <RelatedProducts products={related} source={snapshot.route.source}
         priceFor={(relatedProduct) => prepareProductPrice(relatedProduct, snapshot.pricing, runtime.formatMoney)} />}
     </div>

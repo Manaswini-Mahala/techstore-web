@@ -128,7 +128,7 @@
     },
     {
       "source": "styles/tokens.css",
-      "destination": "src/styles/tokens.css",
+      "destination": "src/styles/tokens.scss",
       "sha256": "98df1d5f6d8ec4c85ac883567bbfc7309a80c78c02f41ac410ea57a840f0e1c3",
       "kind": "adapted",
       "adaptation": "Preserve the complete upstream palette and scale; add named card-title, swatch-size and dialog-width tokens for independent React presentation.",
@@ -1490,8 +1490,8 @@
       "destination": "src/components/ProductCard/ProductCard.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only.",
-      "sha256": "6c34389f5dfc1e7e8d75f851573ea2c829a85091f7a28bb3fd24adc507e18994"
+      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "d5fbc6ec6322aa51df91397e33dbcfba1880110a080663fa5898ce50a185066e"
     },
     {
       "source": "components/product-card/product-card.types.d.ts",
@@ -1503,23 +1503,23 @@
     },
     {
       "source": "components/product-card/product-card.css",
-      "destination": "src/components/ProductCard/ProductCard.module.css",
+      "destination": "src/components/ProductCard/ProductCard.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
-      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls.",
-      "sha256": "011aae00c64177687523a2b9b49392bbf5a73373c595f36d35efc78cc27a5982"
+      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "0ee364cb28a49d5321a36ce7bf4657c8f022d5260e9b5dc479ea6f35e876b337"
     },
     {
       "source": "components/product-card/product-card.js",
       "destination": "src/components/ProductImage/ProductImage.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller. Add optional image load/error notifications so Gallery only enables enlargement for successfully loaded media. Existing rendering/fallback consumers remain unchanged.",
-      "sha256": "5cb965b11bee5ce9682fdfd473236e349a8bb6efddbf95df059aa67cbf932b4f"
+      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller. Add optional image load/error notifications so Gallery only enables enlargement for successfully loaded media. Existing rendering/fallback consumers remain unchanged. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "37eaa7f8c445c31936f373e508b7c20538b648d1ca5d3911a9143abcd94441f5"
     },
     {
       "source": "components/product-card/product-card.css",
-      "destination": "src/components/ProductImage/ProductImage.module.css",
+      "destination": "src/components/ProductImage/ProductImage.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
       "adaptation": "Extract independently scoped media dimensions, object-fit and missing/broken-image fallback styles.",
@@ -1530,28 +1530,34 @@
       "destination": "src/components/ProductPrice/ProductPrice.tsx",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
       "kind": "adapted",
-      "adaptation": "Extract presentation-only current/original/discount markup with explicit loading/unavailable states. Caller supplies validated formatted comparison; no money or discount calculations. Gate 4E adds optional preformatted validated savings in detail presentation only; existing card/comparison presentations remain unchanged.",
-      "sha256": "838b5f925851a6659978671ea8e00adad9cbc23f1e0027332cbf203037ed63ef"
+      "adaptation": "Extract presentation-only current/original/discount markup with explicit loading/unavailable states. Caller supplies validated formatted comparison; no money or discount calculations. Gate 4E adds optional preformatted validated savings in detail presentation only; existing card/comparison presentations remain unchanged. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "8eb2e0f473302a6b1b6d9e6690344b2e89464b84d342a25df85dd360c0a697b7"
     },
     {
       "source": "components/product-card/product-card.css",
-      "destination": "src/components/ProductPrice/ProductPrice.module.css",
+      "destination": "src/components/ProductPrice/ProductPrice.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
-      "adaptation": "Extract token-based compact/regular price typography; add owned detail/comparison state styling without page selectors.",
-      "sha256": "4685ebc73b6450bf13567d308d3c0ec2d5e0c6fb8719ec70c8a22a184e216dba"
+      "adaptation": "Extract token-based compact/regular price typography; add owned detail/comparison state styling without page selectors. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "af1a0000f1b668b008264f5d6947e6f6f5cf32541edaf5503e5d772a8d7a7e96",
+      "additionalSources": [
+        {
+          "source": "blocks/product-information/product-information.css",
+          "sourceSha256": "305f7ee8d9ccf24753f1a44eb67051a8b077163c07aa33b17f1d3aa93faad990"
+        }
+      ]
     },
     {
       "source": "components/product-card/product-card.js",
       "destination": "src/components/Rating/Rating.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "React compact/fractional-star presentation; preserve zero ratings and accessible review counts, without subscriptions or provider aggregate changes.",
-      "sha256": "f3edb9925aac3f880fdf5b6c9d959a1eece11617dface0d198e93edc0ceec03d"
+      "adaptation": "React compact/fractional-star presentation; preserve zero ratings and accessible review counts, without subscriptions or provider aggregate changes. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "493da6ef6d9d16d17d31a95c6c7d4b53b4205e870125e6b3929cc5c15a937d24"
     },
     {
       "source": "styles/components.css",
-      "destination": "src/components/Rating/Rating.module.css",
+      "destination": "src/components/Rating/Rating.module.scss",
       "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
       "kind": "adapted",
       "adaptation": "Scope shared rating/star styling, retaining token colors and visible numeric fallback under forced colors. Fractional fill follows upstream product-card presentation.",
@@ -1562,12 +1568,12 @@
       "destination": "src/components/Availability/Availability.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "Extract prepared availability presentation, including explicit unknown; do not infer stock, capacity or commerce eligibility.",
-      "sha256": "1775115c79c00065f69b647aea4c86d1308287a88b7c41b3b33ee462b7bf676c"
+      "adaptation": "Extract prepared availability presentation, including explicit unknown; do not infer stock, capacity or commerce eligibility. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "b32fb64a236bd859688656362d9cb1a031256d2c8f71bdf322647146f8834a1b"
     },
     {
       "source": "components/product-card/product-card.css",
-      "destination": "src/components/Availability/Availability.module.css",
+      "destination": "src/components/Availability/Availability.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
       "adaptation": "Extract token-based availability text/status styling into an independent CSS Module.",
@@ -1578,12 +1584,12 @@
       "destination": "src/components/SwatchGroup/SwatchGroup.tsx",
       "sourceSha256": "589e2320112eb3c91df1aeb4ac2913b6bf90c21045dde1dbdfd90262969519cb",
       "kind": "adapted",
-      "adaptation": "React controlled fieldset/radios replace imperative DOM. Retain group/selection/media validation and selectable unavailable options; reuse independent image fallback and instance IDs.",
-      "sha256": "9d244bac508ef2515cd735a22a258e404bdfb855ed7ff2c31ed672101ecabb33"
+      "adaptation": "React controlled fieldset/radios replace imperative DOM. Retain group/selection/media validation and selectable unavailable options; reuse independent image fallback and instance IDs. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "b73d8379230727c3a7f68f88142bfdb34078aa7eb5ea605f66d21b0487931695"
     },
     {
       "source": "components/swatch/swatch.css",
-      "destination": "src/components/SwatchGroup/SwatchGroup.module.css",
+      "destination": "src/components/SwatchGroup/SwatchGroup.module.scss",
       "sourceSha256": "7e3ab34d2dd978d7cd494f73a98cd440333ed2ef7877aecaeed3f21ec1e4ea6a",
       "kind": "adapted",
       "adaptation": "Scope swatch styles with existing tokens; preserve selected/unavailable/disabled/focus states and expose native radios in forced colors.",
@@ -1594,12 +1600,18 @@
       "destination": "src/components/Dialog/Dialog.tsx",
       "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
       "kind": "adapted",
-      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior.",
-      "sha256": "a166d83d64a5c8050d6cbbd76bb0826f3975d017a9330894478154a61736c8c3"
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "e882028a764b0b94181d5866ac65242b687db13bc129663ea78e71e315d47578",
+      "additionalSources": [
+        {
+          "source": "blocks/product-comparison/product-comparison.js",
+          "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59"
+        }
+      ]
     },
     {
       "source": "styles/components.css",
-      "destination": "src/styles/base.css",
+      "destination": "src/styles/base.scss",
       "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
       "kind": "adapted",
       "adaptation": "Retain the owned standalone base; selectively port invalid/disabled controls, checkboxes and visually-hidden utility. No EDS block selectors or lifecycle styles.",
@@ -1610,56 +1622,56 @@
       "destination": "src/features/discovery/DiscoveryPage.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup.",
-      "sha256": "93b0e47d21753261d04849446cfcebfe9e0fb56c4878bccd7b733abfc5353a77"
+      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "be5eeda2543a89c1108da47472c78b321d0f8735c8d87a433dbc0865c962791b"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/DiscoveryToolbar.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants; share the sort control between desktop toolbar and mobile actions.",
-      "sha256": "96f4d1c9b003a63929acba03077309d534b2c762731bfbcfb54cab5c08584d3b"
+      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants; share the sort control between desktop toolbar and mobile actions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "ba3fc4d7d7fb6b16036199a4a70400057dbccbb62e0baaa955fbf8d18d4b4928"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/ProductResults.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes.",
-      "sha256": "b8435031be05b9e3702c4671e26ba4889533e01430f629a89a0737080ba8c0eb"
+      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "4787900a97e4b2ccc30be54fe92e4950b514e777b3d29598d7d86a2919a9b0eb"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
       "destination": "src/features/discovery/SearchFilters.tsx",
       "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
       "kind": "adapted",
-      "adaptation": "React owns only search/numeric drafts and filter presentation. Retain the existing debounce, immediate validated domain commands, canonical USD fields and mobile group navigation. Native shared Dialog replaces EDS lifecycle/pairing. Invalid numeric controls preserve both previous valid bounds; Apply closes rather than commits.",
-      "sha256": "34140f4a530e8ca774bc013672b97b21ee7e2db5376fd72bb25306fd040a1a56"
+      "adaptation": "React owns only search/numeric drafts and filter presentation. Retain the existing debounce, immediate validated domain commands, canonical USD fields and mobile group navigation. Native shared Dialog replaces EDS lifecycle/pairing. Invalid numeric controls preserve both previous valid bounds; Apply closes rather than commits. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "2902f76a5a99e2865cb776ec55e9792259666e68acc5e6a34118a3567f5a901d"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
       "destination": "src/features/discovery/FacetOptions.tsx",
       "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
       "kind": "adapted",
-      "adaptation": "Controlled React facets retain three desktop choices, View All, full-catalogue counts, alphabetic groups and case-insensitive prefix search. A native anchored nonmodal popover replaces imperative options dialogs; clean scroll/resize/observer resources and restore keyboard focus.",
-      "sha256": "4ac81e26adba3832988e138bd84d296558539e5c18c941d15b2e4d30be3889f3"
+      "adaptation": "Controlled React facets retain three desktop choices, View All, full-catalogue counts, alphabetic groups and case-insensitive prefix search. A native anchored nonmodal popover replaces imperative options dialogs; clean scroll/resize/observer resources and restore keyboard focus. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "8952ee39ea3e1cf99d1cbfd2aa4df4bacc206336659500755ae563dcef74c0fb"
     },
     {
       "source": "components/filter-summary/filter-summary.js",
       "destination": "src/features/discovery/FilterSummary.tsx",
       "sourceSha256": "e6a7663e6c5b104405f9884872071e7fd3a4c94315ab4bb69fabbd36a7213821",
       "kind": "adapted",
-      "adaptation": "React-controlled chips replace imperative button maps. Project the same discovery criteria into removable labels and Clear All, retaining next-chip/clear focus restoration and native button accessibility.",
-      "sha256": "64398ff948898a16db732fb2ee9093a7ccbf2f15fcccb1f811a4fe025c70d20c"
+      "adaptation": "React-controlled chips replace imperative button maps. Project the same discovery criteria into removable labels and Clear All, retaining next-chip/clear focus restoration and native button accessibility. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "6796929ae0059f1b666d19d49b94ba2fec94705161b7d2cede15f71982643740"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/Pagination.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Controlled React pagination retains first/last and five neighboring pages, ellipses, Previous/Next boundaries and aria-current. Window ownership stays in the page rather than a second domain store.",
-      "sha256": "438640278270fba5a6a56233f121776ea9fc13d7fdd68755443faeb665707736"
+      "adaptation": "Controlled React pagination retains first/last and five neighboring pages, ellipses, Previous/Next boundaries and aria-current. Window ownership stays in the page rather than a second domain store. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "aa8625aa76c33b02f1997cc2ecfdd31a8a02993023ac179aeb6d4f83e6178a50"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
@@ -1671,27 +1683,43 @@
     },
     {
       "source": "blocks/product-listing/product-listing.css",
-      "destination": "src/features/discovery/Discovery.module.css",
+      "destination": "src/features/discovery/Discovery.module.scss",
       "sourceSha256": "0054ec5a045c263b179caf6e02065abbaff8a9c03c7b22c8750421539d8f0765",
       "kind": "adapted",
-      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split, mobile single/two-column behavior and sticky actions. Card internals are exclusively styled by Gate 4B.",
-      "sha256": "455770d886fde3dc400be6d73bce5ca5f3fa1f2e98740a779c183a52014e7ec2"
+      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split, mobile single/two-column behavior and sticky actions. Card internals are exclusively styled by Gate 4B. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "8ac127800ee970393f079476fefa6471291a0168ad32af870859046ac36074fb",
+      "additionalSources": [
+        {
+          "source": "blocks/advanced-search-filter/advanced-search-filter.css",
+          "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c"
+        }
+      ]
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.css",
-      "destination": "src/features/discovery/SearchFilters.module.css",
+      "destination": "src/features/discovery/SearchFilters.module.scss",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Scope filter groups, chips, anchored options and mobile group navigation using existing tokens. Remove EDS wrappers, authored layouts and block selectors; preserve keyboard focus and forced-colors selection cues.",
-      "sha256": "8a49406704bfbf000a5681a279f3c7c0f3a5c74f9c8e2ae029c3f60ceeb60ff7"
+      "adaptation": "Scope filter groups, chips, anchored options and mobile group navigation using existing tokens. Remove EDS wrappers, authored layouts and block selectors; preserve keyboard focus and forced-colors selection cues. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "501e9330337608c905fdc6c77e49706dab1e2507c80d3a4b644907674ec58ba9"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.css",
-      "destination": "src/components/Dialog/Dialog.module.css",
+      "destination": "src/components/Dialog/Dialog.module.scss",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Regular and full-screen sizes and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants.",
-      "sha256": "4c39f856abf4ae7d38db4325e507c595b6da40a3fe3cee4ecd955aa68f2cc91d"
+      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Regular and full-screen sizes and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "ea3a59b42978575e4b0e4e8e90224862e2eb019e2925d7748f3c257efb516a3e",
+      "additionalSources": [
+        {
+          "source": "blocks/product-image-gallery/product-image-gallery.css",
+          "sourceSha256": "b771d494e86a1ee7d2201fd8aad531869fc0b340e7acc1ded05389573e6195f7"
+        },
+        {
+          "source": "blocks/product-comparison/product-comparison.css",
+          "sourceSha256": "38f5180f9445845af20e8ea1ad63f6f1fb4a599d04158ec79febe95e3bded4b8"
+        }
+      ]
     },
     {
       "source": "scripts/services/product-pricing-service.js",
@@ -1707,23 +1735,23 @@
       "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59",
       "kind": "adapted",
       "adaptation": "Extract upstream section classification, supplied-key insertion order, base attributes and missing-value presentation into a pure TypeScript projection. Preserve zero and false scalars explicitly while keeping normalized catalogue contracts unchanged. No invented specifications or business-state calculations.",
-      "sha256": "5ca92eac566b9e0b5c79005acfd2485acca303bd8a9a4a6ccde4022e0551e791"
+      "sha256": "249180f3a550ab05213b067468851a71fdd5ec73fc13fed0784416b05a08f221"
     },
     {
       "source": "blocks/product-comparison/product-comparison.js",
       "destination": "src/features/comparison/ProductComparison.tsx",
       "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59",
       "kind": "adapted",
-      "adaptation": "Replace EDS DOM decoration, context lookup and Event Bus pairing with controlled React presentation. Retain product-only semantic table columns, spanning groups/labels, explicit header associations and focus-aware removal. Reuse shared ProductImage, ProductPrice, Button and native Dialog. Discovery supplies ordered complete-catalogue entries and owns the exclusive mobile overlay choice.",
-      "sha256": "d60e4f58b28b793fa3eda2bc8ec4429e06533cfac6e47678c7bfa57854d7c784"
+      "adaptation": "Replace EDS DOM decoration, context lookup and Event Bus pairing with controlled React presentation. Retain product-only semantic table columns, spanning groups/labels, explicit header associations and focus-aware removal. Reuse shared ProductImage, ProductPrice, Button and native Dialog. Discovery supplies ordered complete-catalogue entries and owns the exclusive mobile overlay choice. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "7e65fda580f9bf13c9ccce4feec0012a05d1bde45ae3330dfe174dd6e4cc9cfb"
     },
     {
       "source": "blocks/product-comparison/product-comparison.css",
-      "destination": "src/features/comparison/ProductComparison.module.css",
+      "destination": "src/features/comparison/ProductComparison.module.scss",
       "sourceSha256": "38f5180f9445845af20e8ea1ad63f6f1fb4a599d04158ec79febe95e3bded4b8",
       "kind": "adapted",
-      "adaptation": "Scope comparison typography, product-only column alignment, spanning specification groups and sticky labels to a CSS Module. Preserve upstream 220px minimum product columns, contained horizontal scrolling and 1065px behavior using existing tokens. Shared Dialog owns bottom-sheet dimensions; discovery owns its combined mobile action bar, avoiding imperative positioning observers.",
-      "sha256": "db0407528e50a8377cf822adf71587ea7963761f1a75c049e5d9001584cb1878"
+      "adaptation": "Scope comparison typography, product-only column alignment, spanning specification groups and sticky labels to a CSS Module. Preserve upstream 220px minimum product columns, contained horizontal scrolling and 1065px behavior using existing tokens. Shared Dialog owns bottom-sheet dimensions; discovery owns its combined mobile action bar, avoiding imperative positioning observers. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "bd2c18de8b686b993d47fc4440a1018e60a57883d6cc0bd5751373e6595b6c21"
     },
     {
       "source": "test/product-comparison.browser.js",
@@ -1731,7 +1759,7 @@
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
       "adaptation": "Translate upstream dynamic-attribute, insertion-order, missing-key and zero-value expectations into isolated pure projection tests; extend explicit numeric-zero/boolean-false scalar cases without modifying domain input validation.",
-      "sha256": "a9bd8a2c0e2311766d093bc254a84841bb52fe77b155ff8f04f1ee7122ae51ee"
+      "sha256": "953a97702c7b3041aa8fa2275e7371b73f300e32e117bdb95d42d5ae65ed9494"
     },
     {
       "source": "test/product-comparison.browser.js",
@@ -1739,15 +1767,15 @@
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
       "adaptation": "Adapt upstream table header-association, controlled removal/focus and empty-heading expectations to independently rendered React presentation with synthetic data and callbacks.",
-      "sha256": "0874a99d639bf7484517e466f3f1c94e058d8d5bf80d5c30208725b747b5859f"
+      "sha256": "4dfaee754472b9a4d80cf764699b4c6268055401876fb93b5a76d2ad282a92f6"
     },
     {
       "source": "test/product-comparison.browser.js",
       "destination": "tests/e2e/discovery.spec.ts",
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained.",
-      "sha256": "f54459e58fe7858a2f5b7286276d3005c05045ecae1de5aa32780586fff4aa82"
+      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "f408eed3ae90799d9b74c7ad0c5d962d13d1e810b3d18b11f18c72639a5c418b"
     },
     {
       "source": "scripts/controllers/product-detail-context.js",
@@ -1776,49 +1804,55 @@
     {
       "source": "scripts/controllers/product-detail-context.js",
       "destination": "src/features/product/ProductDetailPage.tsx",
-      "sha256": "710454fc8ca99b74e5db908ad614016d2722ff16ed903d05d92cd1cb4180151d",
+      "sha256": "d79d1a48bf47faba8fc1fb011c6a72940a77cd92a4163a879bbfc3e05d9a7d70",
       "kind": "adapted",
-      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
-      "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b"
+      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b",
+      "additionalSources": [
+        {
+          "source": "scripts/utils/product-detail-block.js",
+          "sourceSha256": "794a544ef3d0ca4e5224d30f733c9a9022e775015eef1d44d5eda0987fa57918"
+        }
+      ]
     },
     {
       "source": "blocks/product-image-gallery/product-image-gallery.js",
       "destination": "src/features/product/ProductGallery.tsx",
-      "sha256": "510b13558d0c3a3be518b7528e29074df92e89932b6c1ddd4b5f808642149200",
+      "sha256": "afa10727c07d95ce0650cca12abede0f92c2d241b79c7d75d545481d65675607",
       "kind": "adapted",
-      "adaptation": "Replace imperative DOM and compatibility context subscriptions with controlled effective-product media and UI-local selection. Retain deduplication, bounded navigation, keyboard thumbnail focus, loaded-media enlargement, fallback, native Dialog closure and focus restoration; omit deferred 360-degree behavior.",
+      "adaptation": "Replace imperative DOM and compatibility context subscriptions with controlled effective-product media and UI-local selection. Retain deduplication, bounded navigation, keyboard thumbnail focus, loaded-media enlargement, fallback, native Dialog closure and focus restoration; omit deferred 360-degree behavior. Gate 4G preserves loaded readiness only when the selected image source remains unchanged, retaining existing stale-event and failure guards. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "330fe0aaa4210bde8ec01b0a6bc05e0664ae36cde40e228587de18a893d7408c"
     },
     {
       "source": "blocks/product-information/product-information.js",
       "destination": "src/features/product/ProductInformation.tsx",
-      "sha256": "b12c22ce9e37ce2a3513c1ef79d61aafa742a0b2805184112c6ac1d276ba3416",
+      "sha256": "1e3daef58f9cc0d148279a9d6376dc900affa2c76ea4f0ee9c59f54a14ba55d3",
       "kind": "adapted",
-      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b"
     },
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.tsx",
-      "sha256": "a7002ca31904d738ab92d7fc7392ff93cb77314d35b248f3ccf3b708865aba40",
+      "sha256": "bd9043c95f434c6813bba8e9f2cd36faf9aaf6791a864a39bf0125bb074aa0b9",
       "kind": "adapted",
-      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved.",
+      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
       "source": "scripts/utils/product-detail-block.js",
       "destination": "src/features/product/presentation.ts",
-      "sha256": "b35b28900ea9cf4520adc1057a331892d24c8d9102809fc2c41c934bbee38297",
+      "sha256": "d4afc14d1670ab00c3ce6e2e8c68bcdaa16af71035e37b001220ae4594e4c035",
       "kind": "adapted",
       "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "794a544ef3d0ca4e5224d30f733c9a9022e775015eef1d44d5eda0987fa57918"
     },
     {
       "source": "styles/styles.css",
-      "destination": "src/features/product/ProductDetail.module.css",
-      "sha256": "292ae58fdcab8cf99d4ad5cc8e161b13ee484f290afd6da284d112f27dcd81db",
+      "destination": "src/features/product/ProductDetail.module.scss",
+      "sha256": "344133b1da64c3721809bc0a85ce770f88fd64f0d4a103881e9e88d57b44ee01",
       "kind": "adapted",
-      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
       "additionalSources": [
         {
@@ -1846,17 +1880,17 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "src/features/product/product-presentation.test.tsx",
-      "sha256": "2ce18f26c119be8c9a992d86f651f9063c3451332cd862f4fb428c7301859826",
+      "sha256": "45fa157e856b8f72f347a783335ae03bede362c435939bfb687a9e7ae8fed407",
       "kind": "adapted",
-      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/e2e/product.spec.ts",
-      "sha256": "7272393fd76f68ada9d0d59d0c1df8d27924af99480d722e63a89543908ad368",
+      "sha256": "6a81696275d4aea8a2605053c9643325cb9172d6da6c21531f87439b4094a24b",
       "kind": "adapted",
-      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
@@ -1886,9 +1920,9 @@
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.stories.tsx",
-      "sha256": "c70aefb06d561b0ccfa97237ed0bea203b8c50a8bb53f2a8f1764a3adc21cc16",
+      "sha256": "6e2572641f5ff7be72f37e4d0782fbcd201849a05e1b05e7ba7188bffdd8cf8d",
       "kind": "adapted",
-      "adaptation": "Isolate synthetic available/unavailable/disabled/selected/pending quantity and variant interactions using controlled callbacks and existing pure variant selectors; no application runtime or customer mutation.",
+      "adaptation": "Isolate synthetic available/unavailable/disabled/selected/pending quantity and variant interactions using controlled callbacks and existing pure variant selectors; no application runtime or customer mutation. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
@@ -1901,50 +1935,50 @@
     {
       "source": "blocks/product-tabs/product-tabs.js",
       "destination": "src/features/product/ProductTabs.tsx",
-      "sha256": "b0528d729aa195ad099c565549ca671db95d2476b43b829ee35509f40e7d1eb1",
+      "sha256": "d73bbe2f5c7926dfe02d6ee23f808f49ba65cb1d9edad5ca53b089d85d4b8f37",
       "kind": "adapted",
       "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
-      "adaptation": "Adapt tab content, missing-data behavior, manual activation and selected-tab retention into React with explicit local review navigation; use approved factual fallbacks and normalized field disclosures."
+      "adaptation": "Adapt tab content, missing-data behavior, manual activation and selected-tab retention into React with explicit local review navigation; use approved factual fallbacks and normalized field disclosures. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "blocks/product-tabs/product-tabs.css",
-      "destination": "src/features/product/ProductTabs.module.css",
-      "sha256": "e45c52ecbb8bb8d88275e949234d2a1ea3b243c26f8c8e0a9995506833a8b3ec",
+      "destination": "src/features/product/ProductTabs.module.scss",
+      "sha256": "4274b70d6fb87a79551fdd4c2d74feb777eea0c07bfffc1418239e14f23f9333",
       "kind": "adapted",
       "sourceSha256": "c370ba0ef74d55cd0d4ee256b4329475fd3b41d4f1ca8d1197c779f095c48419",
-      "adaptation": "Scope tab typography, navigation, scroll viewport and content styles to a CSS Module using shared standalone tokens."
+      "adaptation": "Scope tab typography, navigation, scroll viewport and content styles to a CSS Module using shared standalone tokens. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "blocks/product-tabs/product-tabs.js",
       "destination": "src/features/product/ProductReviews.tsx",
-      "sha256": "a65489d7882fcbc5f19c3dbfe2ca728841eeb9d83f4f70b76e1a7be4c1a63b9f",
+      "sha256": "733aba1a2cc4c78c4f036dad5642eec39ed531ccdb94cab812c269164d39e6ec",
       "kind": "adapted",
       "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
-      "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup."
+      "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "blocks/product-tabs/product-tabs.css",
-      "destination": "src/features/product/ProductReviews.module.css",
-      "sha256": "79bd60531e19adfa8ae8d51d270064db702e2c00aa24e6a38616cd7c03e05b29",
+      "destination": "src/features/product/ProductReviews.module.scss",
+      "sha256": "945732cbd969a0d7d8f4fd8bb133c58fd7300d0a15a0d82d68edb867993bf393",
       "kind": "adapted",
       "sourceSha256": "c370ba0ef74d55cd0d4ee256b4329475fd3b41d4f1ca8d1197c779f095c48419",
-      "adaptation": "Extract and scope review/rating form, cumulative purple stars, touch targets and review list styles using shared tokens and Rating."
+      "adaptation": "Extract and scope review/rating form, cumulative purple stars, touch targets and review list styles using shared tokens and Rating. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "blocks/related-products/related-products.js",
       "destination": "src/features/product/RelatedProducts.tsx",
-      "sha256": "b690f5e1bddfe5bc8ff1c07f2e0f064d082e8028a48212d09a233ba19e2c0fdf",
+      "sha256": "6c1f0f7d5eb228b05e0b1259c0371260764c9ef65d25e1fa8368f89ef62543a6",
       "kind": "adapted",
       "sourceSha256": "ba82189254caf738ac316f2444d71af34bcd1839b0023c299052da50d8b314a3",
-      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing."
+      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "blocks/related-products/related-products.css",
-      "destination": "src/features/product/RelatedProducts.module.css",
-      "sha256": "75c77e8b688dd120c44101ac52a6124dde4f626ba8c3d1b22759521df4bbe24d",
+      "destination": "src/features/product/RelatedProducts.module.scss",
+      "sha256": "efb2d56665026ba806ab21fa4bf93fa5cf383aaf1b38a5e55524fe1106009432",
       "kind": "adapted",
       "sourceSha256": "f88826880284bde5364f181355eef7bf2d66058f1f80b7e0f80cd60b405fa0a9",
-      "adaptation": "Replace EDS import and global selectors with component-owned carousel styles and the independently styled React ProductCard."
+      "adaptation": "Replace EDS import and global selectors with component-owned carousel styles and the independently styled React ProductCard. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     },
     {
       "source": "test/product-review-storage.test.mjs",
@@ -1961,6 +1995,50 @@
       "kind": "adapted",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd",
       "adaptation": "Adapt tab, review, storage, carousel and presentation-lifecycle assertions into isolated React tests with synthetic storage and no runtime network."
+    },
+    {
+      "source": "blocks/product-information/product-information.js",
+      "destination": "src/components/ProductContent/ProductIcon.tsx",
+      "sha256": "5dc07c1b431a780d907cba1d1e632bfd2693a3809b8944ab847eb38cc8277997",
+      "kind": "adapted",
+      "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
+      "adaptation": "Reuse original specification/feature/policy SVG drawings in one source-independent, decorative React presentation component. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "additionalSources": [
+        {
+          "source": "blocks/product-actions/product-actions.js",
+          "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
+        }
+      ]
+    },
+    {
+      "source": "blocks/product-information/product-information.js",
+      "destination": "src/features/product/ProductVariants.tsx",
+      "sha256": "f3b69bad057570b1c70e737c8dec0985f32994fb45a098b8c436c305d54a90ef",
+      "kind": "adapted",
+      "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
+      "adaptation": "Render existing controlled swatch presentation inside Product Information, including incomplete configurations, using the existing immutable detail context and selectors without another resolver or store. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+    },
+    {
+      "source": "styles/components.css",
+      "destination": "src/components/Button/Button.module.scss",
+      "sha256": "dff7365befc65095ca7492fc449dc028a964c69ba324fa766e89d345107fb9db",
+      "kind": "adapted",
+      "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
+      "adaptation": "Adapt established shared controls and gallery expand glyph to isolated Sass button/icon variants, preserving labels, focus, disabled controls and reduced-motion behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "additionalSources": [
+        {
+          "source": "blocks/product-image-gallery/product-image-gallery.css",
+          "sourceSha256": "b771d494e86a1ee7d2201fd8aad531869fc0b340e7acc1ded05389573e6195f7"
+        }
+      ]
+    },
+    {
+      "source": "styles/styles.css",
+      "destination": "src/app/layouts/AppLayout.module.scss",
+      "sha256": "54a2324d1575456eec90966e1b021d754b85e46cd00d81810448965458724e5a",
+      "kind": "adapted",
+      "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
+      "adaptation": "Use pinned global content/PDP container and responsive gutter conventions in the standalone layout without EDS global selectors. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
     }
   ],
   "schemaVersion": 2

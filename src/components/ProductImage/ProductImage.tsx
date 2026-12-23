@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PRODUCT_IMAGE_UNAVAILABLE_TEXT } from '../../domain/constants/product-constants.js'
-import styles from './ProductImage.module.css'
+import styles from './ProductImage.module.scss'
 
 export interface ProductImageProps {
   readonly src?: string

@@ -5,7 +5,7 @@ import type { PricePresentation } from '../../components/ProductPrice/ProductPri
 import type { Product, ProductSource } from '../../domain/models/product'
 import { buildProductUrl } from '../../domain/utils/product-navigation.js'
 import { availabilityPresentation } from './presentation'
-import styles from './RelatedProducts.module.css'
+import styles from './RelatedProducts.module.scss'
 
 interface RelatedProductsProps {
   readonly products: readonly Product[]
@@ -18,10 +18,10 @@ function stride(node: HTMLUListElement) {
     ? Math.abs(node.children[1]!.getBoundingClientRect().left - node.children[0]!.getBoundingClientRect().left)
     : node.clientWidth
 }
-function scrollToPosition(node: HTMLUListElement, start: number) {
+function scrollToPosition(node: HTMLUListElement, start: number, behavior: ScrollBehavior = 'instant') {
   const direction = getComputedStyle(node).direction === 'rtl' ? -1 : 1
   const left = start * stride(node) * direction
-  if (node.scrollTo) node.scrollTo({ left, behavior: 'instant' })
+  if (node.scrollTo) node.scrollTo({ left, behavior })
   else node.scrollLeft = left
 }
 
@@ -35,11 +35,13 @@ export function RelatedProducts({ products, source, priceFor }: RelatedProductsP
   const lastPage = Math.max(0, Math.floor((products.length - 1) / windowState.size) * windowState.size)
   const position = Math.min(windowState.position, lastPage)
   const end = Math.min(position + windowState.size, products.length)
-  const currentWindow = useRef({ size: windowState.size, position })
+  const currentWindow = useRef({ products, size: windowState.size, position })
   useLayoutEffect(() => {
-    currentWindow.current = { size: windowState.size, position }
+    const previous = currentWindow.current
+    const behavior = previous.products === products && previous.size === windowState.size && previous.position !== position ? 'auto' : 'instant'
+    currentWindow.current = { products, size: windowState.size, position }
     if (!list.current) return
-    scrollToPosition(list.current, position)
+    scrollToPosition(list.current, position, behavior)
     if (keyboardMove.current) {
       list.current.children[position]?.querySelector('a')?.focus()
       keyboardMove.current = false
@@ -85,9 +87,9 @@ export function RelatedProducts({ products, source, priceFor }: RelatedProductsP
     <div className={styles.toolbar}>
       <h2 id={`${id}-heading`}>You May Also Like</h2>
       {products.length > windowState.size && <div className={styles.controls}>
-        <Button variant="outline" aria-label="Previous products" aria-controls={`${id}-list`}
+        <Button variant="neutral" icon="previous" aria-label="Previous products" aria-controls={`${id}-list`}
           disabled={position === 0} onClick={() => move(position - windowState.size)}>Previous</Button>
-        <Button variant="outline" aria-label="Next products" aria-controls={`${id}-list`}
+        <Button variant="neutral" icon="next" aria-label="Next products" aria-controls={`${id}-list`}
           disabled={end === products.length} onClick={() => move(position + windowState.size)}>Next</Button>
       </div>}
     </div>
