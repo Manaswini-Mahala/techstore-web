@@ -1,5 +1,5 @@
 import {
-  ProductServiceError, deepFreeze, pdpFieldNames, productPdpError,
+  ProductServiceError, deepFreeze, pdpFieldNames, productPdpError, validContentProvenance,
 } from './product-service.js';
 import { normalizeProductVariants } from '../selectors/product-variant-selectors.js';
 
@@ -159,12 +159,18 @@ function applyDefaultVariants(product, variants, groups, source, base) {
 /**
  * @param {unknown} records
  * @param {string | URL} [baseUrl]
+ * @param {Readonly<Record<string, import('../models/product').ProductEnrichment>>} [enrichment]
+ * @param {string | URL} [enrichmentBaseUrl]
  * @returns {readonly Product[]}
  */
-export function normalizeLocalCatalogue(records, baseUrl = localCatalogueUrl) {
+export function normalizeLocalCatalogue(
+  records, baseUrl = localCatalogueUrl, enrichment = {}, enrichmentBaseUrl = localCatalogueUrl,
+) {
   const source = 'Local';
   if (!Array.isArray(records)) invalid(source, 'expected an array');
   const base = catalogueBase(baseUrl, source);
+  validateEnrichmentIdentifiers(enrichment, source);
+  const supplementalBase = catalogueBase(enrichmentBaseUrl, 'Local');
   const identifiers = new Set();
   const products = Array.from(records, (record, index) => {
     const position = `product ${index + 1}`;
@@ -219,7 +225,13 @@ export function normalizeLocalCatalogue(records, baseUrl = localCatalogueUrl) {
     const error = productPdpError(record, base);
     if (error) invalid(source, `${position}: invalid ${error}`);
     Object.assign(product, copyPdp(record, base));
-    return applyDefaultVariants(product, record.variants, record.variantGroups, source, base);
+    const entry = Object.hasOwn(enrichment, product.id) ? enrichment[product.id] : undefined;
+    enrichProduct(product, entry, supplementalBase, source);
+    const sourceVariants = record.variants !== undefined || record.variantGroups !== undefined;
+    return applyDefaultVariants(product,
+      sourceVariants ? record.variants : entry?.variants,
+      sourceVariants ? record.variantGroups : entry?.variantGroups,
+      source, sourceVariants ? base : supplementalBase);
   });
   return freezeCatalogue(products);
 }
@@ -264,17 +276,23 @@ function normalizeDummyJSONProduct(record, index, base, identifiers) {
   const image = imageUrl(record.thumbnail, base) ?? product.images?.[0];
   if (image !== undefined) product.image = image;
   /** @type {Record<string, string>} */
-  const specifications = {};
+  const specifications = isSpecifications(record.specifications) ? { ...record.specifications } : {};
   (/** @type {const} */ ([
     ['sku', 'SKU'], ['warrantyInformation', 'Warranty'],
     ['shippingInformation', 'Shipping'], ['returnPolicy', 'Return policy'],
   ])).forEach(([field, label]) => {
-    if (isNonblankString(record[field])) specifications[label] = record[field];
+    if (isNonblankString(record[field]) && !Object.hasOwn(specifications, label)) {
+      specifications[label] = record[field];
+    }
   });
   if (isNonnegativeSafeInteger(record.minimumOrderQuantity) && record.minimumOrderQuantity > 0) {
-    specifications['Minimum order quantity'] = String(record.minimumOrderQuantity);
+    if (!Object.hasOwn(specifications, 'Minimum order quantity')) {
+      specifications['Minimum order quantity'] = String(record.minimumOrderQuantity);
+    }
   }
-  if (Object.keys(specifications).length) product.specifications = specifications;
+  if (Object.keys(specifications).length || isSpecifications(record.specifications)) {
+    product.specifications = specifications;
+  }
   const providerFields = {
     delivery: isNonblankString(record.shippingInformation)
       ? { text: record.shippingInformation } : undefined,
@@ -283,6 +301,8 @@ function normalizeDummyJSONProduct(record, index, base, identifiers) {
     originalPrice: record.originalPrice,
     reviewCount: record.reviewCount,
     specificationHighlights: record.specificationHighlights,
+    qAndA: record.qAndA,
+    support: record.support,
   };
   Object.entries(providerFields).forEach(([field, value]) => {
     if (value == null) return;
@@ -310,32 +330,74 @@ function normalizeDummyJSONProduct(record, index, base, identifiers) {
  * @param {MutableProduct} product
  * @param {import('../models/product').ProductEnrichment | undefined} entry
  * @param {URL} base
+ * @param {string} source
  */
-function enrichProduct(product, entry, base) {
+function enrichProduct(product, entry, base, source) {
   if (entry === undefined) return product;
-  if (!isRecord(entry)) invalid('DummyJSON', `product ${product.id}: invalid enrichment`);
+  if (!isRecord(entry)) invalid(source, `product ${product.id}: invalid enrichment`);
   const allowed = [...pdpFieldNames.filter((field) => field !== 'discountPercentage'),
-    'specifications', 'variantGroups', 'variants'];
+    'specifications', 'variantGroups', 'variants', 'description', 'contentProvenance'];
   if (Object.keys(entry).some((field) => !allowed.includes(field))) {
-    invalid('DummyJSON', `product ${product.id}: forbidden enrichment field`);
+    invalid(source, `product ${product.id}: forbidden enrichment field`);
+  }
+  if (entry.description != null && typeof entry.description !== 'string') {
+    invalid(source, `product ${product.id}: invalid enrichment description`);
+  }
+  if (entry.contentProvenance !== undefined && !validContentProvenance(entry.contentProvenance)) {
+    invalid(source, `product ${product.id}: invalid enrichment contentProvenance`);
   }
   const error = productPdpError({ ...entry, price: 0, id: product.id }, base, false);
-  if (error) invalid('DummyJSON', `product ${product.id}: invalid enrichment ${error}`);
+  if (error) invalid(source, `product ${product.id}: invalid enrichment ${error}`);
   if (entry.specifications != null && !isSpecifications(entry.specifications)) {
-    invalid('DummyJSON', `product ${product.id}: invalid enrichment specifications`);
+    invalid(source, `product ${product.id}: invalid enrichment specifications`);
   }
+  const origin = copyPdp({
+    pdpContentProvenance: entry.contentProvenance ?? entry.pdpContentProvenance,
+  }, base).pdpContentProvenance;
+  /** @type {{ -readonly [Key in keyof import('../models/product').ProductContentOrigins]:
+   * import('../models/product').ProductContentOrigins[Key] }} */
+  const origins = {};
   const missing = Object.fromEntries(Object.entries(entry)
-    .filter(([field]) => field !== 'specifications' && !Object.prototype.hasOwnProperty.call(product, field)));
+    .filter(([field]) => field !== 'specifications' && field !== 'support' && !Object.hasOwn(product, field)));
   const fields = copyPdp(missing, base);
+  if (typeof missing.description === 'string') {
+    product.description = missing.description;
+    if (origin) origins.description = { ...origin };
+  }
+  if (fields.qAndA && origin) origins.qAndA = { ...origin };
+  if (entry.support) {
+    const supplied = product.support ?? {};
+    const supplementary = Object.fromEntries(['text', 'links']
+      .filter((field) => Object.hasOwn(entry.support, field)
+        && entry.support[field] != null && !Object.hasOwn(supplied, field))
+      .map((field) => [field, entry.support[field]]));
+    const support = copyPdp({ support: { ...supplied, ...supplementary } }, base).support;
+    if (support) fields.support = support;
+    if (origin && Object.keys(supplementary).length) {
+      origins.support = Object.fromEntries(Object.keys(supplementary).map((field) => [field, { ...origin }]));
+    }
+  }
   const effectiveError = productPdpError({ ...product, ...fields }, base, false);
-  if (effectiveError) invalid('DummyJSON', `product ${product.id}: invalid enrichment ${effectiveError}`);
+  if (effectiveError) invalid(source, `product ${product.id}: invalid enrichment ${effectiveError}`);
   Object.assign(product, fields);
   if (entry.specifications) {
     const supplementary = Object.fromEntries(Object.entries(entry.specifications)
       .filter(([key]) => !Object.prototype.hasOwnProperty.call(product.specifications || {}, key)));
     product.specifications = { ...product.specifications, ...supplementary };
+    if (origin && Object.keys(supplementary).length) {
+      origins.specifications = Object.fromEntries(Object.keys(supplementary).map((key) => [key, { ...origin }]));
+    }
   }
-  return applyDefaultVariants(product, entry.variants, entry.variantGroups, 'DummyJSON', base);
+  if (Object.keys(origins).length) product.pdpContentOrigins = origins;
+  return product;
+}
+
+/** @param {unknown} enrichment @param {string} source */
+function validateEnrichmentIdentifiers(enrichment, source) {
+  if (!isRecord(enrichment)
+    || Object.keys(enrichment).some((id) => !id.trim() || id !== id.trim())) {
+    invalid(source, 'invalid enrichment identifiers');
+  }
 }
 
 /**
@@ -367,10 +429,7 @@ export function normalizeDummyJSONCatalogue(
     invalid(source, 'limit cannot be smaller than the returned product count');
   }
   const base = catalogueBase(baseUrl, source);
-  if (!isRecord(enrichment)
-    || Object.keys(enrichment).some((id) => !id.trim() || id !== id.trim())) {
-    invalid(source, 'invalid enrichment identifiers');
-  }
+  validateEnrichmentIdentifiers(enrichment, source);
   const supplementalBase = catalogueBase(enrichmentBaseUrl, 'Local');
   const identifiers = new Set();
   const products = Array.from(response.products, (record, index) => (
@@ -379,7 +438,8 @@ export function normalizeDummyJSONCatalogue(
   const enriched = products.map((value) => {
     const entry = Object.prototype.hasOwnProperty.call(enrichment, value.id)
       ? enrichment[value.id] : undefined;
-    return enrichProduct(/** @type {MutableProduct} */ (value), entry, supplementalBase);
+    const product = enrichProduct(/** @type {MutableProduct} */ (value), entry, supplementalBase, source);
+    return applyDefaultVariants(product, entry?.variants, entry?.variantGroups, source, supplementalBase);
   });
   return freezeCatalogue(enriched);
 }

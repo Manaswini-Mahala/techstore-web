@@ -496,7 +496,7 @@ test('API-first enrichment validates losing values independently and effective p
       1: { originalPrice },
     }), 'DummyJSON', /enrichment originalPrice/);
   });
-  ['brand', 'description', 'image', 'rating', 'category', 'discountPercentage'].forEach((field) => {
+  ['brand', 'image', 'rating', 'category', 'discountPercentage'].forEach((field) => {
     rejects(() => normalizeDummyJSONCatalogue(response, apiBase, {
       1: { [field]: null },
     }), 'DummyJSON', /forbidden enrichment field/);

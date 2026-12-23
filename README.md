@@ -323,7 +323,7 @@ document reload. Direct entry, refresh and new tabs use the same contract.
   Selection/viewer state resets when effective product identity changes.
 - `ProductInformation`: supplied subtitle, highlights, metadata, description,
   purple rating, zero review count, availability and shared validated pricing.
-  Reviews are explicitly deferred, not a simulated interaction.
+  Gate 4F connects the review action to the actual local review form.
 - `ProductActions`: controlled shared SwatchGroups, validated quantity drafts,
   existing stock/capacity policies, controller-only Cart/Wishlist actions and
   supplied policy disclosures. Unknown stock is not displayed as zero or unlimited.
@@ -362,8 +362,120 @@ Gallery, Information and Actions stories use synthetic data and controlled
 callbacks only: normal/missing/broken media, discounts/loading/unavailable/zero/
 long information, variants, stock/quantity boundaries, disabled/pending/selected
 actions and narrow presentation. No runtime or external service is initialized.
-Tabs, Reviews, Q&A, Support, Related Products and advanced matrix expansion remain
-deferred to Gate 4F; Cart, Checkout and Payment pages are not implemented here.
+Tabs, Reviews, Q&A, Support and Related Products are completed in Gate 4F below.
+Cart, Checkout and Payment pages are not implemented here.
+
+## Complete PDP and centralized enrichment (Gate 4F)
+
+The route still owns one Product Detail Context and one external-store bridge.
+`ProductTabs`, `ProductReviews` and `RelatedProducts` consume its normalized
+effective product and existing catalogue/pricing snapshots. No new product store,
+controller, catalogue fetch or additional catalogue/pricing subscription is introduced.
+
+- Tabs use linked tab/panel IDs, manual activation and roving keyboard focus.
+  Left/Right/Home/End move focus; Enter/Space activate. Selection survives variant
+  resolution gaps. Write a Review uses an explicit presentation ref to activate
+  Reviews and focus its form heading, not an EDS document registry.
+- Reviews reuse the original validation/storage utility, including source/product
+  keys, text/rating limits, the 200-review cap and fail-with-draft-kept behavior.
+  Supplied demonstration reviews remain excluded. Local submissions are escaped
+  text, persist only on this device and never update catalogue ratings/counts.
+  The cross-tab storage listener is released on unmount and Strict Mode replay.
+- Related products use the existing exact-category selector with limit six,
+  preserve catalogue order and exclude the current ID. Cards are the shared,
+  independently styled ProductCard summary, not copied Discovery markup.
+  As upstream, related summaries navigate only; no new purchase controls are
+  introduced. Shared validated INR prices fail closed when unavailable.
+  The carousel shows one product below 600px and two at/above 600px, preserves
+  focus on resize, makes off-window slides inert and supports buttons, scrolling
+  and Left/Right/Home/End keys. Listeners, timers and its resize observer clean up.
+- The upper PDP breakpoints and single mobile-first H1 remain unchanged. The
+  lower region stacks below 1100px and uses the original 8/4 (2:1) Tabs/Related
+  arrangement at/above 1100px.
+- Sparse multi-group variants continue to use existing conflict-clearing,
+  compatibility, availability and effective-product selectors. Incomplete,
+  nonexistent and sold-out states cannot purchase a base-product fallback.
+
+### Enrichment schema and precedence
+
+`src/data/product-enrichment.json` retains the envelope
+`{ "local": { "<opaque-id>": { ... } }, "dummyjson": { "<string-id>": { ... } } }`.
+Both existing adapters load the same cached owned configuration. The normalizer
+validates matched entries before use, normalizes URLs, detaches nested values,
+resolves variants and freezes the result. Unavailable enrichment retains source
+data with the existing explicit warning; malformed owned content remains an error.
+Local now makes one intentional owned enrichment-asset request per document,
+just as DummyJSON already did. React never reads this file or branches on source.
+
+The additive content fields are `description`, `specifications` (string values),
+`qAndA` (question, optional answer/demonstration) and `support` (optional text and
+validated links). Include `contentProvenance: { kind, source }` for new curated
+content; `kind` is `demonstration` or `provider`. Existing enrichment fields,
+including curated legacy variants, remain compatible.
+
+Source values win. Only absent normalized fields are filled: null/undefined
+source values already omitted by normalization may be supplemented, but present
+empty strings/arrays, zero and false are not replaced. Specification keys match
+exactly: existing order/values remain, and missing keys append in JSON order.
+Q&A is a whole-collection fallback, never an unsolicited merge of answers.
+Support text and links are filled independently; a supplied empty link array is
+preserved. Neither enrichment nor missing-data presentation creates products.
+
+`Product.pdpContentOrigins` records only actually applied description, Q&A,
+individual specification keys and Support text/links. Sample disclosures appear
+with the relevant content. This lightweight metadata is separate from legacy
+`pdpContentProvenance`: adding a sample answer does not retag authoritative pricing
+or reviews, change discount eligibility or alter commerce policies. Variant
+overrides remove inherited description/specification attribution, including the
+resolved SKU key; resolving another SKU restores the appropriate captured base.
+
+To supplement another product, add an entry under its source and exact ID, e.g.:
+
+```json
+{
+  "dummyjson": {
+    "83": {
+      "qAndA": [
+        {
+          "question": "Can I connect a wired mouse?",
+          "answer": "The sample configuration includes USB-A for a compatible wired mouse.",
+          "demonstration": true
+        }
+      ],
+      "support": {
+        "text": "For sample peripheral setup assistance, note the accessory model and operating-system version."
+      },
+      "contentProvenance": {
+        "kind": "demonstration",
+        "source": "TechStore curated peripheral setup example"
+      }
+    }
+  }
+}
+```
+
+Merge this entry into the existing envelope; retain both source maps and existing
+records. The example is illustrative content, not a verified claim about product
+83. Actual content should fit the selected product and clearly disclose samples.
+A future backend adapter can provide the same normalized Product/service contract;
+this gate adds no API, content-management framework or customer dependency.
+
+All eight existing Local products and curated DummyJSON IDs 1, 78-82 have realistic
+product-specific supplementary content in the central JSON. Inspection on
+2026-12-23 found no explicit-empty source content blocking these additions.
+All fourteen source descriptions are nonempty and therefore remain authoritative;
+the curated fallback overviews are intentionally not substituted. Local P001's
+empty brand is outside this enrichment scope and remains unchanged. DummyJSON
+currently supplies none of the new Q&A/Support/structured-specification fields.
+If source or enrichment changes to an explicitly empty field, it remains empty;
+factual missing-data messages apply rather than silently changing merge policy.
+
+Stories use synthetic products, isolated in-memory review storage and formatted
+price fixtures. They cover populated/empty/missing/long/error states, disclosures,
+unavailable pricing, odd carousel pages and narrow layouts, without a runtime or
+external requests. Tests include source isolation, storage rejection, keyboard
+semantics, responsive boundaries, route cleanup and unchanged price/review/variant
+contracts. Customer APIs, payment submission and Buy Now remain disabled.
 
 ## Checkout boundary and remaining work
 
@@ -387,5 +499,6 @@ owners; disposal cancels its location waiter.
 
 Backend EDS currency fetching and pinned frontend-module packaging remain
 separate, unchanged backend dependencies. No backend/server configuration or
-database is changed. Next gate: deferred PDP content (Gate 4F); authentication/cart and the
-checkout/payment recovery assembly remain separately deferred.
+database is changed. Gate 4F stops at complete PDP presentation; authentication/cart
+and checkout/payment recovery assembly remain separately deferred. No Gate 4G
+work or deployment is included.

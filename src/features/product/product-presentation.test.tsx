@@ -9,6 +9,21 @@ import type { CommerceInteractionResult } from '../../domain/models/commerce'
 
 const product = syntheticDetailProducts[0]!
 describe('pure PDP presentation', () => {
+  it('discloses derived enriched highlights without relabeling independent authoritative structured highlights', () => {
+    const enriched = {
+      ...product, variants: undefined, variantGroups: undefined,
+      specifications: { display: 'Synthetic supplementary display' }, specificationHighlightKeys: ['display'],
+      pdpContentOrigins: { specifications: { display: { kind: 'demonstration' as const } } },
+    }
+    const view = render(<ProductInformation product={enriched} price={{ status: 'unavailable' }} />)
+    const highlights = screen.getByLabelText('Product specification highlights')
+    expect(highlights).toHaveTextContent('Sample content, not manufacturer-verified.')
+    view.rerender(<ProductInformation product={{ ...enriched, specificationHighlights: [
+      { key: 'display', label: 'Supplied display', value: 'Authoritative display', icon: 'monitor' },
+    ] }} price={{ status: 'unavailable' }} />)
+    expect(screen.getByText('Authoritative display')).toBeVisible()
+    expect(screen.queryByText('Sample content, not manufacturer-verified. Confirm details with the seller.')).not.toBeInTheDocument()
+  })
   it('deduplicates images, navigates with keyboard and resets selected media for a new effective product', () => {
     const view = render(<ProductGallery product={{ ...product, images: [product.image!, '/icons/cart.svg', '/icons/cart.svg'] }} />)
     const gallery = screen.getByRole('region', { name: 'Product images' })
@@ -36,13 +51,13 @@ describe('pure PDP presentation', () => {
     expect(screen.getByRole('button', { name: 'Expand image' })).toBeDisabled()
   })
 
-  it('retains zero price/rating/review counts and renders review deferral without fake interaction', () => {
+  it('retains zero price/rating/review counts and reports a missing review target without fake interaction', () => {
     render(<ProductInformation product={{ ...product, rating: 0, reviewCount: 0, availability: false, stock: 0 }}
       price={{ status: 'ready', text: 'INR 0.00' }} />)
     expect(screen.getByRole('img', { name: 'Rating: 0 out of 5, 0 reviews' })).toBeVisible()
     expect(screen.getByText('Review count: 0')).toBeVisible()
     expect(screen.getByRole('status', { name: 'Product price' })).toHaveTextContent('INR 0.00')
-    expect(screen.getByText('Reviews and review submission are not available yet.')).toBeVisible()
+    expect(screen.getByText('Review form is not available on this page.')).toBeVisible()
     expect(screen.queryByRole('button', { name: /review/i })).not.toBeInTheDocument()
   })
 

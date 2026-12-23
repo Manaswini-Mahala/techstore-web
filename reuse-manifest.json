@@ -20,9 +20,10 @@
     {
       "source": "scripts/models/product.d.ts",
       "destination": "src/domain/models/product.d.ts",
-      "sha256": "7df69b506243183253d083f24deb9240b7225d054399ab33491d9c7249604608",
-      "kind": "unchanged",
-      "sourceSha256": "7df69b506243183253d083f24deb9240b7225d054399ab33491d9c7249604608"
+      "sha256": "c0100e3fd142e4ab36b451c19b785591508ac6a7cf9477a07aacb7d710e600d9",
+      "kind": "adapted",
+      "sourceSha256": "7df69b506243183253d083f24deb9240b7225d054399ab33491d9c7249604608",
+      "adaptation": "Add typed supplementary description/provenance and normalized applied-field origins, retaining the existing product and commerce contracts."
     },
     {
       "source": "scripts/models/currency.d.ts",
@@ -76,9 +77,10 @@
     {
       "source": "scripts/selectors/product-variant-selectors.js",
       "destination": "src/domain/selectors/product-variant-selectors.js",
-      "sha256": "9615d0fa2b7e8c102ab6ff363a548310c429c2b91996ee2cd3c544334c6e1a01",
-      "kind": "unchanged",
-      "sourceSha256": "9615d0fa2b7e8c102ab6ff363a548310c429c2b91996ee2cd3c544334c6e1a01"
+      "sha256": "aa7e4e712e55f85002d31b14746035ea7d93b06725d2d3209925a29d422e3887",
+      "kind": "adapted",
+      "sourceSha256": "9615d0fa2b7e8c102ab6ff363a548310c429c2b91996ee2cd3c544334c6e1a01",
+      "adaptation": "Retain variant algorithms and captured-base behavior; remove inherited content attribution only for overridden fields and resolved SKU."
     },
     {
       "source": "scripts/selectors/related-product-selectors.js",
@@ -90,16 +92,18 @@
     {
       "source": "scripts/services/product-service.js",
       "destination": "src/domain/services/product-service.js",
-      "sha256": "1b868cd28ab20e307c23346d4abf388eb0cca4ee3afb1a223bd9c51836941550",
-      "kind": "unchanged",
-      "sourceSha256": "1b868cd28ab20e307c23346d4abf388eb0cca4ee3afb1a223bd9c51836941550"
+      "sha256": "f5f8b9f2133b4dadd7a1b30485ad47cee817e5f4bb60892b1b543ccfd45105d5",
+      "kind": "adapted",
+      "sourceSha256": "1b868cd28ab20e307c23346d4abf388eb0cca4ee3afb1a223bd9c51836941550",
+      "adaptation": "Extract the existing provenance validator for reuse without changing source validation or pricing policy."
     },
     {
       "source": "scripts/services/product-normalizer.js",
       "destination": "src/domain/services/product-normalizer.js",
-      "sha256": "723c0ee4ca6ae1efaabb8add8e1b947c33d319048114478810131c0c1fefb0c4",
-      "kind": "unchanged",
-      "sourceSha256": "723c0ee4ca6ae1efaabb8add8e1b947c33d319048114478810131c0c1fefb0c4"
+      "sha256": "6717fce96704183f39ce68f52895834dad251e2a23cee84b8260bc3879f5a221",
+      "kind": "adapted",
+      "sourceSha256": "723c0ee4ca6ae1efaabb8add8e1b947c33d319048114478810131c0c1fefb0c4",
+      "adaptation": "Extend missing-only enrichment to both catalogues and description/partial Support, normalize applied-field origins, preserve source values and existing variant resolution."
     },
     {
       "source": "scripts/forms/schema.js",
@@ -594,9 +598,10 @@
     {
       "source": "scripts/services/local-product-adapter.js",
       "destination": "src/domain/services/local-product-adapter.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "ed7d2a9d76e24d6be2927bbc291ff03c5cee219dfbb3f23b87dd50f3bc83f045",
-      "sha256": "ed7d2a9d76e24d6be2927bbc291ff03c5cee219dfbb3f23b87dd50f3bc83f045"
+      "sha256": "f203d654b2b1af995d679683a04b73db1419517c6cb6a7bff7daa286496de575",
+      "adaptation": "Load cached owned enrichment through the existing Local adapter lifecycle and propagate malformed configuration explicitly."
     },
     {
       "source": "scripts/services/dummyjson-product-service.js",
@@ -615,9 +620,10 @@
     {
       "source": "scripts/config/product-enrichment.js",
       "destination": "src/domain/config/product-enrichment.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "bf623145b1784b308257699515c99b1089b72362006966caee049d864d3fe458",
-      "sha256": "bf623145b1784b308257699515c99b1089b72362006966caee049d864d3fe458"
+      "sha256": "cea1c9d947ea417b0aceafd00e5dd7ffca3481b35d0168e5d5e044b028bac50c",
+      "adaptation": "Permit validated Local enrichment identifiers in the existing two-source envelope; retain caching, timeout, warning and error semantics."
     },
     {
       "source": "scripts/selectors/cart-selectors.js",
@@ -1030,9 +1036,10 @@
     {
       "source": "data/product-enrichment.json",
       "destination": "src/data/product-enrichment.json",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "eb502ce2f9089e0623c1155ad1f756ff5b938740f38189ac529bf32dbbd28efb",
-      "sha256": "eb502ce2f9089e0623c1155ad1f756ff5b938740f38189ac529bf32dbbd28efb"
+      "sha256": "27ed5b65c2e49cc98d6f45a2e10386e775d1c14ee3cb5d31b0decd2ca0a4e0b4",
+      "adaptation": "Add disclosed product-specific sample Overview, Specifications, Q&A and Support for all eight Local products and six existing curated DummyJSON IDs."
     },
     {
       "source": "data/coupons.json",
@@ -1446,8 +1453,8 @@
       "destination": "tests/domain/product-normalizer.test.mjs",
       "sourceSha256": "e85504cd542ea0142ebb0de949e8a61dcf77b844e681e4fbe82b92711a6503fb",
       "kind": "adapted",
-      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained.",
-      "sha256": "be3d5d8469da2fad7eb0508a53ffefe34f4f5758352b8118a88674bd38814815"
+      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained. Retain existing assertions; remove description from the forbidden-field list now covered by explicit additive enrichment validation and authority tests.",
+      "sha256": "dc11a6bdecb15af1242d864b9c05d4f5cd3f817a0eddc51ff078df3f02df5c7f"
     },
     {
       "source": "test/related-product-selectors.test.mjs",
@@ -1769,9 +1776,9 @@
     {
       "source": "scripts/controllers/product-detail-context.js",
       "destination": "src/features/product/ProductDetailPage.tsx",
-      "sha256": "1d65c81ff1e016d55acfd7e9e3291f7a4ac8d58f9a9b673ba31af40fe9a52749",
+      "sha256": "710454fc8ca99b74e5db908ad614016d2722ff16ed903d05d92cd1cb4180151d",
       "kind": "adapted",
-      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced.",
+      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b"
     },
     {
@@ -1785,9 +1792,9 @@
     {
       "source": "blocks/product-information/product-information.js",
       "destination": "src/features/product/ProductInformation.tsx",
-      "sha256": "5aa6f9054f572b32546ab258eabaea60219c98daa522ed0224f106ec44b82fb2",
+      "sha256": "b12c22ce9e37ce2a3513c1ef79d61aafa742a0b2805184112c6ac1d276ba3416",
       "kind": "adapted",
-      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred.",
+      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b"
     },
     {
@@ -1801,17 +1808,17 @@
     {
       "source": "scripts/utils/product-detail-block.js",
       "destination": "src/features/product/presentation.ts",
-      "sha256": "d91ad55e76f3ef62645b504cb899366c7994d6d4c7604eaf43fe4926edeb3488",
+      "sha256": "b35b28900ea9cf4520adc1057a331892d24c8d9102809fc2c41c934bbee38297",
       "kind": "adapted",
-      "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle.",
+      "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "794a544ef3d0ca4e5224d30f733c9a9022e775015eef1d44d5eda0987fa57918"
     },
     {
       "source": "styles/styles.css",
       "destination": "src/features/product/ProductDetail.module.css",
-      "sha256": "410d1d6d4c68b2dc92f92acb30817004855e77cbbe3736ed7233b72f9cacf652",
+      "sha256": "292ae58fdcab8cf99d4ad5cc8e161b13ee484f290afd6da284d112f27dcd81db",
       "kind": "adapted",
-      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors.",
+      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
       "additionalSources": [
         {
@@ -1831,33 +1838,33 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/integration/product.test.tsx",
-      "sha256": "820fa46d2eafdb1efd1b73478e830328201bed309d3b50f08e2ce3c8aac2c05a",
+      "sha256": "b04ed1dc6104830bd759e6d3da54417abf50b32aa9fda39759ec7eb6a7abb96b",
       "kind": "adapted",
-      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services.",
+      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "src/features/product/product-presentation.test.tsx",
-      "sha256": "fc88db9e48afec410d8f3a00aac396cc9d6557777a73dd1f192f374e64de3ed8",
+      "sha256": "2ce18f26c119be8c9a992d86f651f9063c3451332cd862f4fb428c7301859826",
       "kind": "adapted",
-      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility.",
+      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/e2e/product.spec.ts",
-      "sha256": "b173e1c781880b6a04ed4de939a3ff3e7ef0d270740919743314c36371fedf7b",
+      "sha256": "7272393fd76f68ada9d0d59d0c1df8d27924af99480d722e63a89543908ad368",
       "kind": "adapted",
-      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited.",
+      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-variant-fixture.js",
       "destination": "src/features/product/fixtures.ts",
-      "sha256": "341242901c2d6d74f1a8349b84fc2f5d05523506d27629a4215a670176c3ec3a",
+      "sha256": "46223721f14b7ceaa8321d5a15c168c1016ece02ca324a6d92bf3ed2dffc03e4",
       "kind": "adapted",
-      "adaptation": "Provide isolated synthetic legacy variant and supplied-policy fixtures plus existing pure selector projections for stories/tests; no runtime, network or customer data.",
+      "adaptation": "Provide isolated synthetic legacy variant and supplied-policy fixtures plus existing pure selector projections for stories/tests; no runtime, network or customer data. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
       "sourceSha256": "b46b1770d481ce5bfe6aa119e735b7004f2b8a96715eb179f9468ccb75479bbd"
     },
     {
@@ -1883,6 +1890,77 @@
       "kind": "adapted",
       "adaptation": "Isolate synthetic available/unavailable/disabled/selected/pending quantity and variant interactions using controlled callbacks and existing pure variant selectors; no application runtime or customer mutation.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
+    },
+    {
+      "source": "scripts/services/product-review-storage.js",
+      "destination": "src/domain/services/product-review-storage.js",
+      "sha256": "e2d40c9c10f71e5f982393382ecc2472c1186242493165dd75173f0a6db96b11",
+      "kind": "unchanged",
+      "sourceSha256": "e2d40c9c10f71e5f982393382ecc2472c1186242493165dd75173f0a6db96b11"
+    },
+    {
+      "source": "blocks/product-tabs/product-tabs.js",
+      "destination": "src/features/product/ProductTabs.tsx",
+      "sha256": "b0528d729aa195ad099c565549ca671db95d2476b43b829ee35509f40e7d1eb1",
+      "kind": "adapted",
+      "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
+      "adaptation": "Adapt tab content, missing-data behavior, manual activation and selected-tab retention into React with explicit local review navigation; use approved factual fallbacks and normalized field disclosures."
+    },
+    {
+      "source": "blocks/product-tabs/product-tabs.css",
+      "destination": "src/features/product/ProductTabs.module.css",
+      "sha256": "e45c52ecbb8bb8d88275e949234d2a1ea3b243c26f8c8e0a9995506833a8b3ec",
+      "kind": "adapted",
+      "sourceSha256": "c370ba0ef74d55cd0d4ee256b4329475fd3b41d4f1ca8d1197c779f095c48419",
+      "adaptation": "Scope tab typography, navigation, scroll viewport and content styles to a CSS Module using shared standalone tokens."
+    },
+    {
+      "source": "blocks/product-tabs/product-tabs.js",
+      "destination": "src/features/product/ProductReviews.tsx",
+      "sha256": "a65489d7882fcbc5f19c3dbfe2ca728841eeb9d83f4f70b76e1a7be4c1a63b9f",
+      "kind": "adapted",
+      "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
+      "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup."
+    },
+    {
+      "source": "blocks/product-tabs/product-tabs.css",
+      "destination": "src/features/product/ProductReviews.module.css",
+      "sha256": "79bd60531e19adfa8ae8d51d270064db702e2c00aa24e6a38616cd7c03e05b29",
+      "kind": "adapted",
+      "sourceSha256": "c370ba0ef74d55cd0d4ee256b4329475fd3b41d4f1ca8d1197c779f095c48419",
+      "adaptation": "Extract and scope review/rating form, cumulative purple stars, touch targets and review list styles using shared tokens and Rating."
+    },
+    {
+      "source": "blocks/related-products/related-products.js",
+      "destination": "src/features/product/RelatedProducts.tsx",
+      "sha256": "b690f5e1bddfe5bc8ff1c07f2e0f064d082e8028a48212d09a233ba19e2c0fdf",
+      "kind": "adapted",
+      "sourceSha256": "ba82189254caf738ac316f2444d71af34bcd1839b0023c299052da50d8b314a3",
+      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing."
+    },
+    {
+      "source": "blocks/related-products/related-products.css",
+      "destination": "src/features/product/RelatedProducts.module.css",
+      "sha256": "75c77e8b688dd120c44101ac52a6124dde4f626ba8c3d1b22759521df4bbe24d",
+      "kind": "adapted",
+      "sourceSha256": "f88826880284bde5364f181355eef7bf2d66058f1f80b7e0f80cd60b405fa0a9",
+      "adaptation": "Replace EDS import and global selectors with component-owned carousel styles and the independently styled React ProductCard."
+    },
+    {
+      "source": "test/product-review-storage.test.mjs",
+      "destination": "tests/domain/product-review-storage.test.mjs",
+      "sha256": "ccb792f994609d67b5e7513c25f588e0ac138720525fb00b601aad994e33fcb0",
+      "kind": "adapted",
+      "sourceSha256": "af1b15407e7630b1bb71587cc98d9cf87e08cd8e3d056de631faa002c560d7f6",
+      "adaptation": "Retain validation, persistence, isolation, failure and cap cases; replace imports and omit EDS document-registry navigation tests."
+    },
+    {
+      "source": "test/pdp-blocks.browser.js",
+      "destination": "src/features/product/product-completion.test.tsx",
+      "sha256": "47109a0a0047d535131cbfd54829bee6f156e7ea3fbe470eea900eaf7f71638c",
+      "kind": "adapted",
+      "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd",
+      "adaptation": "Adapt tab, review, storage, carousel and presentation-lifecycle assertions into isolated React tests with synthetic storage and no runtime network."
     }
   ],
   "schemaVersion": 2

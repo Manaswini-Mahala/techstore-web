@@ -50,8 +50,9 @@ async function fetchConfiguration() {
     }
     if (!isRecord(payload) || Object.keys(payload).length !== 2
       || !isRecord(payload.local) || !isRecord(payload.dummyjson)
-      || Object.keys(payload.local).length !== 0
-      || Object.keys(payload.dummyjson).some((id) => !id.trim() || id !== id.trim())) {
+      || [payload.local, payload.dummyjson].some((entries) => (
+        Object.keys(entries).some((id) => !id.trim() || id !== id.trim())
+      ))) {
       throw new ProductServiceError('INVALID_DATA', 'Product enrichment has an invalid source envelope.');
     }
     return deepFreeze(/** @type {Configuration} */ (payload));

@@ -1,14 +1,110 @@
 {
-  "local": {},
+  "local": {
+    "P001": {
+      "description": "Build projects, join video calls and organize everyday work with the Pro Laptop's Intel i7 platform and SSD storage.",
+      "specifications": { "display": "15.6-inch Full HD anti-glare", "ports": "USB-C, two USB-A, HDMI and audio jack", "wireless": "Wi-Fi 6 and Bluetooth 5.2" },
+      "qAndA": [
+        { "question": "Can I connect an external monitor?", "answer": "The sample configuration includes HDMI for an external display and USB-C for compatible peripherals.", "demonstration": true },
+        { "question": "Which memory configuration should I choose?", "answer": "Choose 8 GB for browsing and office work, or 16 GB for larger development projects and heavier multitasking. Review the selected configuration before ordering.", "demonstration": true }
+      ],
+      "support": { "text": "For Pro Laptop setup assistance, have the selected RAM configuration and order reference ready. Back up your work before installing firmware or system updates." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Pro Laptop sample PDP" }
+    },
+    "P002": {
+      "description": "The EliteBook 840 combines business-focused portability with SSD responsiveness for documents, meetings and daily office workflows.",
+      "specifications": { "display": "14-inch Full HD matte", "keyboard": "Backlit spill-resistant keyboard", "ports": "USB-C, USB-A, HDMI and headset jack" },
+      "qAndA": [
+        { "question": "Is the screen suitable for working in a bright office?", "answer": "The sample 14-inch matte display reduces reflections during document work and video meetings.", "demonstration": true },
+        { "question": "Can I use a USB-C dock?", "answer": "The sample configuration supports a compatible USB-C dock. Check the dock's display and charging requirements before purchase.", "demonstration": true }
+      ],
+      "support": { "text": "For EliteBook docking or keyboard assistance, record the dock model and connected peripherals. Install business drivers through the device maker's verified support channel." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore EliteBook 840 sample PDP" }
+    },
+    "P003": {
+      "description": "MacBook Air M3 is a lightweight choice for writing, photo organization and creative projects, with quiet everyday operation and fast SSD storage.",
+      "specifications": { "display": "13.6-inch Liquid Retina", "design": "Fanless aluminium enclosure", "ports": "Two Thunderbolt / USB 4 ports, MagSafe and headphone jack" },
+      "qAndA": [
+        { "question": "Does the laptop have a cooling fan?", "answer": "This sample MacBook Air configuration uses a fanless design for quiet operation.", "demonstration": true },
+        { "question": "Can memory be upgraded after purchase?", "answer": "Memory is configured at purchase in this sample. Choose the RAM option that fits your expected creative workload.", "demonstration": true }
+      ],
+      "support": { "text": "For MacBook Air migration help, prepare a current backup and your existing Mac's system version. Check accessory compatibility before connecting hubs or external displays." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore MacBook Air M3 sample PDP" }
+    },
+    "P004": {
+      "description": "ThinkPad E14 offers a compact workspace for spreadsheets, research and study, pairing practical connectivity with responsive SSD storage.",
+      "specifications": { "display": "14-inch Full HD anti-glare", "keyboard": "Backlit keyboard with TrackPoint", "ports": "USB-C, USB-A, HDMI and Ethernet" },
+      "qAndA": [
+        { "question": "Can I connect to a wired office network?", "answer": "The sample E14 configuration includes an Ethernet connection for a compatible wired network.", "demonstration": true },
+        { "question": "Is it suitable for spreadsheet-heavy work?", "answer": "The Intel i5 and SSD support everyday office tasks; consider the 16 GB option when working with larger spreadsheets and many applications.", "demonstration": true }
+      ],
+      "support": { "text": "For ThinkPad E14 network or keyboard help, note your operating system version and whether the issue occurs with an external keyboard or network adapter." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore ThinkPad E14 sample PDP" }
+    },
+    "P005": {
+      "description": "Vivobook 15 provides a roomy display for coursework, web browsing and everyday office applications, powered by an AMD Ryzen 5 platform.",
+      "specifications": { "display": "15.6-inch Full HD", "keyboard": "Full-size keyboard with numeric keypad", "wireless": "Wi-Fi 6 and Bluetooth 5" },
+      "qAndA": [
+        { "question": "Does the keyboard include a number pad?", "answer": "The sample Vivobook 15 layout includes a numeric keypad for entering figures and working in spreadsheets.", "demonstration": true },
+        { "question": "Is this intended for demanding gaming?", "answer": "This sample configuration focuses on study and office use. For demanding games, compare graphics requirements with a gaming-focused model.", "demonstration": true }
+      ],
+      "support": { "text": "For Vivobook display or wireless assistance, record the current display settings and wireless adapter driver version. Keep important coursework backed up before troubleshooting." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Vivobook 15 sample PDP" }
+    },
+    "P006": {
+      "description": "Pavilion Plus 14 balances a compact footprint with room for documents, media and multitasking on its Intel i7 platform and 1 TB SSD.",
+      "specifications": { "display": "14-inch 2.8K OLED", "camera": "1080p webcam", "ports": "USB-C, USB-A, HDMI and audio jack" },
+      "qAndA": [
+        { "question": "Is the display useful for photo editing?", "answer": "The sample high-resolution OLED panel offers detailed image viewing. Color-critical work still requires calibration for your workflow.", "demonstration": true },
+        { "question": "How much storage is included?", "answer": "The supplied base specification lists a 1 TB SSD. Available space will be lower after the operating system and applications are installed.", "demonstration": true }
+      ],
+      "support": { "text": "For Pavilion Plus 14 display or camera help, record the application in use and installed graphics driver version. Use a current backup before system recovery." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Pavilion Plus 14 sample PDP" }
+    },
+    "P007": {
+      "description": "Inspiron 15 is a straightforward home-computing laptop for email, browsing, video calls and household documents with quick SSD startup.",
+      "specifications": { "display": "15.6-inch Full HD", "keyboard": "Full-size keyboard with numeric keypad", "ports": "USB-A, USB-C, HDMI and SD card reader" },
+      "qAndA": [
+        { "question": "Can I transfer photos from an SD card?", "answer": "The sample configuration includes an SD card reader for compatible cards.", "demonstration": true },
+        { "question": "Will the SSD hold a large photo library?", "answer": "The supplied 256 GB SSD suits everyday files. Consider external storage and a separate backup for a growing photo library.", "demonstration": true }
+      ],
+      "support": { "text": "For Inspiron 15 storage assistance, check free disk space and keep a separate copy of family photos before changing partitions or restoring the system." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Inspiron 15 sample PDP" }
+    },
+    "P008": {
+      "description": "Legion Slim 5 brings a Ryzen 7 platform and generous SSD storage to gaming, streaming and content-creation workflows.",
+      "specifications": { "display": "16-inch WQXGA 165 Hz", "graphics": "NVIDIA GeForce RTX 4060 Laptop GPU", "keyboard": "Backlit gaming keyboard" },
+      "qAndA": [
+        { "question": "Can the display run above 60 Hz?", "answer": "The sample display supports up to 165 Hz when the matching refresh rate is enabled in the operating system and application.", "demonstration": true },
+        { "question": "Should I keep it plugged in while gaming?", "answer": "Use the supplied compatible power adapter for sustained gaming performance, and keep the cooling vents clear.", "demonstration": true }
+      ],
+      "support": { "text": "For Legion Slim 5 performance help, record the game, graphics settings, power mode and driver version. Do not block cooling vents while running performance tests." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Legion Slim 5 sample PDP" }
+    }
+  },
   "dummyjson": {
     "1": {
+      "description": "Essence Lash Princess mascara finishes an everyday makeup routine with a defined, fuller-looking lash effect.",
+      "specifications": { "shade": "Black", "applicator": "Tapered fibre brush", "finish": "Volumizing lash definition" },
+      "qAndA": [
+        { "question": "How should I apply this mascara?", "answer": "Start at the lash roots and sweep the sample tapered brush towards the tips. Let the first coat settle before adding another.", "demonstration": true },
+        { "question": "How do I remove it?", "answer": "Use an eye-makeup remover suitable for your skin and follow the instructions on the product packaging. Avoid rubbing the eye area.", "demonstration": true }
+      ],
+      "support": { "text": "For Lash Princess packaging or order questions, keep the shade, batch details and order reference available. Follow the packaging guidance and discontinue use if irritation occurs." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Lash Princess sample PDP" },
       "pdpContentProvenance": {
         "kind": "demonstration",
         "source": "Storefront example configuration"
       }
     },
     "78": {
-      "specifications": { "processor": "M1 Pro", "display": "Retina display" },
+      "description": "The Space Grey MacBook Pro 14 pairs an M1 Pro platform with a Retina display for code, editing and creative work on the move.",
+      "qAndA": [
+        { "question": "Can I import images from a camera card?", "answer": "The sample configuration includes an SDXC slot for compatible camera memory cards.", "demonstration": true },
+        { "question": "Which RAM option suits editing projects?", "answer": "Choose according to your project size and application requirements; the sample 16 GB option gives more room for concurrent creative applications.", "demonstration": true }
+      ],
+      "support": { "text": "For MacBook Pro 14 creative-app troubleshooting, note the application version, project format and connected displays. Back up projects before system updates." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore MacBook Pro 14 sample PDP" },
+      "specifications": { "processor": "M1 Pro", "display": "Retina display", "ports": "Thunderbolt 4, HDMI, SDXC and headphone jack" },
       "specificationHighlightKeys": ["processor", "display"],
       "specificationHighlights": [
         { "key": "processor", "icon": "cpu", "label": "Processor", "value": "M1 Pro" },
@@ -31,7 +127,14 @@
       }]
     },
     "79": {
-      "specifications": { "display": "Dual screens" },
+      "description": "Zenbook Pro Dual Screen provides a second workspace for timelines, tool palettes and reference windows alongside a primary creative display.",
+      "qAndA": [
+        { "question": "Can I place editing controls on the second screen?", "answer": "In this sample setup, compatible applications can place timelines or tool palettes on the secondary touch display.", "demonstration": true },
+        { "question": "Can I use a conventional external mouse?", "answer": "The sample connectivity supports USB and Bluetooth mice for a familiar desk setup.", "demonstration": true }
+      ],
+      "support": { "text": "For Zenbook dual-screen assistance, record the screen arrangement, scaling settings and affected application. Check the device maker's display utilities before resetting the layout." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Zenbook dual-screen sample PDP" },
+      "specifications": { "display": "Dual screens", "secondary display": "Touch-enabled workspace", "connectivity": "USB and Bluetooth peripherals" },
       "specificationHighlightKeys": ["display"],
       "specificationHighlights": [
         { "key": "processor", "icon": "cpu", "label": "Processor", "value": "Intel Core i7" },
@@ -54,7 +157,14 @@
       }]
     },
     "80": {
-      "specifications": { "display": "High-resolution touchscreen" },
+      "description": "Matebook X Pro combines a high-resolution touchscreen with a slim portable design for documents, presentations and travel.",
+      "qAndA": [
+        { "question": "Can I navigate directly on the display?", "answer": "The sample touchscreen supports direct interaction with compatible operating-system controls and applications.", "demonstration": true },
+        { "question": "Can I connect a USB-A accessory?", "answer": "The sample port selection includes USB-A alongside USB-C; confirm connector and power requirements for your accessory.", "demonstration": true }
+      ],
+      "support": { "text": "For Matebook X Pro touchscreen or docking questions, record the connected adapter and display scaling. Keep the screen clean using the device maker's care instructions." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Matebook X Pro sample PDP" },
+      "specifications": { "display": "High-resolution touchscreen", "ports": "USB-C, USB-A and headset jack", "design": "Slim metal enclosure" },
       "specificationHighlightKeys": ["display"],
       "specificationHighlights": [
         { "key": "processor", "icon": "cpu", "label": "Processor", "value": "Intel Core i7" },
@@ -77,6 +187,13 @@
       }]
     },
     "81": {
+      "description": "Yoga 920 moves between laptop, tent and tablet-style use with a flexible hinge, making it practical for typing, sharing presentations and touch navigation.",
+      "qAndA": [
+        { "question": "Can I use it in tent mode for presentations?", "answer": "The sample convertible hinge supports a tent-style position on a stable surface for sharing content.", "demonstration": true },
+        { "question": "Is an active pen included?", "answer": "A pen is not included in this sample bundle. Confirm compatible pen models and package contents with the seller.", "demonstration": true }
+      ],
+      "support": { "text": "For Yoga 920 rotation or touch-input help, check rotation lock and the current display mode. Note any connected dock before troubleshooting tablet-mode behavior." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore Yoga 920 sample PDP" },
       "specifications": { "form factor": "2-in-1 convertible", "hinge": "Flexible hinge" },
       "specificationHighlightKeys": ["form factor", "hinge"],
       "specificationHighlights": [
@@ -100,7 +217,14 @@
       }]
     },
     "82": {
-      "specifications": { "display": "InfinityEdge" },
+      "description": "XPS 13 9300 combines a compact chassis and InfinityEdge display for portable work, browsing and everyday creative tasks.",
+      "qAndA": [
+        { "question": "Can I connect a projector with HDMI?", "answer": "The sample USB-C port configuration requires a compatible USB-C-to-HDMI adapter for an HDMI projector.", "demonstration": true },
+        { "question": "Can I use wireless headphones?", "answer": "The sample wireless connectivity supports compatible Bluetooth headphones for meetings and media.", "demonstration": true }
+      ],
+      "support": { "text": "For XPS 13 9300 adapter or display support, note the adapter model, cable and external display resolution. Keep firmware current through the device maker's verified support channel." },
+      "contentProvenance": { "kind": "demonstration", "source": "TechStore XPS 13 9300 sample PDP" },
+      "specifications": { "display": "InfinityEdge", "ports": "Two USB-C / Thunderbolt ports and headset jack", "wireless": "Wi-Fi 6 and Bluetooth" },
       "specificationHighlightKeys": ["display"],
       "specificationHighlights": [
         { "key": "processor", "icon": "cpu", "label": "Processor", "value": "Intel Core i7" },

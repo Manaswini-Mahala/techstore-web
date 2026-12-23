@@ -1,0 +1,20 @@
+.reviews { min-width: 0; overflow-wrap: anywhere; }
+.summary { display: grid; gap: var(--ds-space-2); padding-bottom: var(--ds-space-2); border-bottom: 1px solid var(--ds-color-divider); }
+.summary h3, .form h3 { margin: 0; font-size: var(--ds-font-size-heading-xs); font-weight: var(--ds-font-weight-medium); line-height: var(--ds-line-height-heading); }
+.notice { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-supporting); }
+.form { display: grid; gap: var(--ds-space-3); margin-block: var(--ds-space-4); }
+.form > div { display: grid; min-width: 0; }
+.form :is(input:not([type='radio']), textarea) { box-sizing: border-box; width: 100%; min-width: 0; }
+.form textarea { min-height: 96px; resize: vertical; }
+.form > button { justify-self: start; margin-top: var(--ds-space-1); }
+.rating { margin: 0; padding: 0; min-width: 0; border: 0; }
+.options { display: flex; max-width: 100%; }
+.option { position: relative; display: grid; place-items: center; flex: 0 0 var(--ds-control-height); height: var(--ds-control-height); color: var(--ds-color-action-primary); }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.option svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
+.option:where(:has(:checked), :has(~ .option :checked)) svg { fill: currentColor; }
+.option:has(:focus-visible) { outline: var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
+.list, .review + .review { border-top: 1px solid var(--ds-color-divider); }
+.review { display: grid; gap: var(--ds-space-1); padding-block: var(--ds-space-3); }
+.review h4 { margin: 0; font-size: var(--ds-font-size-product); font-weight: var(--ds-font-weight-medium); }
+.review p { color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-product); white-space: pre-line; }

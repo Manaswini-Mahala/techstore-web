@@ -13,7 +13,7 @@ const overrideFields = /** @type {const} */ ([
   'highlights', 'specifications', 'stock', 'availability',
 ]);
 const baseFields = /** @type {const} */ ([
-  ...overrideFields, 'sku', 'image', 'images', 'media360', 'specificationHighlights',
+  ...overrideFields, 'sku', 'image', 'images', 'media360', 'specificationHighlights', 'pdpContentOrigins',
 ]);
 /** @param {unknown} value @returns {value is string} */
 const nonblank = (value) => typeof value === 'string' && value.trim().length > 0;
@@ -418,6 +418,18 @@ export function resolveEffectiveProduct(product, skuId) {
   resolved.specifications = {
     ...variants.base.specifications, ...specifications, SKU: selected.sku,
   };
+  if (resolved.pdpContentOrigins) {
+    const origins = { ...resolved.pdpContentOrigins };
+    if (Object.hasOwn(fields, 'description')) delete origins.description;
+    if (origins.specifications) {
+      const retained = Object.fromEntries(Object.entries(origins.specifications)
+        .filter(([key]) => key !== 'SKU' && (!specifications || !Object.hasOwn(specifications, key))));
+      if (Object.keys(retained).length) origins.specifications = retained;
+      else delete origins.specifications;
+    }
+    if (Object.keys(origins).length) resolved.pdpContentOrigins = origins;
+    else delete resolved.pdpContentOrigins;
+  }
   if (variants.base.specificationHighlights && specifications) {
     resolved.specificationHighlights = variants.base.specificationHighlights.map((highlight) => (
       Object.hasOwn(specifications, highlight.key)

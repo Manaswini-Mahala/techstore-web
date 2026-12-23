@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useRuntime } from '../../app/runtime/runtime-context'
 import { useExternalStore } from '../../hooks/useExternalStore'
@@ -8,10 +8,14 @@ import { normalizeCartVariantId, selectAddCapacity, selectProductCartQuantity } 
 import { selectCommerceReadiness } from '../../domain/selectors/commerce-selectors.js'
 import { commerceNotice } from '../../domain/config/commerce.js'
 import createCommerceInteraction, { commerceInteractionScope } from '../../domain/utils/commerce-interaction.js'
+import { selectRelatedProducts } from '../../domain/selectors/related-product-selectors.js'
 import { createProductDetail } from './create-product-detail'
 import { ProductGallery } from './ProductGallery'
 import { ProductInformation } from './ProductInformation'
 import { ProductActions } from './ProductActions'
+import { ProductTabs } from './ProductTabs'
+import type { ProductTabsHandle } from './ProductTabs'
+import { RelatedProducts } from './RelatedProducts'
 import { productDetailMessage } from './presentation'
 import styles from './ProductDetail.module.css'
 
@@ -33,6 +37,9 @@ function ProductDetail({ url }: { readonly url: string }) {
   const interaction = useRef<ReturnType<typeof createCommerceInteraction> | null>(null)
   const [pending, setPending] = useState<PendingInteraction | null>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const tabs = useRef<ProductTabsHandle>(null)
+  const related = useMemo(() => snapshot.product
+    ? selectRelatedProducts(snapshot.product, snapshot.appState.products, 6) : [], [snapshot.product, snapshot.appState.products])
 
   useEffect(() => {
     detail.connect()
@@ -80,7 +87,8 @@ function ProductDetail({ url }: { readonly url: string }) {
     <h1 className={styles.heading}>{product?.name ?? snapshot.catalogueProduct.name}</h1>
     {product ? <>
       <ProductGallery product={product} />
-      <ProductInformation product={product} price={prepareProductPrice(product, snapshot.pricing, runtime.formatMoney, variantId)} />
+      <ProductInformation product={product} price={prepareProductPrice(product, snapshot.pricing, runtime.formatMoney, variantId)}
+        onReview={() => tabs.current?.openReviews()} />
     </> : <p className={styles.information} role="status">{message}</p>}
     <ProductActions key={snapshot.catalogueProduct.id} product={product} variants={snapshot}
       canMutate={commerce.canMutate} capacity={capacity}
@@ -100,5 +108,10 @@ function ProductDetail({ url }: { readonly url: string }) {
         })
       }} />
     {visibleFeedback && <p role="status">{visibleFeedback}</p>}
+    <div className={styles.lower}>
+      <ProductTabs ref={tabs} product={product} source={snapshot.route.source} revision={snapshot.variantRevision} />
+      {product && <RelatedProducts products={related} source={snapshot.route.source}
+        priceFor={(relatedProduct) => prepareProductPrice(relatedProduct, snapshot.pricing, runtime.formatMoney)} />}
+    </div>
   </article>
 }

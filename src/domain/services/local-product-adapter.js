@@ -2,6 +2,10 @@ import {
   loadProducts as loadLocalCatalogue, refreshProducts as refreshLocalCatalogue,
 } from './product-service.js';
 import { normalizeLocalCatalogue } from './product-normalizer.js';
+import loadProductEnrichment, {
+  enrichmentBaseUrl, invalidateProductEnrichment,
+} from '../config/product-enrichment.js';
+import { ProductServiceError } from './product-service.js';
 
 /** @returns {import('../models/services').NormalizedProductServiceContract} */
 export default function createLocalProductService() {
@@ -10,10 +14,21 @@ export default function createLocalProductService() {
   /** @type {Promise<readonly import('../models/product').Product[]> | null} */
   let refreshRequest = null;
 
+  /** @param {() => Promise<readonly import('../models/product').CatalogueProduct[]>} load */
+  async function fetchCatalogue(load) {
+    const [records, configuration] = await Promise.all([load(), loadProductEnrichment()]);
+    try {
+      return normalizeLocalCatalogue(records, undefined, configuration.local, enrichmentBaseUrl);
+    } catch (error) {
+      if (error instanceof ProductServiceError && error.code === 'INVALID_DATA'
+        && error.message.includes('enrichment')) invalidateProductEnrichment(configuration);
+      throw error;
+    }
+  }
+
   function refreshProducts() {
     if (!refreshRequest) {
-      refreshRequest = refreshLocalCatalogue().then((records) => {
-        const products = normalizeLocalCatalogue(records);
+      refreshRequest = fetchCatalogue(refreshLocalCatalogue).then((products) => {
         catalogueRequest = Promise.resolve(products);
         return products;
       }).finally(() => { refreshRequest = null; });
@@ -24,7 +39,7 @@ export default function createLocalProductService() {
   function loadProducts() {
     if (refreshRequest) return refreshRequest;
     if (!catalogueRequest) {
-      catalogueRequest = loadLocalCatalogue().then((records) => normalizeLocalCatalogue(records))
+      catalogueRequest = fetchCatalogue(loadLocalCatalogue)
         .catch((error) => {
           catalogueRequest = null;
           throw error;

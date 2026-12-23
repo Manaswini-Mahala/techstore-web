@@ -5,6 +5,30 @@ import {
   resolveDefaultVariantSelections, resolveSelectedSku, selectCompatibleVariantOptions,
   variantSelectionSummary,
 } from '../../domain/selectors/product-variant-selectors.js'
+import type { Product } from '../../domain/models/product'
+import createReviewStorage from '../../domain/services/product-review-storage.js'
+
+export const syntheticContentProduct: Product = {
+  ...syntheticProduct,
+  specifications: { processor: 'Synthetic processor', memory: '16 GB', ports: '0' },
+  qAndA: [{ question: 'Can I connect a monitor?', answer: 'The synthetic configuration includes a display output.', demonstration: true }],
+  support: { text: 'Synthetic setup assistance for this device.' },
+  reviews: [{ author: 'Synthetic reviewer', rating: 4, comment: 'Supplied synthetic review.' }],
+  pdpContentOrigins: {
+    support: { text: { kind: 'demonstration', source: 'Synthetic content fixture' } },
+    qAndA: { kind: 'demonstration', source: 'Synthetic content fixture' },
+  },
+}
+export const syntheticRelatedProducts: readonly Product[] = Array.from({ length: 6 }, (_, index) => ({
+  ...syntheticProduct, id: `related-${index + 1}`, name: `Synthetic related laptop ${index + 1}`,
+}))
+export function createSyntheticReviewStorage() {
+  const values = new Map<string, string>()
+  return createReviewStorage(() => ({
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => { values.set(key, value) },
+  }))
+}
 
 export const syntheticDetailProducts = normalizeLocalCatalogue([{
   ...syntheticProduct,

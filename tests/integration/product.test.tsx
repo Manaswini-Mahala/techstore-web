@@ -36,6 +36,36 @@ function fixture(url = '/product?productId=preview-laptop&source=local', source:
 }
 
 describe('route-scoped product detail', () => {
+  it('keeps authoritative discounts, ratings and supplied review filtering unchanged when new content is demonstration-only', async () => {
+    const f = fixture('/product?productId=AUTH&source=local')
+    const base = 'https://store.example/data/enrichment.json'
+    f.catalogue.loadProducts.mockResolvedValue(normalizeLocalCatalogue([{
+      id: 'AUTH', name: 'Authoritative synthetic device', price: 80, originalPrice: 100, discountPercentage: 20,
+      rating: 3, reviewCount: 1, reviews: [{ author: 'Supplied author', rating: 3, comment: 'Supplied authoritative review' },
+        { author: 'Example author', rating: 5, comment: 'Excluded sample review', demonstration: true }],
+    }], base, { AUTH: {
+      description: 'Supplementary synthetic overview', qAndA: [{ question: 'Monitor?', answer: 'HDMI.', demonstration: true }],
+      support: { text: 'Supplementary support' }, contentProvenance: { kind: 'demonstration' },
+    } }, base))
+    f.show()
+    await act(() => f.runtime.start())
+    const price = screen.getByRole('status', { name: 'Product price' })
+    await waitFor(() => expect(price).toHaveTextContent('7,200.00'))
+    expect(price).toHaveTextContent('20% off')
+    fireEvent.click(screen.getByRole('button', { name: 'Write a Review' }))
+    const reviews = screen.getByRole('tabpanel', { name: 'Reviews' })
+    expect(within(reviews).getByText('Supplied authoritative review')).toBeVisible()
+    expect(within(reviews).queryByText('Excluded sample review')).not.toBeInTheDocument()
+    fireEvent.change(within(reviews).getByRole('textbox', { name: 'Reviewer name' }), { target: { value: 'Local reviewer' } })
+    fireEvent.click(within(reviews).getByRole('radio', { name: '5 stars' }))
+    fireEvent.change(within(reviews).getByRole('textbox', { name: 'Review' }), { target: { value: 'Local device review' } })
+    fireEvent.submit(within(reviews).getByRole('form'))
+    expect(within(reviews).getByText('Local device review')).toBeVisible()
+    expect(f.runtime.state.getState().products[0]).toMatchObject({ rating: 3, reviewCount: 1, originalPrice: 100, discountPercentage: 20 })
+    expect(price).toHaveTextContent('20% off')
+    expect(f.loadRates).toHaveBeenCalledTimes(1)
+    expect(f.unexpectedFetch).not.toHaveBeenCalled()
+  })
   it.each(['local', 'dummyjson'] as const)('resolves %s products from complete catalogue and synchronizes legacy variants and validated INR prices', async (source) => {
     const f = fixture(`/product?productId=preview-laptop&source=${source}`, source)
     const unsafe = vi.spyOn(f.runtime.pricing, 'formatPrice').mockImplementation(() => { throw new Error('Impure render pricing') })
@@ -234,14 +264,14 @@ describe('route-scoped product detail', () => {
     f.catalogue.loadProducts.mockResolvedValue(normalizeLocalCatalogue([pdpVariantFixture()]))
     f.show()
     await act(() => f.runtime.start())
-    expect(screen.getByText('Red configuration overview')).toBeVisible()
+    expect(within(screen.getByRole('region', { name: 'Product information' })).getByText('Red configuration overview')).toBeVisible()
     expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled()
     expect(screen.getByText('Purchasing SKU configurations is not available yet.')).toBeVisible()
     fireEvent.click(screen.getByRole('radio', { name: /Blue/ }))
     expect(screen.getByText('Choose an option for each group to see this configuration.')).toBeVisible()
     expect(screen.queryByRole('region', { name: 'Product information' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /Large/ }))
-    expect(screen.getByText('Blue configuration overview')).toBeVisible()
+    expect(within(screen.getByRole('region', { name: 'Product information' })).getByText('Blue configuration overview')).toBeVisible()
     expect(screen.getByRole('region', { name: 'Product images' }).querySelector('img')).toHaveAttribute('src', new URL('/icons/cart.svg', location.origin).href)
     expect(screen.getByRole('status', { name: 'Product price' })).toHaveTextContent('1,350.00')
     fireEvent.click(screen.getByRole('radio', { name: /Black/ }))

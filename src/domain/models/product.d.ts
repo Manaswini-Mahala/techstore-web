@@ -21,6 +21,21 @@ export interface ProductSupportLink {
   readonly url: string;
 }
 
+export interface ProductContentProvenance {
+  readonly kind: 'demonstration' | 'provider';
+  readonly source?: string;
+}
+
+export interface ProductContentOrigins {
+  readonly description?: ProductContentProvenance;
+  readonly specifications?: Readonly<Record<string, ProductContentProvenance>>;
+  readonly qAndA?: ProductContentProvenance;
+  readonly support?: {
+    readonly text?: ProductContentProvenance;
+    readonly links?: ProductContentProvenance;
+  };
+}
+
 export interface ProductSpecificationHighlight {
   readonly key: string;
   readonly icon: 'cpu' | 'memory' | 'hard-drive' | 'monitor' | 'laptop'
@@ -50,10 +65,7 @@ export interface ProductPdpFields {
     readonly links?: readonly ProductSupportLink[];
   };
   readonly relatedProductIds?: readonly string[];
-  readonly pdpContentProvenance?: {
-    readonly kind: 'demonstration' | 'provider';
-    readonly source?: string;
-  };
+  readonly pdpContentProvenance?: ProductContentProvenance;
 }
 
 export interface ProductVariantOverrides {
@@ -130,7 +142,7 @@ export interface ProductVariantDefinition {
 export type ProductVariantBase = Pick<Product,
   'price' | 'originalPrice' | 'discountPercentage' | 'subtitle' | 'description'
   | 'highlights' | 'specifications' | 'stock' | 'availability' | 'sku'
-  | 'image' | 'images' | 'media360' | 'specificationHighlights'>;
+  | 'image' | 'images' | 'media360' | 'specificationHighlights' | 'pdpContentOrigins'>;
 
 /** Captured once before default resolution; effective products retain this same base. */
 export interface NormalizedProductVariants extends ProductVariantDefinition {
@@ -149,6 +161,8 @@ type NullablePdpFields = {
 };
 
 export type ProductEnrichment = Omit<ProductPdpFields, 'discountPercentage'> & {
+  readonly description?: string;
+  readonly contentProvenance?: ProductContentProvenance;
   readonly specifications?: Readonly<Record<string, string>>;
   readonly variantGroups?: readonly ProductVariantGroup[];
   readonly variants?: ProductVariantDefinition;
@@ -175,6 +189,7 @@ export interface CatalogueProduct extends NullablePdpFields {
 }
 
 export interface Product extends ProductPdpFields {
+  readonly pdpContentOrigins?: ProductContentOrigins;
   readonly id: string;
   readonly name: string;
   readonly sourceCurrency: CurrencyCode;
@@ -212,6 +227,9 @@ export interface DummyJSONProduct {
   readonly reviewCount?: number | null;
   readonly originalPrice?: number | null;
   readonly specificationHighlights?: readonly ProductSpecificationHighlight[] | null;
+  readonly specifications?: Readonly<Record<string, string>> | null;
+  readonly qAndA?: readonly ProductQuestion[] | null;
+  readonly support?: ProductPdpFields['support'] | null;
   readonly reviews?: readonly {
     readonly rating?: number | null;
     readonly comment?: string | null;

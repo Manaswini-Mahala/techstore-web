@@ -71,6 +71,13 @@ function validDate(value) {
   return Number.isFinite(time) && new Date(time).toISOString() === value;
 }
 
+/** @param {unknown} value
+ * @returns {value is import('../models/product').ProductContentProvenance} */
+export function validContentProvenance(value) {
+  return pdpRecord(value) && typeof value.kind === 'string'
+    && ['demonstration', 'provider'].includes(value.kind) && optionalText(value.source);
+}
+
 /**
  * @param {Record<string, unknown> | import('../models/product').CatalogueProduct} record
  * @param {URL} base
@@ -152,10 +159,7 @@ export function productPdpError(record, base, allowFile = base.protocol === 'fil
         && (!Array.isArray(support.links) || !support.links.length))) return 'support';
   }
   if (record.pdpContentProvenance != null) {
-    const provenance = record.pdpContentProvenance;
-    if (!pdpRecord(provenance) || typeof provenance.kind !== 'string'
-      || !['demonstration', 'provider'].includes(provenance.kind)
-      || !optionalText(provenance.source)) return 'pdpContentProvenance';
+    if (!validContentProvenance(record.pdpContentProvenance)) return 'pdpContentProvenance';
   }
   return null;
 }
