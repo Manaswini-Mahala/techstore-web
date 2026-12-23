@@ -10,6 +10,7 @@ export type PricePresentation =
     readonly text: string
     readonly comparison?: {
       readonly originalText: string
+      readonly savingsText?: string
       readonly discountLabel?: string
     }
   }
@@ -43,6 +44,7 @@ export function ProductPrice({ price, size = 'regular' }: ProductPriceProps) {
               {price.comparison.discountLabel && (
                 <span className={styles.discount}>{price.comparison.discountLabel}</span>
               )}
+              {size === 'detail' && price.comparison.savingsText && <span>You save {price.comparison.savingsText}</span>}
             </>
           )}
         </>

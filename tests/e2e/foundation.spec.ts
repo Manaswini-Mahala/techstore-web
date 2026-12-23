@@ -55,7 +55,7 @@ test('development shell renders, navigates and uses local fonts without external
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Local product listing' })).toBeVisible()
   await page.goto('/product?productId=81&source=dummyjson')
-  await expect(page.getByRole('heading', { name: 'Product detail' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Synthetic laptop', level: 1 })).toBeVisible()
   const fontLoaded = await page.evaluate(async () => {
     await document.fonts.ready
     return document.fonts.check('16px roboto')
@@ -77,8 +77,7 @@ test('production deep links and mobile layout remain explicit and usable', async
 
 for (const { path, title } of pendingRoutes) {
   test(`pending route ${path} does not expose customer operations`, async ({ page }) => {
-    const destination = path === '/product' ? '/product?productId=81&source=dummyjson'
-      : path.endsWith('/order-confirmation') ? `${path}?orderId=synthetic-order` : path
+    const destination = path.endsWith('/order-confirmation') ? `${path}?orderId=synthetic-order` : path
     await page.goto(destination)
     if (path.startsWith('/account/') || /\/(?:checkout|payment|order-confirmation)$/.test(path)) {
       await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
@@ -109,13 +108,13 @@ test('route changes retain one catalogue/pricing initialization and keep custome
   await expect(page.getByText('Disabled; no customer API requests', { exact: true })).toBeVisible()
 })
 
-test('missing and invalid product references never become successful pending products', async ({ page }) => {
+test('missing and invalid product references never become successful products', async ({ page }) => {
   await page.goto('/product')
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await expect(page.getByText('No product selected.', { exact: true })).toBeVisible()
   await page.goto('/product?productId=does-not-exist&source=dummyjson')
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await expect(page.getByText('Product not found.', { exact: true })).toBeVisible()
   await page.goto('/product?productId=81&source=foreign')
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await expect(page.getByText('This product link is invalid.', { exact: true })).toBeVisible()
 })
 
 test('an unavailable INR rate stays unavailable rather than displaying USD fallback prices', async ({ context, page }) => {

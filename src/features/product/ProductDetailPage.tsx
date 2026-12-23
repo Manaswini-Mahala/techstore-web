@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { useRuntime } from '../../app/runtime/runtime-context'
+import { useExternalStore } from '../../hooks/useExternalStore'
+import { Button } from '../../components/Button/Button'
+import { prepareProductPrice } from '../../components/ProductPrice/presentation'
+import { normalizeCartVariantId, selectAddCapacity, selectProductCartQuantity } from '../../domain/selectors/cart-selectors.js'
+import { selectCommerceReadiness } from '../../domain/selectors/commerce-selectors.js'
+import { commerceNotice } from '../../domain/config/commerce.js'
+import createCommerceInteraction, { commerceInteractionScope } from '../../domain/utils/commerce-interaction.js'
+import { createProductDetail } from './create-product-detail'
+import { ProductGallery } from './ProductGallery'
+import { ProductInformation } from './ProductInformation'
+import { ProductActions } from './ProductActions'
+import { productDetailMessage } from './presentation'
+import styles from './ProductDetail.module.css'
+
+interface InteractionScope {
+  readonly scope: readonly unknown[]
+}
+interface Feedback extends InteractionScope { readonly message: string }
+interface PendingInteraction extends InteractionScope { readonly adding: boolean; readonly wishing: boolean }
+
+export function ProductDetailPage() {
+  const location = useLocation()
+  return <ProductDetail key={`${location.pathname}${location.search}`} url={`${location.pathname}${location.search}`} />
+}
+
+function ProductDetail({ url }: { readonly url: string }) {
+  const runtime = useRuntime()
+  const [detail] = useState(() => createProductDetail(runtime, url))
+  const snapshot = useExternalStore(detail)
+  const interaction = useRef<ReturnType<typeof createCommerceInteraction> | null>(null)
+  const [pending, setPending] = useState<PendingInteraction | null>(null)
+  const [feedback, setFeedback] = useState<Feedback | null>(null)
+
+  useEffect(() => {
+    detail.connect()
+    let active = true
+    const getScope = () => {
+      const current = detail.getSnapshot()
+      return [...commerceInteractionScope(runtime.state.getState()), current.variantRevision, current.product]
+    }
+    const commands = createCommerceInteraction({
+      isCurrent: () => active,
+      getScope,
+      changed: () => setPending({
+        scope: getScope(), adding: commands.isPending('add'), wishing: commands.isPending('wishlist'),
+      }),
+      toast: { show: ({ message }) => {
+        setFeedback({ message, scope: getScope() })
+      } },
+    })
+    interaction.current = commands
+    return () => {
+      active = false
+      commands.dispose()
+      interaction.current = null
+      detail.dispose()
+    }
+  }, [detail, runtime])
+
+  const message = productDetailMessage(snapshot)
+  if (snapshot.status !== 'ready' && snapshot.status !== 'configuration-required') return <section aria-busy={snapshot.status === 'loading'}>
+    <h1>Product detail</h1>
+    <p role={snapshot.status === 'loading-error' ? 'alert' : 'status'}>{message}</p>
+    {snapshot.status === 'loading-error' && <Button variant="outline" onClick={() => { void detail.retry() }}>Try again</Button>}
+  </section>
+
+  const product = snapshot.product
+  const commerce = selectCommerceReadiness(snapshot.appState)
+  const variantId = product ? normalizeCartVariantId(snapshot.catalogueProduct, snapshot.selectedSkuId ?? undefined) : undefined
+  const capacity = product && snapshot.canPurchase ? selectAddCapacity(snapshot.appState, snapshot.catalogueProduct, variantId) : 0
+  const scope = [...commerceInteractionScope(snapshot.appState), snapshot.variantRevision, product]
+  const isCurrent = (value: InteractionScope | null) => value?.scope.every((part, index) => part === scope[index]) === true
+  const visibleFeedback = isCurrent(feedback) ? feedback?.message : ''
+  const currentPending = isCurrent(pending) ? pending : null
+  return <article className={styles.layout} data-product-status={snapshot.status} data-variant-revision={snapshot.variantRevision}>
+    {/* One heading stays first in DOM order; CSS places it in the information column on larger screens. */}
+    <h1 className={styles.heading}>{product?.name ?? snapshot.catalogueProduct.name}</h1>
+    {product ? <>
+      <ProductGallery product={product} />
+      <ProductInformation product={product} price={prepareProductPrice(product, snapshot.pricing, runtime.formatMoney, variantId)} />
+    </> : <p className={styles.information} role="status">{message}</p>}
+    <ProductActions key={snapshot.catalogueProduct.id} product={product} variants={snapshot}
+      canMutate={commerce.canMutate} capacity={capacity}
+      inCart={commerce.ready && commerce.mode !== 'blocked' ? selectProductCartQuantity(snapshot.appState.cart, snapshot.catalogueProduct.id) : null}
+      wishlisted={commerce.ready && commerce.mode !== 'blocked' && snapshot.appState.wishlistIds.includes(snapshot.catalogueProduct.id)}
+      adding={currentPending?.adding ?? false} wishing={currentPending?.wishing ?? false}
+      onVariant={detail.selectVariant}
+      onAdd={(quantity) => {
+        if (!product || !snapshot.canPurchase || !commerce.canMutate) return
+        void interaction.current?.run('add', () => runtime.commerce.addToCart(product.id, quantity, variantId), { notice: commerceNotice('add', product.name) })
+      }}
+      onWishlist={() => {
+        if (!product || !commerce.canMutate) return
+        const selected = !snapshot.appState.wishlistIds.includes(product.id)
+        void interaction.current?.run('wishlist', () => runtime.commerce.setWishlistSelected(product.id, selected), {
+          notice: commerceNotice(selected ? 'wishlist-add' : 'wishlist-remove', product.name),
+        })
+      }} />
+    {visibleFeedback && <p role="status">{visibleFeedback}</p>}
+  </article>
+}

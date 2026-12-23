@@ -13,7 +13,6 @@ const commercePages = [
 ] as const
 
 export const pendingRoutes = [
-  { path: '/product', title: 'Product detail', scope: 'route source' },
   ...catalogueScopes.flatMap(({ id }) => commercePages.map(([step, title]) => ({
     path: `${productSources[id].commercePrefix}/${step}`,
     title,

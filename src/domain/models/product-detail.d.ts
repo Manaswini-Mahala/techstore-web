@@ -66,6 +66,8 @@ export type ProductDetailSnapshot = {
 );
 
 export interface ProductDetailContext {
+  connect(): void;
+  dispose(): void;
   getSnapshot(): ProductDetailSnapshot;
   subscribe(listener: (snapshot: ProductDetailSnapshot) => void): () => void;
   retry(): Promise<ProductDetailSnapshot>;

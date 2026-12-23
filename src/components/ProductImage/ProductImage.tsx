@@ -10,6 +10,8 @@ export interface ProductImageProps {
   readonly height?: number
   readonly fallbackText?: string
   readonly className?: string
+  readonly onLoad?: () => void
+  readonly onError?: () => void
 }
 
 function ImageAsset({
@@ -19,6 +21,8 @@ function ImageAsset({
   width,
   height,
   fallbackText,
+  onLoad,
+  onError,
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false)
 
@@ -44,7 +48,8 @@ function ImageAsset({
       decoding="async"
       width={width}
       height={height}
-      onError={() => setFailed(true)}
+      onLoad={onLoad}
+      onError={() => { setFailed(true); onError?.() }}
     />
   )
 }
@@ -57,6 +62,8 @@ export function ProductImage({
   height = 360,
   fallbackText = PRODUCT_IMAGE_UNAVAILABLE_TEXT,
   className,
+  onLoad,
+  onError,
 }: ProductImageProps) {
   return (
     <span
@@ -72,6 +79,8 @@ export function ProductImage({
         width={width}
         height={height}
         fallbackText={fallbackText}
+        onLoad={onLoad}
+        onError={onError}
       />
     </span>
   )

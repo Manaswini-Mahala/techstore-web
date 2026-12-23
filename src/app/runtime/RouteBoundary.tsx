@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useRuntime } from './runtime-context'
 import { useExternalStore } from '../../hooks/useExternalStore'
-import { useAppState } from '../../hooks/useAppState'
 import { readProductRoute, readCommerceRoute } from '../../domain/utils/product-navigation.js'
 import { resolveAccessPolicy } from '../../domain/config/access-policy.js'
 import { buildAuthModeUrl } from '../../domain/utils/auth-navigation.js'
@@ -11,20 +10,14 @@ import { NotFoundPage } from '../NotFoundPage'
 export function RouteBoundary({ children }: { children: ReactNode }) {
   const runtime = useRuntime()
   const location = useLocation()
-  const app = useAppState()
   const access = useExternalStore(runtime.accessState)
   const input = new URL(`${location.pathname}${location.search}${location.hash}`, window.location.origin)
   const metadata = { count: 1, value: runtime.configuration.catalogue.source }
   const policy = resolveAccessPolicy(input.href, metadata)
   if (input.pathname === '/product') {
     const route = readProductRoute(input)
-    if (route.status !== 'selected') return <NotFoundPage />
-    if (route.source !== metadata.value) return <ScopeBoundary href={`${input.pathname}${input.search}`} />
-    if (app.status === 'ready' && !app.products.some(({ id }) => id === route.productId)) {
-      return <NotFoundPage />
-    }
-    if (app.status === 'error') return <p role="alert">The catalogue is unavailable. Product existence cannot be verified.</p>
-    if (app.status !== 'ready') return <p role="status">Checking product...</p>
+    if (route.status === 'selected' && route.source !== metadata.value) return <ScopeBoundary href={`${input.pathname}${input.search}`} />
+    return children
   }
   const commercePath = /^\/(?:local\/)?(?:cart|checkout|payment|order-confirmation)$/.test(input.pathname)
   if (commercePath) {

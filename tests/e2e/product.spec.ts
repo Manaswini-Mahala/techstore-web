@@ -1,0 +1,267 @@
+import { test as base, expect } from '@playwright/test'
+import localProducts from '../../src/data/products.json' with { type: 'json' }
+import pdpVariantFixture from '../domain/pdp-variant-fixture.js'
+import currencyConfig from '../../src/domain/config/currency.js'
+
+const productName = 'Synthetic route laptop'
+const localProduct = {
+  ...localProducts[0]!, id: 'LOCAL-PDP', name: productName, stock: 5, rating: 0, reviewCount: 0,
+  images: ['/icons/laptop.svg', '/icons/cart.svg'], description: 'Synthetic route description',
+}
+interface ProductFixture {
+  local: unknown[]
+  failures: number
+  ratesFail: boolean
+  catalogueGate?: Promise<void>
+  pricingGate?: Promise<void>
+  catalogues: string[]
+  rates: string[]
+}
+const test = base.extend<{ productFixture: ProductFixture }>({
+  productFixture: [async ({ context, page }, use) => {
+    const fixture: ProductFixture = { local: [localProduct], failures: 0, ratesFail: false, catalogues: [], rates: [] }
+    const prohibited: string[] = []
+    const errors: string[] = []
+    context.on('page', (newPage) => newPage.on('pageerror', (error) => errors.push(error.message)))
+    page.on('pageerror', (error) => errors.push(error.message))
+    await context.route('**/*', async (route) => {
+      const url = new URL(route.request().url())
+      const isLocal = /\/(?:src\/data\/products\.json|assets\/products-[^/]+\.json)$/.test(url.pathname)
+      if (isLocal || (url.origin === 'https://dummyjson.com' && url.pathname === '/products')) {
+        fixture.catalogues.push(url.href)
+        if (fixture.catalogueGate) await fixture.catalogueGate
+        if (fixture.failures > 0) {
+          fixture.failures -= 1
+          await route.fulfill({ status: 503, json: { error: 'Synthetic catalogue failure' } })
+        } else await route.fulfill({ json: isLocal ? fixture.local : {
+          products: [{
+            id: 81, title: productName, price: 100, stock: 5, rating: 0,
+            thumbnail: 'http://localhost:4191/icons/laptop.svg',
+            images: ['http://localhost:4191/icons/laptop.svg', 'http://localhost:4191/icons/cart.svg'],
+            description: 'Synthetic provider description',
+          }], total: 1, skip: 0, limit: 1,
+        } })
+      } else if (url.origin === 'https://api.frankfurter.dev' && url.pathname === '/v2/rates') {
+        fixture.rates.push(url.href)
+        if (fixture.pricingGate) await fixture.pricingGate
+        await route.fulfill(fixture.ratesFail ? { status: 503, json: { error: 'Synthetic expired rates' } } : {
+          json: ['INR', 'EUR', 'GBP'].map((quote, index) => ({
+            base: 'USD', quote, rate: [90, 0.9, 0.8][index], date: new Date().toISOString().slice(0, 10),
+          })),
+        })
+      } else if (['http://localhost:4191', 'http://localhost:4173', 'http://127.0.0.1:6006'].includes(url.origin)) {
+        await route.continue()
+      } else {
+        prohibited.push(`${url.origin}${url.pathname}`)
+        await route.abort('blockedbyclient')
+      }
+    })
+    await use(fixture)
+    expect(prohibited, 'No customer, payment, EDS or other external requests.').toEqual([])
+    expect(errors, 'PDP must not throw runtime errors.').toEqual([])
+    if (new URL(page.url()).port === '6006') {
+      expect(fixture.catalogues).toEqual([])
+      expect(fixture.rates).toEqual([])
+    }
+  }, { auto: true }],
+})
+
+for (const source of ['local', 'dummyjson'] as const) {
+  const id = source === 'local' ? 'LOCAL-PDP' : '81'
+  const sku = source === 'local' ? 'p001-ram-16gb' : 'dummyjson-81-ram-16gb'
+  const destination = `/product?productId=${id}&source=${source}`
+  test(`${source} listing navigation shares runtime; explicit PDP SKU survives refresh and new tab`, async ({ page, context, productFixture: f }) => {
+    await page.goto(source === 'local' ? '/local' : '/')
+    const link = page.getByRole('link', { name: productName, exact: true })
+    await expect(link).toHaveAttribute('href', destination)
+    await link.click()
+    await expect(page.getByRole('heading', { level: 1, name: productName, exact: true })).toBeVisible()
+    await expect(page.getByRole('radio', { name: '8 GB', exact: true })).toBeChecked()
+    await page.getByRole('radio', { name: '16 GB', exact: true }).check()
+    await expect(page.getByRole('region', { name: 'Product information' })).toContainText('16 GB RAM')
+    expect(f.catalogues).toHaveLength(1)
+    expect(f.rates).toHaveLength(1)
+    await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Add to wishlist', exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Buy Now', exact: true })).toBeDisabled()
+    await page.goto(`${destination}&skuId=${sku}`)
+    await expect(page.getByRole('radio', { name: '16 GB', exact: true })).toBeChecked()
+    await page.reload()
+    await expect(page.getByRole('radio', { name: '16 GB', exact: true })).toBeChecked()
+    const tab = await context.newPage()
+    await tab.goto(`http://localhost:4191${destination}&skuId=${sku}`)
+    await expect(tab.getByRole('radio', { name: '16 GB', exact: true })).toBeChecked()
+    await expect(tab.getByRole('heading', { level: 1, name: productName, exact: true })).toBeVisible()
+    await tab.close()
+  })
+}
+
+test('route identity changes retire old variants; cross-source client navigation still requires reload', async ({ page }) => {
+  await page.goto('/product?productId=LOCAL-PDP&source=local')
+  await page.getByRole('radio', { name: '16 GB', exact: true }).check()
+  await page.evaluate(() => {
+    history.pushState(null, '', '/product?productId=LOCAL-PDP&source=local&skuId=p001-ram-8gb')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await expect(page.getByRole('radio', { name: '8 GB', exact: true })).toBeChecked()
+  await page.evaluate(() => {
+    history.pushState(null, '', '/product?productId=81&source=dummyjson')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await expect(page.getByRole('heading', { name: 'Catalogue reload required' })).toBeVisible()
+  await expect(page.getByRole('form', { name: 'Product actions' })).toHaveCount(0)
+})
+
+test('catalogue loading/failure/retry and invalid SKU stay explicit', async ({ page, productFixture: f }) => {
+  let release = () => {}
+  f.catalogueGate = new Promise<void>((resolve) => { release = resolve })
+  f.failures = 1
+  await page.goto('/product?productId=LOCAL-PDP&source=local', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText('Loading product...', { exact: true })).toBeVisible()
+  release()
+  await expect(page.getByRole('alert').filter({ hasText: /^Product could not be loaded\.$/ })).toHaveText('Product could not be loaded.')
+  await page.getByRole('button', { name: 'Try again', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: productName })).toBeVisible()
+  expect(f.catalogues).toHaveLength(2)
+  await page.goto('/product?productId=LOCAL-PDP&source=local&skuId=absent')
+  await expect(page.getByText('The requested product configuration is not available.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('form', { name: 'Product actions' })).toHaveCount(0)
+})
+
+test('gallery keyboard selection, native viewer focus, broken media and route cleanup', async ({ page, productFixture: f }) => {
+  await page.setViewportSize({ width: 899, height: 900 })
+  await page.goto('/product?productId=LOCAL-PDP&source=local')
+  const gallery = page.getByRole('region', { name: 'Product images' })
+  const expand = gallery.getByRole('button', { name: 'Expand image', exact: true })
+  await expect(expand).toBeEnabled()
+  const thumbnails = gallery.getByRole('group', { name: 'Choose product image' })
+  await thumbnails.getByRole('button').first().focus()
+  await page.keyboard.press('End')
+  await expect(thumbnails.getByRole('button').last()).toBeFocused()
+  await expect(thumbnails.getByRole('button').last()).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Home')
+  await expect(thumbnails.getByRole('button').first()).toBeFocused()
+  await expand.click()
+  const viewer = page.getByRole('dialog', { name: `Enlarged image of ${productName}`, exact: true })
+  await expect(viewer).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden')
+  await page.keyboard.press('Escape')
+  await expect(viewer).not.toBeVisible()
+  await expect(expand).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  await expand.click()
+  await page.getByRole('button', { name: `Close Enlarged image of ${productName}`, exact: true }).click()
+  await expect(expand).toBeFocused()
+  await expand.click()
+  await page.evaluate(() => {
+    history.pushState(null, '', '/local')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await expect(page.getByRole('heading', { name: 'Local product listing' })).toBeVisible()
+  expect(await page.locator('dialog[open]').count()).toBe(0)
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
+  f.local = [{ ...localProduct, image: '/synthetic-broken-image.svg', images: [] }]
+  await page.goto('/product?productId=LOCAL-PDP&source=local')
+  await expect(page.getByRole('region', { name: 'Product images' }).getByText('Image unavailable', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Expand image' })).toBeDisabled()
+})
+
+test('modern SKU selection updates gallery and info without falling back to base purchases', async ({ page, productFixture: f }) => {
+  f.local = [pdpVariantFixture()]
+  await page.goto('/product?productId=P001&source=local')
+  await expect(page.getByText('Red configuration overview', { exact: true })).toBeVisible()
+  await page.getByRole('radio', { name: /Blue/ }).check()
+  await expect(page.getByText('Choose an option for each group to see this configuration.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Product information' })).toHaveCount(0)
+  await page.getByRole('radio', { name: /Large/ }).check()
+  await expect(page.getByText('Blue configuration overview', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Product images' }).locator('img').first()).toHaveAttribute('src', /\/icons\/cart.svg$/)
+  await expect(page.getByRole('status', { name: 'Product price' })).toContainText('1,350.00')
+  await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toBeDisabled()
+  expect(f.catalogues).toHaveLength(1)
+  expect(f.rates).toHaveLength(1)
+})
+
+test('pricing loading and expiry remove prior valid amounts and discounts without extra catalogue loads', async ({ page, productFixture: f }) => {
+  await page.clock.install()
+  f.local = [{ ...localProduct, originalPrice: 93750, discountPercentage: 20 }]
+  let release = () => {}
+  f.pricingGate = new Promise<void>((resolve) => { release = resolve })
+  await page.goto('/product?productId=LOCAL-PDP&source=local', { waitUntil: 'domcontentloaded' })
+  const price = page.getByRole('status', { name: 'Product price' })
+  await expect(price).toContainText('Loading price...')
+  release()
+  await expect(price).toContainText('6,750,000.00')
+  await expect(price).toContainText('20% off')
+  f.ratesFail = true
+  await page.clock.fastForward(currencyConfig.rateCacheDurationMs)
+  await expect(price).toHaveText('Price unavailable')
+  await expect(price).not.toContainText('6,750,000.00')
+  await expect(price).not.toContainText('20% off')
+  expect(f.catalogues).toHaveLength(1)
+  expect(f.rates).toHaveLength(2)
+})
+
+for (const width of [320, 899, 900, 1099, 1100]) {
+  test(`${width}px preserves responsive columns, one mobile-first heading and contained long content`, async ({ page, productFixture: f }) => {
+    const longName = `${productName} ${'UnbrokenName'.repeat(18)}`
+    f.local = [{ ...localProduct, name: longName, description: 'UnbrokenDescription'.repeat(40) }]
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('http://localhost:4173/product?productId=LOCAL-PDP&source=local')
+    const heading = page.getByRole('heading', { level: 1, name: longName, exact: true })
+    await expect(heading).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    const positions = await page.locator('[data-product-status="ready"]').evaluate((article) => {
+      const bounds = (selector: string) => {
+        const element = article.querySelector(selector)!
+        const rect = element.getBoundingClientRect()
+        return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom }
+      }
+      return {
+        heading: bounds('h1'), gallery: bounds('[aria-label="Product images"]'),
+        info: bounds('[aria-label="Product information"]'), actions: bounds('form'),
+        areas: getComputedStyle(article).gridTemplateAreas,
+        first: article.firstElementChild?.tagName,
+      }
+    })
+    expect(positions.first).toBe('H1')
+    if (width < 900) {
+      expect(positions.heading.bottom).toBeLessThanOrEqual(positions.gallery.y)
+      expect(positions.gallery.bottom).toBeLessThanOrEqual(positions.info.y)
+      expect(positions.areas).toBe('"heading" "gallery" "information" "actions"')
+    } else if (width < 1100) {
+      expect(positions.gallery.right).toBeLessThan(positions.info.x)
+      expect(positions.actions.x).toBe(positions.info.x)
+      expect(positions.actions.y).toBeGreaterThan(positions.info.y)
+    } else {
+      expect(positions.gallery.right).toBeLessThan(positions.info.x)
+      expect(positions.info.right).toBeLessThan(positions.actions.x)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await expect(page.getByRole('img', { name: /^Rating: 0/ })).toHaveCount(1)
+  })
+}
+
+for (const [component, stories] of [
+    ['productgallery', ['single-image', 'multiple-images', 'missing-image', 'broken-image', 'narrow']],
+    ['productinformation', ['normal', 'discounted', 'loading-price', 'unavailable-price', 'missing-information', 'zero-values', 'long-information']],
+    ['productactions', ['available', 'disabled', 'unavailable', 'selected', 'quantity-boundary', 'unknown-stock', 'pending', 'variant-selection', 'narrow']],
+  ] as const) {
+  test(`${component} stories remain isolated and support presentation callbacks`, async ({ page }) => {
+    for (const story of stories) {
+      const id = `features-${component}--${story}`
+      await page.goto(`http://127.0.0.1:6006/iframe.html?id=${id}&viewMode=story`)
+      await page.waitForFunction((storyId) => document.documentElement.dataset.storybookPrepared === storyId, id)
+      if (component === 'productgallery') await expect(page.getByRole('region', { name: 'Product images' })).toBeVisible()
+      else if (component === 'productinformation') await expect(page.getByRole('region', { name: 'Product information' })).toBeVisible()
+      else {
+        await expect(page.getByRole('form', { name: 'Product actions' })).toBeVisible()
+        if (story === 'variant-selection') {
+          await page.getByRole('radio', { name: '16 GB', exact: true }).check()
+          await page.getByRole('button', { name: 'Add to cart', exact: true }).click()
+          await expect(page.getByText('Synthetic cart callbacks: 1', { exact: true })).toBeVisible()
+        }
+      }
+    }
+  })
+}

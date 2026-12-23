@@ -214,7 +214,8 @@ deadline, then asserts rendering separately. Initialization/render failures stil
 fail validation; no private Storybook globals, catch-and-continue or longer
 assertion timeouts are used.
 
-Wishlist/recommendation-specific presets and PDP context migration remain deferred.
+Wishlist/recommendation-specific presets remain deferred. PDP context migration
+is implemented in Gate 4E.
 
 ## Product discovery (Gate 4C)
 
@@ -300,6 +301,70 @@ and fail-closed behavior remain owned by the unchanged runtime/service lifecycle
 No customer or payment functionality is activated. Comparison stories do not
 initialize runtime or make external requests.
 
+## Product detail and basic variants (Gate 4E)
+
+`/product?productId=...&source=local|dummyjson&skuId=...` now renders a real PDP.
+The existing navigation validator owns accepted IDs, source and optional SKU
+semantics. Missing/invalid links, missing products, invalid configurations,
+catalogue loading/failure and retry remain explicit; invalid parameters never
+select a default product or SKU. Cross-source navigation still requires a full
+document reload. Direct entry, refresh and new tabs use the same contract.
+
+`src/features/product` contains:
+
+- `ProductDetailPage`: route ownership, one semantic H1, composition and
+  commerce feedback/pending presentation. A route-identity key retires the old
+  context and pending interaction when query parameters change.
+- `create-product-detail`: one injected domain context connected through the
+  existing cached external-store bridge. Getters remain pure. Effect-owned
+  connect/dispose supports Strict Mode replay without disposing the runtime.
+- `ProductGallery`: shared effective-product media, bounded thumbnail/previous/
+  next/keyboard selection, missing/broken media and a shared native Dialog viewer.
+  Selection/viewer state resets when effective product identity changes.
+- `ProductInformation`: supplied subtitle, highlights, metadata, description,
+  purple rating, zero review count, availability and shared validated pricing.
+  Reviews are explicitly deferred, not a simulated interaction.
+- `ProductActions`: controlled shared SwatchGroups, validated quantity drafts,
+  existing stock/capacity policies, controller-only Cart/Wishlist actions and
+  supplied policy disclosures. Unknown stock is not displayed as zero or unlimited.
+- `presentation.ts` and `ProductDetail.module.css`: pure supplied-content/status
+  projection and feature-scoped layout. The heading is first in DOM order; layouts
+  are stacked below 900px, gallery/information-actions columns at 900–1099px and
+  Gallery/Information/Actions columns at 1100px and above.
+
+The adapted injectable `src/domain/controllers/product-detail-context.js` retains
+upstream statuses, source locking, default/explicit SKU resolution, conflict
+clearing, stable effective products and variant revision. Gallery, Information
+and Actions consume the same snapshot; none owns variant state. There is no EDS
+document singleton, DOM coordinator, compatibility subscription layer, separate
+variant store or new commerce controller.
+
+Pricing uses `src/components/ProductPrice/presentation.ts`, the existing validated
+INR snapshot, normalized cart variant keys and pure runtime money formatter.
+Validated original/current prices, discount percentage and savings use existing
+service calculations. The unchanged runtime owns expiry, refresh and fail-closed
+invalidation; no publishing pricing getter runs during React rendering.
+
+The adapted `src/domain/utils/commerce-interaction.js` retains pending/result
+semantics while injected ownership also checks effective product and variant
+revision. Retired completions cannot publish feedback or pending updates.
+Default customer APIs remain off, so production Cart/Wishlist operations stay
+disabled. Positive tests use injected synthetic services and the existing domain
+controller, never a production guest fallback.
+
+**Approved limitation:** Buy Now is visibly disabled; no upstream Buy Now command
+or purchase workflow exists, and its behavior is deferred pending approval.
+New-format SKU purchases remain blocked by existing domain policy. Incomplete,
+nonexistent, sold-out and unsupported configurations do not purchase a base
+product fallback. Basic supplied legacy 8GB/16GB demonstration choices are retained.
+
+Gallery, Information and Actions stories use synthetic data and controlled
+callbacks only: normal/missing/broken media, discounts/loading/unavailable/zero/
+long information, variants, stock/quantity boundaries, disabled/pending/selected
+actions and narrow presentation. No runtime or external service is initialized.
+Tabs, Reviews, Q&A, Support, Related Products and advanced matrix expansion remain
+deferred to Gate 4F; Cart, Checkout and Payment pages are not implemented here.
+
 ## Checkout boundary and remaining work
 
 Checkout and payment share the same validated owned schemas. An explicit
@@ -322,5 +387,5 @@ owners; disposal cancels its location waiter.
 
 Backend EDS currency fetching and pinned frontend-module packaging remain
 separate, unchanged backend dependencies. No backend/server configuration or
-database is changed. Next gate: PDP (Gate 4E); authentication/cart and the
+database is changed. Next gate: deferred PDP content (Gate 4F); authentication/cart and the
 checkout/payment recovery assembly remain separately deferred.

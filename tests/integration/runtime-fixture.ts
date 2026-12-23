@@ -7,10 +7,11 @@ import createCommerceService from '../../src/domain/services/commerce-service.js
 import createCurrencyService from '../../src/domain/services/currency-service.js'
 import { normalizeLocalCatalogue } from '../../src/domain/services/product-normalizer.js'
 import type { AuthService, AuthSessionResponse } from '../../src/domain/models/auth'
-import type { CommerceCoordinationService } from '../../src/domain/models/commerce'
+import type { CommerceCoordinationService, CustomerCommerceService } from '../../src/domain/models/commerce'
 import type { CurrencyCode } from '../../src/domain/models/currency'
+import type { ProductSource } from '../../src/domain/models/product'
 
-export function runtimeFixture({ authenticated = false }: { authenticated?: boolean } = {}) {
+export function runtimeFixture({ authenticated = false, source = 'local' }: { authenticated?: boolean; source?: ProductSource } = {}) {
   const now = Date.now()
   const session: AuthSessionResponse = {
     authenticated: true,
@@ -43,7 +44,7 @@ export function runtimeFixture({ authenticated = false }: { authenticated?: bool
   const account = { ...createAccountService({ fetchImpl: unexpectedFetch }), dispose: vi.fn() }
   const commerce = {
     ...createCommerceService({ fetchImpl: unexpectedFetch }),
-    readSnapshot: vi.fn(async () => ({ source: 'local' as const, revision: 0, cart: [], wishlist: [], savedForLater: [] })),
+    readSnapshot: vi.fn<CustomerCommerceService['readSnapshot']>(async () => ({ source, revision: 0, cart: [], wishlist: [], savedForLater: [] })),
     dispose: vi.fn(),
   }
   const leaseRelease = vi.fn()
@@ -61,7 +62,7 @@ export function runtimeFixture({ authenticated = false }: { authenticated?: bool
   })))
   const currency = createCurrencyService({ rateCache: { loadRates } })
   const configuration = createConfiguration({
-    catalogueSource: 'local', currency: 'INR', customerApiEnabled: false, customerApiOrigin: 'http://localhost:3003',
+    catalogueSource: source, currency: 'INR', customerApiEnabled: false, customerApiOrigin: 'http://localhost:3003',
   }, window.location.href)
   const onError = vi.fn()
   const runtime = createRuntime({

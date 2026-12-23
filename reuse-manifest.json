@@ -943,9 +943,10 @@
     {
       "source": "scripts/models/product-detail.d.ts",
       "destination": "src/domain/models/product-detail.d.ts",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "cab4d4d590505bb41891653502165136edda9a833f609594876ff8cd99a3260b",
-      "sha256": "cab4d4d590505bb41891653502165136edda9a833f609594876ff8cd99a3260b"
+      "sha256": "8815558a57e4b36554dd011904cbf27d8a5fcc8daf10762d21550473af2923ea",
+      "adaptation": "Preserve the product-detail snapshot and variant contracts; expose explicit connect/dispose lifecycle for a route-owned React context instead of implicit compatibility subscriptions."
     },
     {
       "source": "scripts/utils/auth-navigation.js",
@@ -1506,8 +1507,8 @@
       "destination": "src/components/ProductImage/ProductImage.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller.",
-      "sha256": "e8abd49726169f9ee5650ba09f5cf05bb0213f808e6dba5ba8c1cc0fa0d0e510"
+      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller. Add optional image load/error notifications so Gallery only enables enlargement for successfully loaded media. Existing rendering/fallback consumers remain unchanged.",
+      "sha256": "5cb965b11bee5ce9682fdfd473236e349a8bb6efddbf95df059aa67cbf932b4f"
     },
     {
       "source": "components/product-card/product-card.css",
@@ -1522,8 +1523,8 @@
       "destination": "src/components/ProductPrice/ProductPrice.tsx",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
       "kind": "adapted",
-      "adaptation": "Extract presentation-only current/original/discount markup with explicit loading/unavailable states. Caller supplies validated formatted comparison; no money or discount calculations.",
-      "sha256": "825fcb2bc005983c75d693bba46f29f032b5a50802c84865c300e0a75cb521bd"
+      "adaptation": "Extract presentation-only current/original/discount markup with explicit loading/unavailable states. Caller supplies validated formatted comparison; no money or discount calculations. Gate 4E adds optional preformatted validated savings in detail presentation only; existing card/comparison presentations remain unchanged.",
+      "sha256": "838b5f925851a6659978671ea8e00adad9cbc23f1e0027332cbf203037ed63ef"
     },
     {
       "source": "components/product-card/product-card.css",
@@ -1690,8 +1691,8 @@
       "destination": "src/components/ProductPrice/presentation.ts",
       "sourceSha256": "fe8164ee0aebd20dbd37755fd6a7bce70dcba80beb8a42dd33f0cc95e02f8aa2",
       "kind": "adapted",
-      "adaptation": "Move the existing Gate 4C pure price projection unchanged into shared presentation for cards and comparison. Use validated pricing snapshots, selectCartUnitPrice and the pure currency formatter; never calculate rates or discounts or call publishing legacy pricing getters during React rendering.",
-      "sha256": "2ed08937710716824071229fcd5c5ff176eb5185a4273f48385f50636b07a590"
+      "adaptation": "Move the existing Gate 4C pure price projection unchanged into shared presentation for cards and comparison. Use validated pricing snapshots, selectCartUnitPrice and the pure currency formatter; never calculate rates or discounts or call publishing legacy pricing getters during React rendering. Gate 4E accepts normalized explicit SKU keys and formats validated savings from the existing snapshot. No conversion/discount algorithm or state-publishing getter is added.",
+      "sha256": "040c310b9d7da322a8560be10e947610180b110641e008f76d944c9bb5859b5d"
     },
     {
       "source": "blocks/product-comparison/product-comparison.js",
@@ -1738,8 +1739,150 @@
       "destination": "tests/e2e/discovery.spec.ts",
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts.",
-      "sha256": "abc517b4056288397683aee44f4f4aa7088538f96bb32e3b9e2520c15621dde2"
+      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained.",
+      "sha256": "f54459e58fe7858a2f5b7286276d3005c05045ecae1de5aa32780586fff4aa82"
+    },
+    {
+      "source": "scripts/controllers/product-detail-context.js",
+      "destination": "src/domain/controllers/product-detail-context.js",
+      "sha256": "f5d73d98abf98c1394f84863d56ded6d21487740fb45308aab7090177c77a7ee",
+      "kind": "adapted",
+      "adaptation": "Retain injected route/source validation, variant selectors, conflict clearing, revision and effective-product projection. Replace auto-connect/render-time refresh and compatibility subscription wrappers with explicit reconnectable lifecycle and cached pure getters; no document singleton/coordinator is ported.",
+      "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b"
+    },
+    {
+      "source": "scripts/utils/commerce-interaction.js",
+      "destination": "src/domain/utils/commerce-interaction.js",
+      "sha256": "3454e2713c0d52602930b6e3f779d1c16bae7580f55f0ef194e89a9c76f1f5fb",
+      "kind": "adapted",
+      "adaptation": "Retain scoped pending commands, existing result/error messages and stale-completion guards. Inject React notice publication instead of DOM toast positioning; guard final pending publication against retired scopes and omit unused DOM helpers.",
+      "sourceSha256": "4ea51bf30f0bef60b9a650124a37111617a1859463e7a18ee52bceadd94073a8"
+    },
+    {
+      "source": "scripts/controllers/product-detail-context.js",
+      "destination": "src/features/product/create-product-detail.ts",
+      "sha256": "05a16b381efb4582a91cbbda397aba43c05343ded77ebf5125f4d660a6647bcf",
+      "kind": "adapted",
+      "adaptation": "Own one injectable context through the existing stable external-store bridge, with explicit connect/dispose and no application-runtime disposal.",
+      "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b"
+    },
+    {
+      "source": "scripts/controllers/product-detail-context.js",
+      "destination": "src/features/product/ProductDetailPage.tsx",
+      "sha256": "1d65c81ff1e016d55acfd7e9e3291f7a4ac8d58f9a9b673ba31af40fe9a52749",
+      "kind": "adapted",
+      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced.",
+      "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b"
+    },
+    {
+      "source": "blocks/product-image-gallery/product-image-gallery.js",
+      "destination": "src/features/product/ProductGallery.tsx",
+      "sha256": "510b13558d0c3a3be518b7528e29074df92e89932b6c1ddd4b5f808642149200",
+      "kind": "adapted",
+      "adaptation": "Replace imperative DOM and compatibility context subscriptions with controlled effective-product media and UI-local selection. Retain deduplication, bounded navigation, keyboard thumbnail focus, loaded-media enlargement, fallback, native Dialog closure and focus restoration; omit deferred 360-degree behavior.",
+      "sourceSha256": "330fe0aaa4210bde8ec01b0a6bc05e0664ae36cde40e228587de18a893d7408c"
+    },
+    {
+      "source": "blocks/product-information/product-information.js",
+      "destination": "src/features/product/ProductInformation.tsx",
+      "sha256": "5aa6f9054f572b32546ab258eabaea60219c98daa522ed0224f106ec44b82fb2",
+      "kind": "adapted",
+      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred.",
+      "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b"
+    },
+    {
+      "source": "blocks/product-actions/product-actions.js",
+      "destination": "src/features/product/ProductActions.tsx",
+      "sha256": "a7002ca31904d738ab92d7fc7392ff93cb77314d35b248f3ccf3b708865aba40",
+      "kind": "adapted",
+      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved.",
+      "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
+    },
+    {
+      "source": "scripts/utils/product-detail-block.js",
+      "destination": "src/features/product/presentation.ts",
+      "sha256": "d91ad55e76f3ef62645b504cb899366c7994d6d4c7604eaf43fe4926edeb3488",
+      "kind": "adapted",
+      "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle.",
+      "sourceSha256": "794a544ef3d0ca4e5224d30f733c9a9022e775015eef1d44d5eda0987fa57918"
+    },
+    {
+      "source": "styles/styles.css",
+      "destination": "src/features/product/ProductDetail.module.css",
+      "sha256": "410d1d6d4c68b2dc92f92acb30817004855e77cbbe3736ed7233b72f9cacf652",
+      "kind": "adapted",
+      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors.",
+      "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
+      "additionalSources": [
+        {
+          "source": "blocks/product-image-gallery/product-image-gallery.css",
+          "sourceSha256": "b771d494e86a1ee7d2201fd8aad531869fc0b340e7acc1ded05389573e6195f7"
+        },
+        {
+          "source": "blocks/product-information/product-information.css",
+          "sourceSha256": "305f7ee8d9ccf24753f1a44eb67051a8b077163c07aa33b17f1d3aa93faad990"
+        },
+        {
+          "source": "blocks/product-actions/product-actions.css",
+          "sourceSha256": "9d9e8b728096f10135ea90d816b3f518bd4ae00f1f046a741d305bd624f510ef"
+        }
+      ]
+    },
+    {
+      "source": "test/pdp-blocks.browser.js",
+      "destination": "tests/integration/product.test.tsx",
+      "sha256": "820fa46d2eafdb1efd1b73478e830328201bed309d3b50f08e2ce3c8aac2c05a",
+      "kind": "adapted",
+      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services.",
+      "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
+    },
+    {
+      "source": "test/pdp-blocks.browser.js",
+      "destination": "src/features/product/product-presentation.test.tsx",
+      "sha256": "fc88db9e48afec410d8f3a00aac396cc9d6557777a73dd1f192f374e64de3ed8",
+      "kind": "adapted",
+      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility.",
+      "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
+    },
+    {
+      "source": "test/pdp-blocks.browser.js",
+      "destination": "tests/e2e/product.spec.ts",
+      "sha256": "b173e1c781880b6a04ed4de939a3ff3e7ef0d270740919743314c36371fedf7b",
+      "kind": "adapted",
+      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited.",
+      "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
+    },
+    {
+      "source": "test/pdp-variant-fixture.js",
+      "destination": "src/features/product/fixtures.ts",
+      "sha256": "341242901c2d6d74f1a8349b84fc2f5d05523506d27629a4215a670176c3ec3a",
+      "kind": "adapted",
+      "adaptation": "Provide isolated synthetic legacy variant and supplied-policy fixtures plus existing pure selector projections for stories/tests; no runtime, network or customer data.",
+      "sourceSha256": "b46b1770d481ce5bfe6aa119e735b7004f2b8a96715eb179f9468ccb75479bbd"
+    },
+    {
+      "source": "blocks/product-image-gallery/product-image-gallery.js",
+      "destination": "src/features/product/ProductGallery.stories.tsx",
+      "sha256": "ef6a0cff2fb412812117927a2532502224120b71f06939c38baf7c62e4c9d4a7",
+      "kind": "adapted",
+      "adaptation": "Isolate synthetic single/multiple/missing/broken media and narrow gallery presentation without runtime or external service initialization.",
+      "sourceSha256": "330fe0aaa4210bde8ec01b0a6bc05e0664ae36cde40e228587de18a893d7408c"
+    },
+    {
+      "source": "blocks/product-information/product-information.js",
+      "destination": "src/features/product/ProductInformation.stories.tsx",
+      "sha256": "c41abe4103a6ab222038da065dca49d678565b084c5e70065a0c96f12e8172d4",
+      "kind": "adapted",
+      "adaptation": "Isolate synthetic normal/discounted/loading/unavailable/missing/zero/long information with controlled validated price presentation and no external services.",
+      "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b"
+    },
+    {
+      "source": "blocks/product-actions/product-actions.js",
+      "destination": "src/features/product/ProductActions.stories.tsx",
+      "sha256": "c70aefb06d561b0ccfa97237ed0bea203b8c50a8bb53f2a8f1764a3adc21cc16",
+      "kind": "adapted",
+      "adaptation": "Isolate synthetic available/unavailable/disabled/selected/pending quantity and variant interactions using controlled callbacks and existing pure variant selectors; no application runtime or customer mutation.",
+      "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     }
   ],
   "schemaVersion": 2
