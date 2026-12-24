@@ -1,9 +1,12 @@
-# Cloudflare Pages deployment preparation
+# Cloudflare Pages deployment
 
-Phase 5 remains paused. These preparations authorize a local commit only, not
-remote creation, push, deployment, hosted customer access or changes to either
-original repository. The frontend is a static Vite application; it needs no
-Railway connection, Functions, Worker, database binding or EDS runtime.
+The static storefront is live at **https://techstore-web.pages.dev/**.
+Gate 4H and the pending content improvements received explicit manual acceptance,
+commit/push/publication approval and successful hosted verification on 2026-12-24.
+This approval is release-specific: Phase 5 and customer APIs remain paused;
+future publication or activation requires its own approval. Neither original
+repository may be changed. The frontend needs no Railway connection, Functions,
+Worker, database binding or EDS runtime.
 
 ## Build settings
 
@@ -91,14 +94,14 @@ of authorship. Preserve notices and recheck them when replacing assets or updati
 runtime dependencies. Product/provider imagery is not relicensed by these notices;
 review provider terms for the intended publication.
 
-## Publication checklist (requires separate approval)
+## Publication checklist (initial setup and future approved releases)
 
 1. Review the committed diff and notices. Confirm publication approval separately.
-2. Create an empty GitHub repository for this standalone root only, retaining
-   history, licences and provenance. Do not upload the parent workspace.
+2. For initial setup, create an empty GitHub repository for this standalone root
+   only, retaining history, licences and provenance. Do not upload the parent workspace.
 3. Only after approval, add the chosen remote and push `main`.
-4. Grant the Cloudflare GitHub App access only to that repository and connect it
-   as Pages. A private GitHub repository does not make the Pages site private.
+4. For initial setup, grant the Cloudflare GitHub App access only to that repository
+   and connect it as Pages. A private GitHub repository does not make the Pages site private.
 5. Apply both environment configurations before the first build.
 6. On the deployed HTTPS origin, check both sources, direct PDP refresh,
    back/forward navigation, INR prices, decoded images, local fonts and icons.
@@ -111,10 +114,10 @@ review provider terms for the intended publication.
    to the hosted origin; localhost reviews are not migrated.
 
 Existing bundle-size warnings, external provider availability and Chromium-only
-automated coverage remain limitations. A real Cloudflare/Linux clean install and
-edge smoke are still required after deployment authorization.
+automated coverage remain limitations. Future approved releases must verify the
+Cloudflare build and live edge behavior; local preparation alone is insufficient.
 
-## Local preparation validation
+## Local preparation validation (historical)
 
 Validated on 2026-12-24 without starting a hosting project or modifying either
 original repository:
@@ -140,6 +143,29 @@ client-side not-found rendering, disabled cart/wishlist/Buy Now and served notic
 The host response harness follows Pages' documented routing rules; it is not proof
 of live edge configuration. The full Gate 4G browser/visual suite was not repeated
 for these deployment-only changes; application UI and business logic are unchanged.
+
+## Gate 4H production verification
+
+The approved 73-file release was pushed to `main` as
+[`0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e`](https://github.com/Manaswini-Mahala/techstore-web/commit/0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e).
+Cloudflare's official GitHub check confirms success for that SHA and deployment
+`55afcdcc-3043-4f91-a660-7565ca7f4bc3` at 2026-12-24 11:29:16 UTC.
+Production JS/CSS SHA-256 fingerprints match the validated local build exactly.
+
+GET-only live Chromium verification passed 52 Listing/PDP responsive states
+across both sources/all 13 widths, direct PDP refresh at 375/1280px,
+keyboard/reduced-motion/overlay interactions, history, INR prices, decoded
+product images, four fonts and all 30 shipped SVG icons. Six missing static paths
+returned genuine 404s; notices returned 200 and matched the distribution.
+There were no unexpected requests, page errors, CSP violations or WebSockets.
+The existing protected-route diagnostic remains explicit, and customer/commerce
+operations remain disabled. No reviews or customer mutations were submitted.
+
+The enforced CSP is the built document's meta policy, not an HTTP CSP response
+header. Exact public provider/image allowances are unchanged; no localhost,
+WebSocket, wildcard or backend origin was added. No dashboard/backend setting or
+original repository changed. See the [complete release verification record](MIGRATION.md#release-and-hosted-closure-2026-12-24)
+for scope, deployment evidence and retained limitations.
 
 ## Official references
 

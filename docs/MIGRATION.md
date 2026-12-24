@@ -1,8 +1,9 @@
 # Migration tracker and next-phase proposal
 
 Gate 4H and the pending storefront content improvements received manual visual
-acceptance and commit/push/publication approval on 2026-12-24. Automated validation
-is complete; hosted release verification is pending. Phase 5 stays paused.
+acceptance and commit/push/publication approval on 2026-12-24. Gate 4H is
+**complete and live**: automated validation and hosted release verification passed.
+Phase 5 stays paused.
 The prior roadmap was recorded in the README and approved gate plans; this tracker
 consolidates that sequence without authorizing the next implementation phase.
 
@@ -22,9 +23,9 @@ consolidates that sequence without authorizing the next implementation phase.
 | 4G: integration, regression and EDS visual parity | Closed at `462db17fe4aa54eb1948d86ea105f19105a47301` | Functional fixes, visual/SCSS migration and manual acceptance |
 | Static discovery deployment | Live on Cloudflare Pages | Deployment preparation baseline `8d891206c980736578daaa7e5761bf94511c5a9b`; live smoke passed |
 | Responsive Header and mobile Sort/Filter | **Complete; manually approved and live** | `c1904ef3b9eb72f6db1a73d6739ed0c70460daf5` pushed to `main`; hosted smoke and 26 responsive checks passed |
-| Storefront copy and internal navigation | **Manually approved; publication verification pending** | Approved with Gate 4H; internal catalogue stays directly accessible, with no Phase 5 implementation |
+| Storefront copy and internal navigation | **Complete; manually approved and live** | Released with Gate 4H at `0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e`; internal catalogue stays directly accessible |
 | 4H-B through 4H-D: shared TechStore visual/motion system | **Complete; manually accepted** | Approved departure from strict EDS visual parity; reusable tokens/primitives and storefront integration |
-| 4H-E: regression, evidence and acceptance | **Manually accepted; publication verification pending** | Both sources/all 13 widths, before/after screenshots and interaction recordings; publication explicitly approved |
+| 4H-E: regression, evidence and acceptance | **Complete; manually accepted and live** | `0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e` pushed to `main`; Cloudflare check, asset parity and both-source hosted smoke verified |
 | 5A: authentication and commerce assessment | **Prior read-only assessment retained; Phase 5 paused** | Source routing, isolated integration and EDS presentation decisions remain open; not closed |
 | 5B-5F: authentication, Cart, Saved for Later and Wishlist | **Not started; implementation approval required** | Customer-entry and commerce presentation over existing contracts |
 | Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
@@ -122,8 +123,55 @@ Playwright helper; no application dependency or system setting was changed.
 
 Manual visual acceptance was approved on **2026-12-24**, including the pending
 content improvements. Review, commit, push to `main` and validation of Cloudflare
-publication were explicitly authorized. Hosted verification must be recorded
-before publication closure; customer APIs remain disabled and Phase 5 stays paused.
+publication were explicitly authorized. Hosted verification passed as recorded
+below; customer APIs remain disabled and Phase 5 stays paused.
+
+### Release and hosted closure (2026-12-24)
+
+The approved implementation and pending content improvements were committed as
+[`0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e`](https://github.com/Manaswini-Mahala/techstore-web/commit/0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e)
+and pushed normally to `main`. The reviewed scope contains exactly 73 files:
+54 Gate 4H paths (including eight shared with the prior copy work) and 19
+pre-existing-only paths. An isolated Git index reconstructed the accepted
+baseline/4H patches to verify source bytes before staging. All 269 staged
+provenance blobs passed; dependency manifests, domain/data, public assets,
+customer API configuration and both pinned original repositories were unchanged.
+
+Cloudflare's official GitHub App
+[reported deployment success](https://github.com/Manaswini-Mahala/techstore-web/runs/159404678358)
+for that exact Git SHA at **11:29:16 UTC**. The independently read deployment
+identifier is `55afcdcc-3043-4f91-a660-7565ca7f4bc3`.
+The production alias **https://techstore-web.pages.dev/** serves the exact
+validated `index-DqQjkCHu.js` and `index-DkCAxBPr.css` bytes, verified by SHA-256.
+This release verifies Git/deployment metadata as well as served asset parity;
+earlier publication records retain their narrower historical evidence.
+
+| Read-only hosted Chromium verification | Result |
+| --- | --- |
+| Local and DummyJSON Listing/PDP at all 13 widths | 52 responsive states passed; no horizontal overflow |
+| Direct PDP refresh | Both sources at 375px and 1280px passed |
+| Desktop discovery | Grid/List, overlapping facet popup, compact search, stationary header, alphabetic headings and selection/Escape restoration passed |
+| Mobile discovery/navigation | Equal-width Sort/Filters, fullscreen filters, Tab containment, Escape/focus/scroll restoration and menu lifecycle passed |
+| PDP interactions | Manual keyboard tabs, image-viewer dismissal/focus restoration, reduced-motion suppression and history navigation passed |
+| Pricing and distributed assets | INR ready; product images decoded; all four fonts and 30 shipped SVG icons decoded in both contexts |
+| Disabled operations/protected routes | PDP cart, wishlist and Buy Now disabled; account/checkout/payment unavailable without customer requests |
+| Missing static paths / notices | Six genuine directory/nested 404s; notices returned 200 and matched the distribution |
+| Runtime/network | No unexpected requests, page errors, CSP violations or WebSockets |
+
+The enforced CSP is delivered by the built document's meta tag, not an HTTP CSP
+response header. It retains exact public provider/image origins and no localhost,
+WebSocket, wildcard or customer allowance. The four protected-route console
+messages are the existing `Protected session verification unavailable.`
+fail-closed diagnostic; they are retained and distinguished from unexpected
+errors. The live harness initially misclassified that known message, then passed
+after its exact text and protected-route scope were verified against unchanged
+domain code. No application change or weakened network guard was needed.
+
+Live checks used fresh contexts and real GET-only public provider traffic, with
+no review submissions, customer operations, backend/dashboard configuration or
+original-repository changes. Evidence/scripts remain outside Git. Chromium-only
+coverage, provider availability and existing bundle-size/performance limitations
+remain; publication does not authorize Phase 5 or customer API activation.
 
 ## Gate 4G closure record (historical)
 
@@ -355,7 +403,8 @@ disabled and Phase 5 remains paused pending separate approval.
 
 The separately requested copy refinement followed responsive publication and
 received manual approval with Gate 4H on 2026-12-24. It is included in the
-authorized Gate 4H release; hosted verification is recorded with that gate.
+completed Gate 4H release at `0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e`;
+hosted verification is recorded with that gate.
 
 - Owned navigation exposes Products and My account only, on desktop and in the
   hamburger menu. `/local/`, source-specific PDP URLs and document-source locking

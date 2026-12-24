@@ -42,7 +42,7 @@ scripts remain same-origin. The public static deployment is recorded below;
 hosted customer APIs remain disabled.
 App and Storybook builds currently emit non-blocking large-chunk warnings.
 
-Approved deployment preparations are documented in
+Deployment settings and publication guardrails are documented in
 [Cloudflare Pages deployment](docs/DEPLOYMENT.md), including exact build settings,
 directory-scoped asset errors and publication checks. Static builds reject customer
 API activation in every Vite mode; the local development opt-in is unchanged.
@@ -52,7 +52,7 @@ The separately approved responsive publication is recorded below.
 
 ## Cloudflare Pages deployment
 
-The user confirmed successful deployment at
+The user confirmed the initial successful deployment at
 **https://techstore-web.pages.dev/** on **2026-12-24**. The local deployment
 preparation baseline is `8d891206c980736578daaa7e5761bf94511c5a9b`.
 The initial hosted smoke confirmed that the index matched the prepared production build byte-for-byte; the
@@ -76,9 +76,12 @@ Authentication and commerce implementation remains unstarted pending approval.
 
 ## Gate 4H: TechStore visual and interaction foundation
 
-Gates 4H-B through 4H-E passed automated validation and received **manual visual
-acceptance on 2026-12-24**. Commit/push and Cloudflare publication were separately
-approved; hosted release verification is pending. The approved TechStore
+Gates 4H-B through 4H-E are **complete, manually accepted and live** as of
+**2026-12-24**. The approved release, including the pending content improvements,
+was committed as [`0bd689c`](https://github.com/Manaswini-Mahala/techstore-web/commit/0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e)
+and pushed to `main`. Cloudflare's GitHub check confirms that commit deployed
+successfully; the production JavaScript/CSS match the validated build exactly.
+The approved TechStore
 design language intentionally evolves beyond strict EDS visual parity while
 retaining the purple brand and all existing domain/accessibility contracts.
 This publication approval does not authorize Phase 5 or customer APIs.
@@ -114,6 +117,13 @@ The 27-file pre-existing working-tree diff was retained separately from the
 Gate 4H-only patch; no original repository or domain/data source was changed.
 Production JS is 636.12 kB (193.24 kB gzip), CSS 62.98 kB (10.99 kB gzip).
 Existing large-chunk warnings remain unsuppressed.
+
+Read-only hosted Chromium checks passed 52 Listing/PDP responsive states across
+both catalogues and all 13 widths, with direct PDP refresh at 375/1280px,
+keyboard/reduced-motion interactions, decoded fonts/icons and real static 404s.
+No unexpected requests, page errors, CSP violations or WebSockets occurred.
+Protected-route diagnostics remain explicit and commerce stays disabled.
+See the [release and hosted closure record](docs/MIGRATION.md#release-and-hosted-closure-2026-12-24).
 
 Future phases must inherit the mandatory interaction standards and usage limits
 in [AGENTS.md](AGENTS.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.md), rather than
