@@ -1,11 +1,8 @@
 import { Button } from '../../components/Button/Button'
 import { PRODUCT_SORT_OPTIONS } from '../../domain/constants/product-constants.js'
 import type { SortOrder } from '../../domain/models/product-discovery'
+import { isSortOrder } from './presentation'
 import styles from './Discovery.module.scss'
-
-function isSortOrder(value: string): value is SortOrder {
-  return PRODUCT_SORT_OPTIONS.some(([option]) => option === value)
-}
 
 export interface DiscoveryToolbarProps {
   readonly count: number

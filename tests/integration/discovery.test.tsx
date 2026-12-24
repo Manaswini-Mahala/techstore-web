@@ -34,6 +34,24 @@ function fixture(count = 17) {
 }
 
 describe('discovery runtime composition', () => {
+  it('derives mobile filter counts from the same applied chips, including zero USD, without extra requests', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    const f = fixture()
+    const filter = screen.getByRole('button', { name: 'Filters' })
+    expect(filter).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Sort' })).toBeDisabled()
+    await act(() => f.runtime.start())
+    act(() => f.runtime.state.applyFilters({ minPrice: 0, selectedBrands: ['Alpha'], searchQuery: 'Blue' }))
+    expect(filter).toBeEnabled()
+    expect(filter).toHaveAccessibleDescription('3 active filters')
+    expect(screen.queryByRole('combobox', { name: 'Sort products' })).not.toBeInTheDocument()
+    act(() => f.runtime.state.clearFilters())
+    expect(filter).toHaveAccessibleDescription('0 active filters')
+    expect(f.catalogue.loadProducts).toHaveBeenCalledTimes(1)
+    expect(f.loadRates).toHaveBeenCalledTimes(1)
+    expect(f.unexpectedFetch).not.toHaveBeenCalled()
+  })
+
   it('uses shared catalogue/pricing, defaults to six price-ascending products, paginates and resets on sort/filter', async () => {
     const f = fixture()
     const renderUnsafeFormatter = vi.spyOn(f.runtime.pricing, 'formatPrice').mockImplementation(() => {

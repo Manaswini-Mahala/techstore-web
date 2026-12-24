@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Button } from '../../components/Button/Button'
 import type { ProductFilters } from '../../domain/models/product-discovery'
+import { appliedFilterChips } from './presentation'
 import styles from './SearchFilters.module.scss'
 
 export interface FilterSummaryProps {
@@ -16,25 +17,7 @@ export function FilterSummary({ filters, onRemove, onClear, disabled, externalCl
   const list = useRef<HTMLUListElement>(null)
   const clear = useRef<HTMLButtonElement>(null)
   const removedFocusIndex = useRef<number | null>(null)
-  const chips: { key: string; label: string; changes: Partial<ProductFilters> }[] = []
-  if (filters.searchQuery) chips.push({ key: 'search', label: `Search: ${filters.searchQuery}`, changes: { searchQuery: '' } })
-  for (const [field, label] of [
-    ['selectedCategories', 'Category'], ['selectedBrands', 'Brand'], ['selectedAvailability', 'Availability'],
-  ] as const) {
-    for (const value of filters[field]) {
-      const text = field === 'selectedAvailability' ? (value === 'in-stock' ? 'In stock' : 'Out of stock') : value
-      chips.push({
-        key: `${field}:${value}`, label: `${label}: ${text}`,
-        changes: { [field]: filters[field].filter((selected) => selected !== value) },
-      })
-    }
-  }
-  for (const field of ['minPrice', 'maxPrice'] as const) {
-    if (filters[field] !== null) chips.push({
-      key: field, label: `${field === 'minPrice' ? 'Minimum' : 'Maximum'} (USD): ${filters[field]}`,
-      changes: { [field]: null },
-    })
-  }
+  const chips = appliedFilterChips(filters)
   useLayoutEffect(() => {
     const index = removedFocusIndex.current
     if (index === null) return

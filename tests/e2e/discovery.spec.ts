@@ -213,7 +213,10 @@ test('mobile progressive fallback appends eight and resets on sort with two-colu
     await expect(products.getByRole('article')).toHaveCount(count)
   }
   await expect(page.getByText('You have reached the end of the products.')).toBeVisible()
-  await page.getByRole('combobox', { name: 'Sort products' }).selectOption('name-desc')
+  await page.getByRole('button', { name: 'Sort', exact: true }).click()
+  const sort = page.getByRole('dialog', { name: 'Sort products', exact: true })
+  await sort.getByRole('radio', { name: 'Name: Z to A', exact: true }).check()
+  await sort.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(products.getByRole('article')).toHaveCount(8)
   await page.getByRole('button', { name: 'List', exact: true }).click()
   await expect(products).toHaveAttribute('data-layout', 'list')
@@ -360,6 +363,31 @@ test('discovery filter and pagination stories stay isolated without runtime prov
     await page.goto(`http://127.0.0.1:6006/iframe.html?id=${story}&viewMode=story`)
     await page.waitForFunction((id) => document.documentElement.dataset.storybookPrepared === id, story)
     await expect(page.getByRole('button', { name: control, exact: true })).toBeVisible()
+  }
+})
+
+test('mobile action stories retain controlled sorting, filter intents and disabled states', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 })
+  for (const story of ['interactive', 'active-filters', 'with-comparison', 'loading']) {
+    const id = `features-discoverymobileactions--${story}`
+    await page.goto(`http://127.0.0.1:6006/iframe.html?id=${id}&viewMode=story`)
+    await page.waitForFunction(storyId => document.documentElement.dataset.storybookPrepared === storyId, id)
+    const sort = page.getByRole('button', { name: 'Sort', exact: true })
+    const filter = page.getByRole('button', { name: 'Filters', exact: true })
+    if (story === 'loading') {
+      await expect(sort).toBeDisabled()
+      await expect(filter).toBeDisabled()
+      continue
+    }
+    await sort.click()
+    const sheet = page.getByRole('dialog', { name: 'Sort products', exact: true })
+    await sheet.getByRole('radio', { name: 'Highest rated', exact: true }).check()
+    await sheet.getByRole('button', { name: 'Done', exact: true }).click()
+    await expect(sort).toBeFocused()
+    await expect(sort).toHaveAccessibleDescription('Sort by Highest rated')
+    await filter.click()
+    await expect(page.getByRole('status')).toHaveText('Filter intent received')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
 })
 

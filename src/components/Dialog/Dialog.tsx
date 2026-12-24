@@ -4,6 +4,7 @@ import { Button } from '../Button/Button'
 import styles from './Dialog.module.scss'
 
 export interface DialogProps {
+  readonly id?: string
   readonly open: boolean
   readonly title: string
   readonly description?: string
@@ -23,7 +24,7 @@ function canFocus(element: Element | null): element is HTMLElement {
     && !element.closest('[hidden], [inert]') && element.getClientRects().length > 0
 }
 
-export function Dialog({ open, title, description, size = 'regular', footer, headerStatus, initialFocusRef, onClose, children }: DialogProps) {
+export function Dialog({ id, open, title, description, size = 'regular', footer, headerStatus, initialFocusRef, onClose, children }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -113,6 +114,7 @@ export function Dialog({ open, title, description, size = 'regular', footer, hea
 
   return (
     <dialog
+      id={id}
       ref={dialogRef}
       className={styles.dialog}
       data-size={size}

@@ -9,13 +9,14 @@ import { commerceFailureMessage, commerceMessages, commerceNotice } from '../../
 import type { ProductFilters } from '../../domain/models/product-discovery'
 import type { Product } from '../../domain/models/product'
 import type { CommerceInteractionResult } from '../../domain/models/commerce'
-import { DiscoverySort, DiscoveryToolbar } from './DiscoveryToolbar'
+import { DiscoveryToolbar } from './DiscoveryToolbar'
+import { DiscoveryMobileActions } from './DiscoveryMobileActions'
 import { ProductResults } from './ProductResults'
 import { SearchFilters } from './SearchFilters'
 import { Pagination } from './Pagination'
 import { ProductComparison } from '../comparison/ProductComparison'
 import { prepareProductPrice } from '../../components/ProductPrice/presentation'
-import { catalogueFacets, discoveryPresentation, resultCriteria } from './presentation'
+import { appliedFilterChips, catalogueFacets, discoveryPresentation, resultCriteria } from './presentation'
 import styles from './Discovery.module.scss'
 
 interface ResultWindow {
@@ -32,7 +33,7 @@ export function DiscoveryPage() {
   const prices = usePricingState()
   const [desktop, setDesktop] = useState(() => window.matchMedia(discoveryDesktopMedia).matches)
   const [layout, setLayout] = useState<'grid' | 'list'>('grid')
-  const [overlay, setOverlay] = useState<'filters' | 'comparison' | null>(null)
+  const [overlay, setOverlay] = useState<'sort' | 'filters' | 'comparison' | null>(null)
   const [feedback, setFeedback] = useState('')
   const criteria = resultCriteria(app)
   const [windowState, setWindowState] = useState<ResultWindow>({
@@ -104,7 +105,7 @@ export function DiscoveryPage() {
   }
   const copy = runtime.configuration.pages.discovery[runtime.configuration.catalogue.source]
   return (
-    <section className={styles.discovery} aria-labelledby="discovery-heading">
+    <section className={styles.discovery} data-comparing={app.comparisonIds.length > 0} aria-labelledby="discovery-heading">
       <header className={styles.intro}>
         <h1 id="discovery-heading" ref={resultsHeading} tabIndex={-1}>{copy.heading}</h1>
         <p>{copy.description}</p>
@@ -155,15 +156,14 @@ export function DiscoveryPage() {
         open={overlay === 'comparison'} onClose={() => setOverlay((current) => current === 'comparison' ? null : current)} fallbackFocusRef={resultsHeading}
         onRemove={(id) => { runtime.state.setComparisonSelected(id, false) }} onClear={runtime.state.clearComparison} />
       {!desktop && (
-        <div className={styles.mobileActions}>
-          {app.comparisonIds.length > 0 && (
+        <DiscoveryMobileActions sort={app.sort} ready={app.status === 'ready'} onSort={runtime.state.setSort}
+          filterCount={appliedFilterChips(app).length} sortOpen={overlay === 'sort'} filtersOpen={overlay === 'filters'}
+          onOpenSort={() => setOverlay('sort')} onCloseSort={() => setOverlay((current) => current === 'sort' ? null : current)}
+          onOpenFilters={() => setOverlay('filters')} comparisonAction={app.comparisonIds.length > 0 ? (
             <Button className={styles.compareAction} aria-haspopup="dialog" aria-expanded={overlay === 'comparison'}
               aria-label={`Expand product comparison, ${app.comparisonIds.length} of ${app.comparisonLimit} selected`}
               onClick={() => setOverlay('comparison')}>Compare ({app.comparisonIds.length}/{app.comparisonLimit})<span className={styles.chevron} aria-hidden="true" /></Button>
-          )}
-          <DiscoverySort sort={app.sort} ready={app.status === 'ready'} onSort={runtime.state.setSort} />
-          <Button variant="outline" aria-haspopup="dialog" disabled={app.status !== 'ready'} onClick={() => setOverlay('filters')}>Filters</Button>
-        </div>
+          ) : undefined} />
       )}
     </section>
   )

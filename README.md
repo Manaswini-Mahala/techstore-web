@@ -38,7 +38,8 @@ providers either and has its own same-origin connection policy.
 
 Production hosting must serve `index.html` for SPA routes while preserving real
 static-file errors. Development permits Vite's inline refresh preamble; production
-scripts remain same-origin. Deployment is not configured or authorized here.
+scripts remain same-origin. The public static deployment is recorded below;
+hosted customer APIs remain disabled.
 App and Storybook builds currently emit non-blocking large-chunk warnings.
 
 Approved deployment preparations are documented in
@@ -46,7 +47,32 @@ Approved deployment preparations are documented in
 directory-scoped asset errors and publication checks. Static builds reject customer
 API activation in every Vite mode; the local development opt-in is unchanged.
 Font, icon and runtime dependency notices ship at `/THIRD-PARTY-NOTICES.txt`.
-Remote creation, push and deployment still require separate approval.
+No remote creation, push or deployment was performed during the deployment smoke
+test or Gate 5A assessment.
+
+## Cloudflare Pages deployment
+
+The user confirmed successful deployment at
+**https://techstore-web.pages.dev/** on **2026-12-24**. The local deployment
+preparation baseline is `8d891206c980736578daaa7e5761bf94511c5a9b`.
+The initial hosted smoke confirmed that the index matched the prepared production build byte-for-byte; the
+Cloudflare deployment ID and deployed Git SHA were not independently queried.
+
+Read-only live Chromium smoke tests passed for Local and DummyJSON at 375px and
+1280px: four journeys covering 16 page checkpoints plus back/forward navigation.
+Listing-to-PDP links, direct PDP entry, refresh, consistent INR prices, live
+currency responses, decoded product images and local fonts passed. Cart,
+Wishlist and Buy Now remained disabled. There were no page errors, CSP
+violations, WebSockets or customer API requests. Three missing-asset requests
+returned real Cloudflare 404s; third-party notices returned 200.
+
+The prior Gate 5A assessment is retained for planning; Phase 5 implementation
+remains paused. An archived, isolated backend
+passed 65 existing synthetic auth/reset/commerce contract tests with temporary
+SQLite, loopback-only traffic and no hosted customer access. These HTTP tests do
+not establish browser cookie compatibility. See the [Gate 5A findings and approval
+decisions](docs/MIGRATION.md#gate-5a-assessment-and-approval-decisions).
+Authentication and commerce implementation remains unstarted pending approval.
 
 ## Gate 4G closure
 
@@ -85,7 +111,8 @@ See the [migration tracker and proposed next phase](docs/MIGRATION.md) and
 [architecture and mandatory acceptance rules](docs/ARCHITECTURE.md).
 EDS parity, SCSS Modules, accessibility, regression testing and explicit manual
 visual acceptance are mandatory for future gates. Phase 5 is planning-only until
-separately approved; no hosted activation, push or deployment is authorized.
+implementation is separately approved; the completed static deployment does not
+authorize hosted customer APIs, further push/deployment or payment submission.
 
 ## Architecture
 
@@ -105,6 +132,16 @@ only layout tracks. Runtime diagnostics are excluded from storefront routes and
 are available as the isolated `Development/RuntimeStatus` Storybook story, which
 never starts runtime providers. The CSP permits product images only from self,
 data URLs and the exact trusted `https://cdn.dummyjson.com` origin.
+
+The responsive follow-up uses an EDS-referenced `StoreHeader`, with desktop
+navigation from 900px and an accessible native-dialog hamburger menu below it.
+Below the unchanged 1065px discovery breakpoint, equal-width Sort/Filter icon
+actions open the shared sort sheet/existing filter dialog. Comparison stacks
+above the fixed safe-area-aware bar; desktop sorting/filtering remains unchanged.
+The [follow-up validation record](docs/MIGRATION.md#responsive-presentation-follow-up)
+documents 780 native, 137 React and 160 browser passes, plus screenshot evidence.
+Manual visual acceptance was approved on 2026-12-24. Publication is authorized;
+the tracker records the subsequent hosted verification. Phase 5 remains paused.
 
 ```text
 src/

@@ -1600,8 +1600,8 @@
       "destination": "src/components/Dialog/Dialog.tsx",
       "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
       "kind": "adapted",
-      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "e882028a764b0b94181d5866ac65242b687db13bc129663ea78e71e315d47578",
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior. An optional id associates the responsive header trigger with its dialog; lifecycle behavior is unchanged.",
+      "sha256": "c2ed91f2ef206d74a2a16f8ff3bafb083f0ab2d6753722c8090128582da43b2f",
       "additionalSources": [
         {
           "source": "blocks/product-comparison/product-comparison.js",
@@ -1622,16 +1622,16 @@
       "destination": "src/features/discovery/DiscoveryPage.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "be5eeda2543a89c1108da47472c78b321d0f8735c8d87a433dbc0865c962791b"
+      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. The approved mobile sort sheet joins the same exclusive overlay owner and unchanged sort command; shared applied chips supply filter counts.",
+      "sha256": "cefdc14659c4e183c81d47ee95864d0c8b1f899a59f4fbb38a975a59e7fcb7b0"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/DiscoveryToolbar.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants; share the sort control between desktop toolbar and mobile actions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "ba3fc4d7d7fb6b16036199a4a70400057dbccbb62e0baaa955fbf8d18d4b4928"
+      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants and shared sort validation; retain the desktop select while the approved mobile presentation uses a controlled selection sheet. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "sha256": "da2cb6725d883e3f8d5927fece1f2e625c0118aaa25765f6c0587d8c9ff02837"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -1662,8 +1662,8 @@
       "destination": "src/features/discovery/FilterSummary.tsx",
       "sourceSha256": "e6a7663e6c5b104405f9884872071e7fd3a4c94315ab4bb69fabbd36a7213821",
       "kind": "adapted",
-      "adaptation": "React-controlled chips replace imperative button maps. Project the same discovery criteria into removable labels and Clear All, retaining next-chip/clear focus restoration and native button accessibility. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "6796929ae0059f1b666d19d49b94ba2fec94705161b7d2cede15f71982643740"
+      "adaptation": "React-controlled chips replace imperative button maps. Share the unchanged applied-criteria projection with the mobile filter count, retaining removable labels, Clear All, next-chip/clear focus restoration and native button accessibility.",
+      "sha256": "0a44375395d31eaa3287dd2f1e2cfa456e45dc3dcb373aa9b64186b2b2c53cbc"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -1678,16 +1678,16 @@
       "destination": "src/features/discovery/presentation.ts",
       "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
       "kind": "adapted",
-      "adaptation": "Extract full-catalogue facet counting, alphabetic initials and prefix matching as pure TypeScript projections. Also project criteria identity from blocks/product-listing/product-listing.js. Gate 4D moves the unchanged validated-price projection into the shared ProductPrice presentation module.",
-      "sha256": "02e190cfe6e70200b245a08e79a2ee07222406593f1e56257d31ca25ee7fe47f"
+      "adaptation": "Extract full-catalogue facet counting, alphabetic initials and prefix matching as pure TypeScript projections. Also project criteria identity from blocks/product-listing/product-listing.js. Gate 4D moves the unchanged validated-price projection into the shared ProductPrice presentation module. Share existing applied-chip projection and sort-option validation between desktop and mobile presentation without duplicating domain state or filter policy.",
+      "sha256": "1a28a5f1f29101fb770081112001c2d97249e8814ec56a991fffac75071c758d"
     },
     {
       "source": "blocks/product-listing/product-listing.css",
       "destination": "src/features/discovery/Discovery.module.scss",
       "sourceSha256": "0054ec5a045c263b179caf6e02065abbaff8a9c03c7b22c8750421539d8f0765",
       "kind": "adapted",
-      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split, mobile single/two-column behavior and sticky actions. Card internals are exclusively styled by Gate 4B. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "8ac127800ee970393f079476fefa6471291a0168ad32af870859046ac36074fb",
+      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split and mobile single/two-column behavior. Approved responsive correction restores two equal icon actions in a fixed safe-area-aware bottom bar, with comparison stacked above and matching reserved content space. Card internals are exclusively styled by Gate 4B; preserve domain policies, accessibility and existing regression assertions.",
+      "sha256": "058637769067970ce3d5c8a971b629f9d94eac91fa582ef59d04e51574579970",
       "additionalSources": [
         {
           "source": "blocks/advanced-search-filter/advanced-search-filter.css",
@@ -1708,8 +1708,8 @@
       "destination": "src/components/Dialog/Dialog.module.scss",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Regular and full-screen sizes and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "ea3a59b42978575e4b0e4e8e90224862e2eb019e2925d7748f3c257efb516a3e",
+      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Sheet footers also reserve device safe-area padding for the mobile sort sheet. Regular/full-screen sizing and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants.",
+      "sha256": "4c48eb51cf632fe01e70f8172ae30022c81098986913da2946edc953728a414d",
       "additionalSources": [
         {
           "source": "blocks/product-image-gallery/product-image-gallery.css",
@@ -1775,7 +1775,7 @@
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
       "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "f408eed3ae90799d9b74c7ad0c5d962d13d1e810b3d18b11f18c72639a5c418b"
+      "sha256": "089d87b70d86d9f3309902e32b9bb4821dd6888f3a1b8b9b24cc3e69f5542921"
     },
     {
       "source": "scripts/controllers/product-detail-context.js",
@@ -2035,10 +2035,34 @@
     {
       "source": "styles/styles.css",
       "destination": "src/app/layouts/AppLayout.module.scss",
-      "sha256": "54a2324d1575456eec90966e1b021d754b85e46cd00d81810448965458724e5a",
+      "sha256": "c35803675a5da4988a18147be82504b249fb14ba095ce79683c21081bbd3db45",
       "kind": "adapted",
       "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
-      "adaptation": "Use pinned global content/PDP container and responsive gutter conventions in the standalone layout without EDS global selectors. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Use pinned global content/PDP container and responsive gutter conventions in the standalone layout without EDS global selectors. Header styles now belong exclusively to StoreHeader; retain skip-link visibility above its sticky mobile header. Preserve domain policies, accessibility and existing regression assertions."
+    },
+    {
+      "source": "blocks/header/header.js",
+      "destination": "src/components/StoreHeader/StoreHeader.tsx",
+      "sourceSha256": "43176fe7e77722374ba97f3577e8fdd08fa20673b0730c8a2cca6e8e6b1353f8",
+      "kind": "adapted",
+      "adaptation": "Replace EDS decoration/authored navigation with existing owned links and source-aware React navigation. Reuse native Dialog for accessible mobile disclosure, focus trapping, Escape, route/resize cleanup and scroll restoration; retain the desktop 900px transition without adding customer or account workflows.",
+      "sha256": "9618d6d489ed0222f3ee18bee2cc2d9738cdd9488bb599e7889b55caf8ffcff5"
+    },
+    {
+      "source": "blocks/header/header.css",
+      "destination": "src/components/StoreHeader/StoreHeader.module.scss",
+      "sourceSha256": "bd55c50b84dda9cda717b0f15736f648bfffd2eb17ce0f95fc609aa1d7169ea9",
+      "kind": "adapted",
+      "adaptation": "Scope EDS header alignment, typography, gutters, hamburger and purple navigation states to a standalone Sass Module. Use sticky mobile positioning without an EDS spacer and the shared native fullscreen dialog; preserve owned navigation routes and the 900px desktop transition.",
+      "sha256": "a0ffd8500de27db598f72b0a29f7e29d9e41fbc2fbb0dfb9244682c4afe2b439"
+    },
+    {
+      "source": "blocks/product-listing/product-listing.js",
+      "destination": "src/features/discovery/DiscoveryMobileActions.tsx",
+      "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
+      "kind": "adapted",
+      "adaptation": "Use controlled equal-width Sort/Filter actions and the shared Dialog selection sheet instead of an inline mobile select. Consume existing sort constants/commands and parent overlay ownership; derive filter counts from shared applied chips and retain comparison stacking, keyboard navigation and focus restoration.",
+      "sha256": "276c15ef56f19a36c807f363374c871aa9bf9513f565862cbb8f7b60a52f1809"
     }
   ],
   "schemaVersion": 2

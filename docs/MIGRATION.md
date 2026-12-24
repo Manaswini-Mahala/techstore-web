@@ -1,6 +1,7 @@
 # Migration tracker and next-phase proposal
 
-Updated 2026-12-24 after explicit manual visual acceptance of Gate 4G.
+Updated 2026-12-24 after manual visual acceptance and publication approval for
+the responsive Header and mobile Sort/Filter correction. Phase 5 remains paused.
 The prior roadmap was recorded in the README and approved gate plans; this tracker
 consolidates that sequence without authorizing the next implementation phase.
 
@@ -17,12 +18,15 @@ consolidates that sequence without authorizing the next implementation phase.
 | 4D: comparison | Complete | Ordered three-product selection and semantic comparison |
 | 4E: PDP foundation | Complete | Gallery, information, actions and shared variant context |
 | 4F: complete PDP | Closed at `9c358c268f5af17327c7c65685cff8cfa991575c` | Tabs, local reviews, related products and centralized enrichment |
-| 4G: integration, regression and EDS visual parity | Closed by this commit after manual acceptance | Functional fixes, visual/SCSS migration and manual acceptance |
-| Proposed Phase 5: authentication, Cart, Saved for Later and Wishlist | **Planning only; approval required** | Customer-entry and commerce presentation over existing contracts |
+| 4G: integration, regression and EDS visual parity | Closed at `462db17fe4aa54eb1948d86ea105f19105a47301` | Functional fixes, visual/SCSS migration and manual acceptance |
+| Static discovery deployment | Live on Cloudflare Pages | Deployment preparation baseline `8d891206c980736578daaa7e5761bf94511c5a9b`; live smoke passed |
+| Responsive Header and mobile Sort/Filter | **Manual visual acceptance approved; publication authorized** | Approved presentation-only release; hosted verification pending |
+| 5A: authentication and commerce assessment | **Prior read-only assessment retained; Phase 5 paused** | Source routing, isolated integration and EDS presentation decisions remain open; not closed |
+| 5B-5F: authentication, Cart, Saved for Later and Wishlist | **Not started; implementation approval required** | Customer-entry and commerce presentation over existing contracts |
 | Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
 | Later: profile, saved addresses, orders/Buy Again, returns/refunds | Deferred | Existing backend/domain contracts plus separately approved feature UI |
 | Later: AI recommendation and remaining shell/content parity | Deferred | Reuse only actual upstream behavior; do not label placeholders as complete |
-| Hosted compatibility / activation | Separate approval | Exact origins, cookies, reset destinations, trusted configuration and both storefronts |
+| Hosted customer API compatibility / activation | Separate approval | Exact origins, cookies, reset destinations, trusted configuration and both storefronts |
 
 The remaining-work ordering is retained: authentication/cart precede checkout and
 payment recovery assembly. The numbered Phase 5 gates below are a proposal, not
@@ -99,8 +103,9 @@ rules, source hashes or validation assertions.
 
 - Original frontend: `7d28ce0da1da3f8dc92ff6d4891d452414bc510f`.
   Original backend: `6ed4836a476140473c19622fe065da50dd8f29cd`.
-  Both are unchanged and clean. Standalone has no configured remotes; no push or
-  deployment is included.
+  Both are unchanged and clean. At Gate 4G closure, standalone had no configured
+  remotes and no push/deployment was included. The subsequent user-confirmed
+  static deployment is recorded below.
 - Customer APIs default off. Buy Now, unsupported modern-SKU purchases and payment
   submission remain disabled. Cart/Wishlist/Checkout/Payment/account routes are
   not completed feature screens.
@@ -115,6 +120,178 @@ rules, source hashes or validation assertions.
 - Browser automation is Chromium-based with synthetic public-provider responses.
   It does not establish Safari/Firefox, real-customer or payment compatibility.
   Manual visual acceptance of this gate is now complete.
+
+## Cloudflare Pages deployment milestone
+
+The user confirmed successful deployment of the public discovery application at
+**https://techstore-web.pages.dev/** on **2026-12-24**. Local deployment preparations
+were committed as `8d891206c980736578daaa7e5761bf94511c5a9b`.
+The initial hosted smoke found the index byte-identical to the prepared production index. This checks
+served build content, not an independently queried Cloudflare deployment ID/Git SHA.
+Settings and licence notices remain documented in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+| Read-only live validation | Result |
+| --- | --- |
+| Local and DummyJSON at 375px and 1280px | Four Chromium journeys passed; 16 page checkpoints plus back/forward navigation |
+| Listing, source-aware PDP links, direct entry and refresh | Passed for both sources; additional direct products P001 / 81 |
+| INR and live public providers | Listing/PDP/refresh prices consistent; real currency responses and decoded product images |
+| Local fonts and responsive containment | Loaded; no horizontal overflow in tested viewports |
+| Disabled commerce and customer APIs | Cart/Wishlist/Buy Now disabled; zero customer API requests |
+| Production security/network behavior | No page errors, CSP violations, WebSockets or unexpected requests |
+| Missing static assets | Three actual Cloudflare 404s under assets, fonts and nested icons |
+| Third-party notices | Hosted response 200 with Apache licence terms |
+
+Fresh browser contexts and a GET-only public-origin allowlist prevented customer
+mutations. No customer data, Railway endpoints, remote configuration or deployment
+operations were accessed. Hosted smoke uses real public providers, unlike the
+synthetic full-suite baseline. It is not a replacement for full regression or
+cross-browser/manual acceptance.
+
+Deployment preparations previously passed 780 native and 136 React/integration
+tests (the 125 Gate 4G cases plus 11 deployment cases), lint, types and both builds.
+That is historical implementation validation, not a new full-suite run for these
+documentation changes.
+
+## Responsive presentation follow-up
+
+The Header/mobile Sort and Filter correction received **manual visual acceptance
+and authorization to commit/push on 2026-12-24**. It is a presentation-only release,
+not Phase 5 implementation or a new feature gate. Hosted verification follows
+publication and is recorded separately below.
+
+- `StoreHeader` owns EDS-referenced desktop alignment, typography/gutters and
+  purple hover/active/focus states. The 900px hamburger transition uses the
+  existing native fullscreen Dialog for focus trapping, Escape, scrolling and
+  route/resize cleanup. Sticky mobile positioning avoids an EDS spacer. Existing
+  routes, active links and cross-source document reload behavior are preserved.
+- `DiscoveryMobileActions` provides two exactly equal Sort/Filter controls with
+  themed icons and a subtle separator. Its radio sheet uses the existing sort
+  constants and command; the existing Filter dialog is unchanged. Applied-chip
+  projection is shared for filter counts, including explicit zero USD bounds.
+  The page retains one overlay owner and unchanged desktop behavior at 1065px.
+- Component-scoped bar dimensions reserve matching content space, including
+  safe-area padding and the existing comparison action stacked above it.
+  Two missing Sort/Filter SVG glyphs use the established icon format/mask helper;
+  existing laptop, close, arrow and hamburger conventions are reused.
+- No domain service/state, catalogue data, commerce capability, API flag, CSP,
+  dependency or original repository was changed.
+
+| Complete validation of the local implementation | Result |
+| --- | --- |
+| Native domain suite | 780 passed |
+| React/integration suite | 137 passed, 21 files |
+| Final serial Playwright suite | 160 passed |
+| ESLint / TypeScript | Passed |
+| Production / Storybook builds | Passed; 110 stories |
+| Provenance | 267 snapshots: 135 unchanged / 132 adapted; 278 pinned references |
+
+Both catalogues passed the 26 established viewport journeys at 320, 360, 375,
+600, 768, 900, 1024, 1064, 1065, 1100, 1280, 1440 and 1600px. Additional coverage
+checks menu keyboard/focus/route/resize behavior, source changes, controlled sort
+selection, retained filters/comparison, zero USD bounds, safe-area simulation,
+disabled actions and isolated responsive stories. Existing meaningful assertions
+and timeout limits remain. The existing viewer focus-return test now explicitly
+waits for the image-dependent return control to be enabled, rather than treating
+an updated image URL as load completion; Gallery implementation is unchanged.
+
+The original dev process had stale optimized dependencies (504 responses).
+It was restarted with explicit permission and customer APIs forced off. Browser
+validation reused that verified server with fresh managed preview/Storybook
+servers. The replacement dev server remains available for manual review.
+
+The supplied offline gallery contains 42 screenshots: eight actual-catalogue
+captures from the local application, 26 deterministic synthetic viewport captures
+and eight synthetic interaction states. Actual-catalogue captures include 464px
+to match the supplied issue screenshot. The 32px safe-area case is simulated;
+physical devices and Safari/Firefox remain unverified. Screenshots are review
+artifacts outside Git, not application assets.
+
+Production JS is 629.99 kB (191.62 kB gzip), CSS 55.34 kB (9.64 kB gzip).
+Existing large-chunk warnings remain unsuppressed. The approved release includes
+presentation, regression coverage, provenance and documentation only. No unfinished
+Phase 5 implementation is included; both original repositories remain unchanged.
+
+## Gate 5A assessment and approval decisions
+
+The prior read-only Gate 5A assessment is retained for future approval. Phase 5 is
+paused. Authentication/Cart/Wishlist React screens remain placeholders; reusable
+domain contracts already exist. No implementation, API activation or gate closure
+is implied by this assessment or the responsive presentation release.
+
+### Confirmed reuse and presentation boundaries
+
+| Area | Inspected implementation and finding | Next implementation boundary |
+| --- | --- | --- |
+| Authentication | `src/domain/config/auth-forms.js`, `forms/auth-validation.js`, auth controller/service/state and reset bootstrap already provide validated forms, generic acknowledgments, session confirmation and uncertain-outcome handling | React controlled fields/status/focus only; replace upstream DOM rendering, not the auth state machine |
+| Runtime and access | `src/app/runtime/create-runtime.ts`, RouterRuntime and existing external-store hooks own startup, session lifecycle, cancellation and immutable subscriptions | Reuse a single runtime; do not add component-level session fetches, auth stores or competing lifecycle listeners |
+| Commerce | Existing commerce controller/service/lifecycle, cart/commerce selectors, persistence, coordination/recovery and `utils/commerce-interaction.js` cover owner/source epochs, revisions and mutation recovery | Render selectors and invoke commands; keep totals, stock, eligibility, merge and retry policy out of React |
+| Wishlist | Upstream `scripts/selectors/wishlist-selectors.js`, `config/wishlist.js` and `utils/wishlist-sharing.js` are still missing locally | Import this bounded three-module closure with provenance/tests; reuse ProductCard and existing commerce capabilities |
+| EDS presentation | Authentication block/view, Shopping Cart, Order Summary, Checkout Progress, Wishlist, Header, account navigation and access-status references inspected | Port their markup/interaction and responsive conventions to component-owned SCSS Modules, existing tokens/icons and synthetic stories |
+
+Authentication uses the original 900px two-column transition, bounded form card,
+48px controls and accessible validation/password/status behavior. Shopping Cart
+has distinct below-600, 600-899 and 900px-up layouts; Wishlist changes at 600/1100px;
+account navigation collapses below 900px. These are reference requirements, not
+completed React parity. Matched synthetic auth/cart/wishlist EDS screenshots still
+need capture before their respective implementation gates. The authentication
+fixture's explicitly static test header is not a production Header baseline.
+
+### Isolated backend evidence and limitations
+
+Four existing pinned-backend test files passed **65 tests, zero failures/skips**:
+`auth-http.test.mjs`, `password-reset.test.mjs`, `customer-commerce.test.mjs` and
+`customer-commerce-http.test.mjs`. They ran from archived source snapshots with
+synthetic customers, temporary SQLite, ephemeral loopback ports and blocked
+outbound HTTP/fetch. Existing installed dependencies were reused read-only.
+Neither original checkout, private database nor environment file was modified.
+
+Coverage includes auth/session/CSRF/origin handling, registration/reset,
+owner/source isolation, Cart/Wishlist/Saved operations, merge, revisions,
+idempotency/recovery and SQLite concurrency. HTTP test cookie jars do **not**
+establish Secure/SameSite/Partitioned browser behavior. Exact-origin local browser
+integration remains an exit requirement for 5C, not a claimed result.
+
+The original backend still imports pinned EDS frontend modules/data and fetches
+`index.plain.html` for trusted currency configuration. The React static host does
+not implement that contract. For local integration, use the existing
+`createCustomerApplication(config, { inputs, provider })` injection boundary with
+matching synthetic trusted inputs and a provider that rejects payment submission.
+Do not point trusted configuration at SPA fallback HTML, trust client totals or
+launch the default runtime, which can select a private home-directory database.
+
+### Decisions requiring approval
+
+1. **Shared-route catalogue source:** direct/refresh entry to shared auth/account
+   paths currently defaults to DummyJSON, while account access/navigation rejects
+   query strings. Recommend a narrowly validated `source=local|dummyjson` contract
+   on shared auth/account routes, preserved through return destinations and shell
+   links. No source retains legacy DummyJSON behavior; duplicate/unknown/conflicting
+   parameters fail closed. Adapt `config/platform.js`, `config/access-policy.js`,
+   `utils/auth-navigation.js` and dependent route/shell call sites together.
+   Do not generally relax query validation or switch a live runtime's source.
+2. **Isolated integration harness:** approve a standalone-owned test harness using
+   explicit pinned backend snapshots, synthetic trusted catalogue/currency/coupon
+   inputs, a temporary database and no hosted network/provider calls. Future local
+   browser integration must use exactly `http://localhost:4191` to
+   `http://localhost:3003`, preserving cookies, CSRF, ownership and account-cart
+   enforcement. Refuse occupied ports rather than stopping unrelated processes.
+3. **Reset/configuration/artwork:** use owned validated presentation configuration
+   instead of DA.live authoring. No approved authentication illustration was
+   identified; retain the original empty-artwork/fallback state unless an owned,
+   licensed asset is approved. Use an isolated demo reset inbox configured for
+   4191; its capability stays private and out of frontend variables/stories/logs.
+   Preserve token capture/scrub and factual simulated-delivery disclosures.
+4. **Cart page composition:** EDS Cart is not `shopping-cart` alone; Order Summary
+   and Checkout Progress are separate blocks. Recommend separate Cart-only Summary
+   and non-navigable progress presentation for parity, with checkout disabled.
+   Explicitly approve whether coupon interactions belong in 5D or are deferred;
+   do not silently include checkout/payment lifecycle or duplicate summary logic
+   inside CartLine/Shopping Cart. Preserve existing domain totals/coupon policy.
+
+The existing gates below remain the proposed implementation sequence. Resolve
+these decisions and confirm the baseline/configuration scope before approving 5B.
+Hosted customer activation and changes to either original repository remain
+outside every gate in this proposal.
 
 ## Proposed Phase 5: customer entry and commerce presentation
 
@@ -162,10 +339,11 @@ starting evidence, not proof that the new React screens already work.
 
 ### Backend integration requirements and approval dependencies
 
-1. Begin with injected synthetic services and blocked customer APIs. If separately
-   approved, integrate against an operator-provided isolated synthetic backend at
-   `http://localhost:3003` from exactly `http://localhost:4191`. Do not launch an
-   existing private-data backend or read a database to make tests pass.
+1. Begin presentation with injected synthetic services and blocked customer APIs.
+   Gate 5C should integrate against the proposed isolated synthetic harness at
+   `http://localhost:3003` from exactly `http://localhost:4191` after its implementation
+   scope is approved. Use explicit temporary storage and injected trusted inputs,
+   not the default/private-data backend runtime.
 2. Preserve credentialed requests, Secure/HttpOnly/SameSite=None/Partitioned
    cookies, CSRF challenges, session confirmation/expiry, ownership epochs,
    operation IDs, revisions, rate limits and GET-only uncertain-outcome recovery.
@@ -194,20 +372,21 @@ starting evidence, not proof that the new React screens already work.
 
 ### Proposed implementation gates
 
-Each gate requires explicit scope approval; this closure does not start 5A.
+Gate 5A assessment is recorded above but remains open for decisions and baseline
+scope. Gates 5B-5F each require explicit implementation approval.
 
 | Gate | Dependencies | Deliverable and exit condition |
 | --- | --- | --- |
-| 5A: read-only contracts and approval | Closed 4G | Inspect actual EDS auth/cart/wishlist UI/tests; capture baselines; resolve source-routing, reset-delivery, artwork/configuration and allowed local-backend test decisions; approve exact files, reuse closure and boundaries |
+| 5A: read-only contracts and approval | Closed 4G; hosted discovery smoke | Assessment and 65 isolated contract tests complete; resolve recorded source/reset/artwork/cart-composition decisions and matched-baseline scope; approve exact files, reuse closure and boundaries |
 | 5B: isolated authentication presentation | Approved 5A | Controlled login/register/forgot/reset views and status/error stories; reuse schema validation; no provider/customer calls; demonstrate EDS parity and keyboard/error focus |
-| 5C: session/access and shell integration | 5B | Connect existing auth runtime and access boundaries with synthetic services; login/logout/expiry/uncertain/reset flows and safe source-preserving return paths; default API-off behavior unchanged |
-| 5D: Cart and Saved for Later | 5A, 5C | Same-source Cart page, existing selectors/controller commands, quantity/remove/save/restore, price-change acknowledgment, freshness/persistence/recovery states and reserved-quantity rules; checkout remains unavailable |
+| 5C: session/access and shell integration | 5B; approved source contract and harness | Connect existing runtime/access boundaries; synthetic login/logout/expiry/uncertain/reset flows and source-preserving return paths; exact-origin local browser cookie/CSRF proof; default/hosted API-off unchanged |
+| 5D: Cart and Saved for Later | 5A, 5C; approved summary/progress/coupon scope | Same-source Cart page, existing selectors/controller commands, quantity/remove/save/restore, price-change acknowledgment, freshness/persistence/recovery and reserved-quantity rules; separate approved summary; checkout remains unavailable |
 | 5E: protected Wishlist | Approved source-route decision, 5C, 5D shared commerce presentation | Import missing bounded modules; reuse ProductCard; search/sort/share/remove/add where permitted, missing-product handling and correct owner/source isolation |
-| 5F: regression and visual acceptance | 5B-5E | Complete native/React/serial fresh-server browser/lint/type/app/Storybook suites, provenance and original pins; optional separately approved synthetic-local compatibility; matched EDS/React screenshots and explicit manual acceptance |
+| 5F: regression and visual acceptance | 5B-5E | Complete native/React/serial fresh-server browser/lint/type/app/Storybook suites, provenance and original pins; retained synthetic-local compatibility; matched EDS/React screenshots and explicit manual acceptance |
 
 ### Testing and visual acceptance
 
-- Preserve the current 780 native / 125 React / 154 browser baseline and all
+- Preserve the current 780 native / 137 React / 160 browser baseline and all
   meaningful assertions. Add behavior-focused coverage; new counts must be reported,
   not guessed in advance. Keep the 26 supplemental journeys as retained evidence
   and their permanent source/viewport coverage in the browser suite.

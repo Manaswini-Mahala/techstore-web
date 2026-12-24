@@ -70,6 +70,7 @@ test('production deep links and mobile layout remain explicit and usable', async
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('http://localhost:4173/local/payment')
   await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Open navigation', exact: true }).click()
   await page.getByRole('link', { name: 'Products', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

@@ -22,6 +22,26 @@ const test = base.extend<{ presentationIsolation: undefined }>({
   }, { auto: true }],
 })
 
+test('isolated store header follows responsive navigation and purple interaction states', async ({ page }) => {
+  for (const story of ['responsive', 'local-catalogue', 'long-navigation']) {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await openStory(page, 'storeheader', story)
+    const home = page.getByRole('link', { name: 'TechStore home', exact: true })
+    await expect(home).toBeVisible()
+    await home.hover()
+    await expect(home).toHaveCSS('color', 'rgb(133, 0, 223)')
+    for (const width of [320, 375, 899]) {
+      await page.setViewportSize({ width, height: 900 })
+      const trigger = page.getByRole('button', { name: 'Open navigation', exact: true })
+      await trigger.click()
+      await expect(page.getByRole('dialog', { name: 'Navigation', exact: true })).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+    }
+  }
+})
+
 for (const story of [
   'full', 'summary', 'list', 'summary-list', 'long-name', 'missing-optional-fields',
   'missing-image', 'broken-image', 'loading-price', 'unavailable-price',

@@ -1,5 +1,6 @@
 import type { Product } from '../../domain/models/product'
-import type { ProductDiscoveryState } from '../../domain/models/product-discovery'
+import type { ProductDiscoveryState, ProductFilters, SortOrder } from '../../domain/models/product-discovery'
+import { PRODUCT_SORT_OPTIONS } from '../../domain/constants/product-constants.js'
 import { selectAvailability } from '../../domain/selectors/product-selectors.js'
 
 export const discoveryPresentation = Object.freeze({
@@ -15,6 +16,33 @@ export interface FacetOption {
 }
 
 export type ChoiceField = 'selectedCategories' | 'selectedBrands' | 'selectedAvailability'
+
+export function isSortOrder(value: string): value is SortOrder {
+  return PRODUCT_SORT_OPTIONS.some(([option]) => option === value)
+}
+
+export function appliedFilterChips(filters: ProductFilters) {
+  const chips: { key: string; label: string; changes: Partial<ProductFilters> }[] = []
+  if (filters.searchQuery) chips.push({ key: 'search', label: `Search: ${filters.searchQuery}`, changes: { searchQuery: '' } })
+  for (const [field, label] of [
+    ['selectedCategories', 'Category'], ['selectedBrands', 'Brand'], ['selectedAvailability', 'Availability'],
+  ] as const) {
+    for (const value of filters[field]) {
+      const text = field === 'selectedAvailability' ? (value === 'in-stock' ? 'In stock' : 'Out of stock') : value
+      chips.push({
+        key: `${field}:${value}`, label: `${label}: ${text}`,
+        changes: { [field]: filters[field].filter((selected) => selected !== value) },
+      })
+    }
+  }
+  for (const field of ['minPrice', 'maxPrice'] as const) {
+    if (filters[field] !== null) chips.push({
+      key: field, label: `${field === 'minPrice' ? 'Minimum' : 'Maximum'} (USD): ${filters[field]}`,
+      changes: { [field]: null },
+    })
+  }
+  return chips
+}
 
 // Facets describe the complete catalogue, never the currently filtered results.
 export function catalogueFacets(products: readonly Product[]) {
