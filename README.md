@@ -74,7 +74,52 @@ not establish browser cookie compatibility. See the [Gate 5A findings and approv
 decisions](docs/MIGRATION.md#gate-5a-assessment-and-approval-decisions).
 Authentication and commerce implementation remains unstarted pending approval.
 
-## Gate 4G closure
+## Gate 4H: TechStore visual and interaction foundation
+
+Gates 4H-B through 4H-E passed automated validation and received **manual visual
+acceptance on 2026-12-24**. Commit/push and Cloudflare publication were separately
+approved; hosted release verification is pending. The approved TechStore
+design language intentionally evolves beyond strict EDS visual parity while
+retaining the purple brand and all existing domain/accessibility contracts.
+This publication approval does not authorize Phase 5 or customer APIs.
+
+- Shared visual/motion tokens and Sass mixins standardize restrained hover,
+  press, reveal and content-handoff feedback without runtime dependencies.
+- Existing Button and Dialog own operation states and native overlay lifecycle.
+  Shared Tabs/SegmentedControl, Skeleton and StateIcon supply reusable presentation.
+- Listing/PDP/related/image loading use layout-matched skeletons with immediate
+  ready-content handoff. Grid/List and PDP tabs share the active-indicator pattern.
+- Desktop facet popovers overlap their section, retain a stationary header and
+  compact search, and use an accessible X. Mobile filters and equal-width actions
+  retain their established behavior.
+- Review checkmarks follow confirmed browser-only storage, never simulated
+  pending or unconfirmed success. Commerce operations remain disabled.
+
+| Final automated validation | Result |
+| --- | --- |
+| Native / React-integration / serial Playwright | 780 / 141 / 167 passed |
+| ESLint / TypeScript / production / Storybook builds | Passed; 129 isolated stories |
+| Migration snapshots | 269: 135 unchanged, 134 adapted |
+| Responsive screenshots | Both catalogues, all 13 established widths; no horizontal overflow |
+| Delayed loading handoff | 12 synthetic cases; CLS 0 to 0.0021, below the 0.1 budget |
+
+The browser run reused the verified checkout-owned, customer-API-disabled dev
+server and started its own production-preview/Storybook servers. Evidence is
+Chromium-based with synthetic catalogue/FX responses, not cross-browser or
+real-customer acceptance. The external review package preserves 56 before and
+56 after screenshots, 12 loading captures, and three short interaction videos
+with complete scripts. Stories/recordings explicitly distinguish controlled
+synthetic operation outcomes from actual browser-only review storage.
+The 27-file pre-existing working-tree diff was retained separately from the
+Gate 4H-only patch; no original repository or domain/data source was changed.
+Production JS is 636.12 kB (193.24 kB gzip), CSS 62.98 kB (10.99 kB gzip).
+Existing large-chunk warnings remain unsuppressed.
+
+Future phases must inherit the mandatory interaction standards and usage limits
+in [AGENTS.md](AGENTS.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.md), rather than
+reimplementing independent motion or control systems.
+
+## Gate 4G closure (historical)
 
 Manual visual acceptance was approved on **2026-12-24**. Phase 4 product discovery,
 comparison and PDP integration is complete. The approved closure includes the
@@ -109,8 +154,10 @@ warnings remain unsuppressed.
 
 See the [migration tracker and proposed next phase](docs/MIGRATION.md) and
 [architecture and mandatory acceptance rules](docs/ARCHITECTURE.md).
-EDS parity, SCSS Modules, accessibility, regression testing and explicit manual
-visual acceptance are mandatory for future gates. Phase 5 is planning-only until
+The approved TechStore design system, SCSS Modules, accessibility, regression
+testing and explicit manual visual acceptance are mandatory for future gates.
+Gate 4H supersedes strict EDS visual parity, not migrated behavior or contracts.
+Phase 5 is planning-only until
 implementation is separately approved; the completed static deployment does not
 authorize hosted customer APIs, further push/deployment or payment submission.
 
@@ -125,7 +172,8 @@ tokens as CSS custom properties, and import shared breakpoint/icon mixins with
 `@use '../../styles' as ds`. The shared entry point uses `@forward` and emits no
 CSS, so consuming it does not duplicate global styles.
 
-The pinned EDS blocks are the visual and interaction reference. Preserve shared
+The pinned EDS blocks remain migration/provenance and behavioral references;
+Gate 4H's approved TechStore language now governs shared visual refinement. Preserve shared
 pricing, selectors, immutable snapshots and disabled purchasing when adjusting
 presentation. ProductCard owns its own grid/list/summary styling; Listing supplies
 only layout tracks. Runtime diagnostics are excluded from storefront routes and
@@ -148,6 +196,15 @@ Menu/sort/filter/comparison, PDP navigation/refresh/new tabs, INR and images pas
 customer APIs and commerce remain disabled. The tracker records build fingerprints,
 the expected protected-route diagnostic and verification limitations.
 Phase 5 remains paused; no Phase 5 implementation is included.
+
+The subsequent storefront-copy follow-up received manual approval with Gate 4H
+on 2026-12-24 and is included in the authorized publication.
+Desktop/mobile navigation no longer advertises the internal catalogue, but
+`/local/` and its source-aware PDP routes remain available for testing. Both
+catalogues use consistent customer-facing copy and concise, field-scoped sample
+disclosures. Reviews explicitly remain browser-only, unpublished and excluded
+from product ratings. See the [copy acceptance record](docs/MIGRATION.md#storefront-copy-follow-up).
+Hosted release verification is recorded with Gate 4H in the migration tracker.
 
 ```text
 src/

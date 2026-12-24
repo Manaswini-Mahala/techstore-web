@@ -9,7 +9,7 @@ export function ProductVariants({ variants, onSelect }: {
   if (!variants.variantGroups.length) return null
   const modern = variants.catalogueProduct.variants?.legacy === false
   return <div className={styles.variants}>
-    {modern && <p>Choose any option to change configuration. Conflicting choices are cleared; unavailable options remain selectable.</p>}
+    {modern && <p>Choose options to explore combinations. Incompatible selections reset automatically.</p>}
     {variants.variantGroups.map((group) => <SwatchGroup key={group.id} group={group}
       selectedOptionId={variants.variantSelections[group.id] ?? null} onSelect={onSelect}
       optionStates={modern ? Object.fromEntries(

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PRODUCT_IMAGE_UNAVAILABLE_TEXT } from '../../domain/constants/product-constants.js'
 import styles from './ProductImage.module.scss'
+import { Skeleton } from '../Skeleton/Skeleton'
 
 export interface ProductImageProps {
   readonly src?: string
@@ -25,6 +26,7 @@ function ImageAsset({
   onError,
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   if (!src?.trim() || failed) {
     return (
@@ -40,6 +42,8 @@ function ImageAsset({
   }
 
   return (
+    <>
+    {!loaded && <Skeleton shape="block" className={styles.placeholder} />}
     <img
       className={styles.image}
       src={src}
@@ -48,9 +52,11 @@ function ImageAsset({
       decoding="async"
       width={width}
       height={height}
-      onLoad={onLoad}
+      data-loaded={loaded}
+      onLoad={() => { setLoaded(true); onLoad?.() }}
       onError={() => { setFailed(true); onError?.() }}
     />
+    </>
   )
 }
 

@@ -17,6 +17,7 @@ import { ProductVariants } from './ProductVariants'
 import { ProductTabs } from './ProductTabs'
 import type { ProductTabsHandle } from './ProductTabs'
 import { RelatedProducts } from './RelatedProducts'
+import { ProductDetailSkeleton } from './ProductDetailSkeleton'
 import { productDetailMessage } from './presentation'
 import styles from './ProductDetail.module.scss'
 
@@ -78,7 +79,8 @@ function ProductDetail({ url }: { readonly url: string }) {
   }, [detail, runtime])
 
   const message = productDetailMessage(snapshot)
-  if (snapshot.status !== 'ready' && snapshot.status !== 'configuration-required') return <section aria-busy={snapshot.status === 'loading'}>
+  if (snapshot.status === 'loading') return <ProductDetailSkeleton desktop={desktop} />
+  if (snapshot.status !== 'ready' && snapshot.status !== 'configuration-required') return <section>
     <h1>Product detail</h1>
     <p role={snapshot.status === 'loading-error' ? 'alert' : 'status'}>{message}</p>
     {snapshot.status === 'loading-error' && <Button variant="outline" onClick={() => { void detail.retry() }}>Try again</Button>}

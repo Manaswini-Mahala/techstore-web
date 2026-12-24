@@ -1,4 +1,4 @@
-import { Button } from '../../components/Button/Button'
+import { SegmentedControl } from '../../components/SelectionControl/SelectionControl'
 import { PRODUCT_SORT_OPTIONS } from '../../domain/constants/product-constants.js'
 import type { SortOrder } from '../../domain/models/product-discovery'
 import { isSortOrder } from './presentation'
@@ -35,13 +35,12 @@ export function DiscoveryToolbar({ count, start, end, ready, sort, layout, deskt
     <div className={styles.toolbar}>
       <p className={styles.count} role="status">{ready ? `${start}-${end} of ${count} ${count === 1 ? 'product' : 'products'}` : 'Loading results...'}</p>
       {desktop && <DiscoverySort sort={sort} ready={ready} onSort={onSort} />}
-      <div className={styles.views} role="group" aria-label="Product display">
-        {(['grid', 'list'] as const).map((view) => (
-          <Button key={view} variant="outline" aria-pressed={layout === view} onClick={() => onLayout(view)}>
-            {view === 'grid' ? 'Grid' : 'List'}
-          </Button>
-        ))}
-      </div>
+      <SegmentedControl label="Product display" value={layout}
+        options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]}
+        onChange={value => {
+          if (value !== 'grid' && value !== 'list') throw new TypeError('Unsupported product layout.')
+          onLayout(value)
+        }} />
     </div>
   )
 }

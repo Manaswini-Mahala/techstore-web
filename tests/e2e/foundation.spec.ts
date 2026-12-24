@@ -51,11 +51,14 @@ test('storefront shell renders, navigates and uses local fonts without diagnosti
   await expect(page.getByText('Storefront preview', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'List', exact: true }).click()
   await expect(page.getByRole('button', { name: 'List', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('link', { name: 'Local catalogue', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Local product listing' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Local catalogue', exact: true })).toHaveCount(0)
+  await page.goto('/local/')
+  await expect(page.getByRole('heading', { name: 'Explore our products' })).toBeVisible()
   await expect(page.getByRole('list', { name: 'Products', exact: true })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('link').first()).toHaveAttribute('href', /source=local$/)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Local product listing' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Explore our products' })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('link').first()).toHaveAttribute('href', /source=local$/)
   await page.goto('/product?productId=81&source=dummyjson')
   await expect(page.getByRole('heading', { name: 'Synthetic laptop', level: 1 })).toBeVisible()
   const fontLoaded = await page.evaluate(async () => {
@@ -69,7 +72,7 @@ test('storefront shell renders, navigates and uses local fonts without diagnosti
 test('production deep links and mobile layout remain explicit and usable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('http://localhost:4173/local/payment')
-  await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Page unavailable', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Open navigation', exact: true }).click()
   await page.getByRole('link', { name: 'Products', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -83,13 +86,14 @@ for (const { path, title } of pendingRoutes) {
     const destination = path.endsWith('/order-confirmation') ? `${path}?orderId=synthetic-order` : path
     await page.goto(destination)
     if (path.startsWith('/account/') || /\/(?:checkout|payment|order-confirmation)$/.test(path)) {
-      await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Page unavailable', exact: true })).toBeVisible()
       await expect(page.getByRole('alert')).toContainText('Your session could not be verified')
     } else {
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
       await expect(page.getByText('This page is currently unavailable.', { exact: false })).toBeVisible()
     }
     await expect(page.getByRole('button')).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText(/Migration pending|configured catalogue|foundation|route map|DummyJSON/)
   })
 }
 
@@ -103,7 +107,7 @@ test('route changes retain one catalogue/pricing initialization and keep custome
   await page.goto('/')
   await expect(page.getByRole('article').locator('p[data-status="ready"]')).toContainText('₹9,000.00')
   await page.getByRole('link', { name: 'My account', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Protected page unavailable' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Page unavailable' })).toBeVisible()
   await page.getByRole('link', { name: 'Products', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore our products')
   expect(catalogues).toHaveLength(1)

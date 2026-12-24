@@ -1,7 +1,8 @@
 # Migration tracker and next-phase proposal
 
-Updated 2026-12-24 after manual visual acceptance and publication approval for
-the responsive Header and mobile Sort/Filter correction. Phase 5 remains paused.
+Gate 4H and the pending storefront content improvements received manual visual
+acceptance and commit/push/publication approval on 2026-12-24. Automated validation
+is complete; hosted release verification is pending. Phase 5 stays paused.
 The prior roadmap was recorded in the README and approved gate plans; this tracker
 consolidates that sequence without authorizing the next implementation phase.
 
@@ -21,6 +22,9 @@ consolidates that sequence without authorizing the next implementation phase.
 | 4G: integration, regression and EDS visual parity | Closed at `462db17fe4aa54eb1948d86ea105f19105a47301` | Functional fixes, visual/SCSS migration and manual acceptance |
 | Static discovery deployment | Live on Cloudflare Pages | Deployment preparation baseline `8d891206c980736578daaa7e5761bf94511c5a9b`; live smoke passed |
 | Responsive Header and mobile Sort/Filter | **Complete; manually approved and live** | `c1904ef3b9eb72f6db1a73d6739ed0c70460daf5` pushed to `main`; hosted smoke and 26 responsive checks passed |
+| Storefront copy and internal navigation | **Manually approved; publication verification pending** | Approved with Gate 4H; internal catalogue stays directly accessible, with no Phase 5 implementation |
+| 4H-B through 4H-D: shared TechStore visual/motion system | **Complete; manually accepted** | Approved departure from strict EDS visual parity; reusable tokens/primitives and storefront integration |
+| 4H-E: regression, evidence and acceptance | **Manually accepted; publication verification pending** | Both sources/all 13 widths, before/after screenshots and interaction recordings; publication explicitly approved |
 | 5A: authentication and commerce assessment | **Prior read-only assessment retained; Phase 5 paused** | Source routing, isolated integration and EDS presentation decisions remain open; not closed |
 | 5B-5F: authentication, Cart, Saved for Later and Wishlist | **Not started; implementation approval required** | Customer-entry and commerce presentation over existing contracts |
 | Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
@@ -33,7 +37,95 @@ payment recovery assembly. The numbered Phase 5 gates below are a proposal, not
 previously implemented work. Account/address prerequisites may be pulled forward
 only through an explicitly approved checkout plan.
 
-## Gate 4G closure record
+## Gate 4H implementation and validation record
+
+The user approved the read-only assessment, native CSS/Sass implementation,
+intentional evolution beyond strict EDS visual parity, and preservation of the
+existing working tree. This gate establishes TechStore's shared visual language;
+it does not reopen authentication/commerce or change API, catalogue, pricing,
+enrichment, source-locking or purchasing contracts.
+
+### Implemented foundation
+
+- Extend existing purple visual tokens with subtle boundaries/elevation and
+  shared 100/150/250/350ms motion durations, explicit easing and control/handoff
+  mixins. Reduced-motion suppresses decorative travel, press scaling, blur and
+  skeleton animation.
+- Extend the existing Button with controlled idle/pending/success/error states
+  and preserve disabled/loading precedence. Keep native Dialog lifecycle,
+  exclusivity, scroll locking and focus cleanup authoritative over CSS reveal.
+- Share semantic manual-activation Tabs and pressed-button SegmentedControl
+  through one measured presentation. Use fixed-size StateIcon layers and
+  decorative Skeleton building blocks; no second Button/Dialog implementation.
+- Integrate listing grid/list, PDP tabs, browser-only review confirmation, menu
+  and wishlist icons, hover/press, layout-matched loading and immediate handoff.
+  Do not animate entire grids, delay ready content or enable commerce operations.
+- Anchor desktop View All popovers partially over their filter section; use a
+  compact search, accessible X, aligned counts/columns and a fixed header above
+  scrolling options. Keep alphabetical column flow and mobile behavior.
+- Make future phase requirements permanent in contributor and architecture
+  documentation, including when not to animate and required isolated state stories.
+
+### Final automated results
+
+| Check | Result |
+| --- | --- |
+| Native Node domain suite | 780 passed |
+| React/integration | 141 passed, 22 files |
+| Complete serial Playwright | 167 passed |
+| ESLint / TypeScript | Passed |
+| Production / isolated Storybook builds | Passed; 129 stories |
+| Reuse snapshots | 269: 135 unchanged, 134 adapted |
+| Both sources at all 13 established widths | 52 Listing/PDP after captures; no horizontal overflow |
+| Delayed loading at 375/900/1280px, both sources, Listing/PDP | 12 cases; CLS 0 to 0.0021, under 0.1 |
+
+The browser run preserved and explicitly reused the verified checkout-owned dev
+server with customer APIs disabled; it owned fresh production-preview and
+Storybook servers. Focus, native dialog cleanup/reopening, Escape, filter
+semantics, keyboard selection, reduced motion and disabled-commerce assertions
+remain intact. Added regression checks cover actual indicator movement,
+controlled confirmed outcomes, icon/press geometry, stationary popup headers and
+unclipped related-product skeletons. Initial regression failures were corrected
+before the final full passing run; assertions/timeouts were not relaxed.
+A subsequent loading-only toolbar token correction passed seven targeted
+motion/responsive/skeleton browser checks and all 12 repeated handoff cases.
+All 95 referenced shared design tokens resolve to definitions.
+
+An instrumented shared-host Chromium sample recorded 16.7ms median frames across
+listing, PDP and mobile navigation. PDP/mobile p95 was at most 16.8ms; listing
+p95 was 33.3ms with two 51/57ms long tasks during layout changes. The retained
+trace is diagnostic evidence, not a device frame-rate or zero-jank guarantee.
+Reduced-motion checks confirmed no press scaling or reveal travel.
+
+The external review package includes 56 before/56 after screenshots (52 route
+captures plus four filter states per phase), 12 loading captures, three short
+WebM recordings with complete scripts, and measured loading results. Screenshots
+use matching synthetic catalogue/FX fixtures; recordings identify isolated
+fixtures and also show actual local-storefront handoff/tabs. Review recording
+uses isolated in-memory storage, not a customer's saved reviews. Videos show
+X dismissal; native Escape/keyboard behavior is verified by the browser suite.
+Capture scripts use the visible Integrated Browser viewport rather than hidden
+viewport emulation. No image/recording is a claim of whole-page pixel identity,
+cross-browser compatibility or actual customer/API behavior.
+
+### Integrity and acceptance boundary
+
+The 27 pre-existing modified files were captured as a separate patch before 4H;
+the review evidence distinguishes that baseline from the Gate 4H-only patch.
+No domain/data, customer API, dependency manifest/lockfile, original source
+repository or pinned source hashes were changed by this gate. Two additional
+adapted provenance entries track extracted tab/heart presentation. All unchanged
+snapshots retain their upstream bytes. Production JS is 636.12 kB / 193.24 kB gzip;
+CSS is 62.98 kB / 10.99 kB gzip. Existing chunk warnings remain.
+The Integrated Browser's missing video encoder was installed only as a local
+Playwright helper; no application dependency or system setting was changed.
+
+Manual visual acceptance was approved on **2026-12-24**, including the pending
+content improvements. Review, commit, push to `main` and validation of Cloudflare
+publication were explicitly authorized. Hosted verification must be recorded
+before publication closure; customer APIs remain disabled and Phase 5 stays paused.
+
+## Gate 4G closure record (historical)
 
 ### Included functionality
 
@@ -258,6 +350,61 @@ warnings, public-provider availability, Chromium-only automated coverage and
 simulated rather than physical-device safe areas remain limitations. Both
 original repositories remain clean at their pinned commits. Customer APIs remain
 disabled and Phase 5 remains paused pending separate approval.
+
+## Storefront copy follow-up
+
+The separately requested copy refinement followed responsive publication and
+received manual approval with Gate 4H on 2026-12-24. It is included in the
+authorized Gate 4H release; hosted verification is recorded with that gate.
+
+- Owned navigation exposes Products and My account only, on desktop and in the
+  hamburger menu. `/local/`, source-specific PDP URLs and document-source locking
+  remain unchanged; the internal catalogue is tested through direct entry.
+  Removing its navigation link does not make the route private or access-controlled.
+- Both catalogues share the same product-discovery heading and concise copy.
+  Storefront instructions, comparison, variants, fallback pages and account
+  unavailability no longer describe internal adapters, migration or route maps.
+  Internal identifiers and developer-only diagnostics remain available outside
+  customer-facing copy.
+- Manufacturer-unverified sample notices remain scoped to actually applied
+  content, with existing variant attribution cleanup. Product data, source
+  precedence, ratings, pricing and review filtering are unchanged.
+- Review copy explicitly states browser-only storage, no publication and no
+  effect on product ratings. The action is named Save review rather than implying
+  submission to a customer service. Storage errors still preserve drafts.
+- Failed catalogue retries no longer expose provider-specific exceptions in
+  storefront alerts. Details remain logged; the authoritative error state owns
+  the customer message, with an explicit notification if failure occurs outside
+  that state. Two source-specific regression cases retain retry/recovery checks.
+- USD filter labels remain accurate for the existing USD-based filtering;
+  displayed prices retain the existing INR authority. No domain/data modules,
+  source routes, styles, dependencies, API capability or original repository
+  are changed.
+
+| Local validation | Result |
+| --- | --- |
+| Native domain tests | 780 passed |
+| React/integration | 137 passed, 21 files |
+| Serial Playwright | 162 passed, including two new retry/recovery cases |
+| Source/viewport journeys | 26 passed across both catalogues and all 13 established widths |
+| ESLint and TypeScript | Passed |
+| Production and Storybook builds | Passed, 110 stories |
+| Reuse snapshots / pinned upstream references | 267 / 278 verified |
+
+Default fork-worker runs had intermittent timing failures on the shared host.
+The complete React suite passed with one thread worker; no assertions or timeouts
+were weakened. After clarifying that browser-only storage applies to **your**
+reviews, all 10 affected component tests and both source-specific review browser
+journeys passed again, and both builds were regenerated.
+
+The 34 responsive screenshots (26 widths/source combinations plus eight mobile
+interaction states) are retained outside Git for manual review. They use synthetic
+catalogue fixtures, not hosted customer data. Existing bundle warnings remain;
+no bundle optimization was included. Existing preview tabs need a full refresh
+to reload the immutable runtime navigation configuration.
+
+Customer APIs and commerce remain disabled. Phase 5 remains paused; this release
+approval does not authorize authentication, commerce or hosted customer access.
 
 ## Gate 5A assessment and approval decisions
 

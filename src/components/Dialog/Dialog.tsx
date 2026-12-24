@@ -126,9 +126,8 @@ export function Dialog({ id, open, title, description, size = 'regular', footer,
       <div className={styles.header}>
         <h2 id={titleId} className={styles.title}>{title}</h2>
         {headerStatus && <p className={styles.headerStatus} role="status" aria-atomic="true">{headerStatus}</p>}
-        <Button variant={size === 'fullscreen' || size === 'viewer' ? 'neutral' : 'quiet'} className={styles.close} aria-label={`Close ${title}`} onClick={() => onClose()}>
-          <span className={styles.closeIcon} aria-hidden="true" />
-        </Button>
+        <Button variant={size === 'fullscreen' || size === 'viewer' ? 'neutral' : 'quiet'} icon="close" className={styles.close}
+          aria-label={`Close ${title}`} onClick={() => onClose()}>Close {title}</Button>
       </div>
       <div className={styles.body}>
         {description && <p id={descriptionId} className={styles.description}>{description}</p>}

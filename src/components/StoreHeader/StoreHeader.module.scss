@@ -9,17 +9,13 @@
 .toggle { width: var(--ds-control-height); padding: 0; color: inherit; }
 .toggle:is(:hover, :focus-visible) { color: var(--ds-color-action-primary); background: var(--ds-color-surface-soft); }
 .toggle:active { color: var(--ds-color-action-primary-hover); }
-.hamburger, .hamburger::before, .hamburger::after { display: block; width: var(--ds-icon-size); height: 2px; border-radius: 2px; background: currentColor; }
-.hamburger { position: relative; }
-.hamburger::before, .hamburger::after { position: absolute; content: ''; }
-.hamburger::before { top: calc(-1 * var(--ds-space-2)); }
-.hamburger::after { top: var(--ds-space-2); }
 .navigation { display: none; }
 .mobileNavigation { display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-gutter-mobile); }
 .navigation a, .mobileNavigation a { display: inline-flex; align-items: center; min-height: var(--ds-control-height); max-width: 100%; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); color: inherit; font-size: var(--ds-font-size-product); font-weight: var(--ds-font-weight-medium); text-decoration: none; overflow-wrap: anywhere; }
 .navigation a:is(:hover, :focus-visible, [aria-current='page']),
 .mobileNavigation a:is(:hover, :focus-visible, [aria-current='page']) { color: var(--ds-color-action-primary); background: var(--ds-color-surface-soft); }
 .navigation a:active, .mobileNavigation a:active { color: var(--ds-color-action-primary-hover); }
+.navigation a, .mobileNavigation a, .brand { @include ds.control; }
 
 @include ds.from(tablet) {
   .header { position: relative; }
@@ -29,6 +25,5 @@
 }
 
 @media (forced-colors: active) {
-  .hamburger, .hamburger::before, .hamburger::after { forced-color-adjust: none; background: ButtonText; }
   .navigation a[aria-current='page'], .mobileNavigation a[aria-current='page'] { outline: 1px solid Highlight; }
 }

@@ -55,10 +55,12 @@ catalogue provider. Missing data remains factual.
 
 ## Styling and visual reference
 
-The pinned EDS frontend is the visual and interaction source of truth for migrated
-features. Inspect its actual markup, CSS, icons, tokens and breakpoint behavior
-before implementing a corresponding React view. Do not copy its block lifecycle,
-DOM registry, metadata or authored HTML runtime dependencies.
+Gate 4H's TechStore design language is an explicitly approved departure from
+strict EDS visual parity. The accepted TechStore baseline governs future visual
+development; pinned EDS remains the reference for migrated behavior, source
+contracts and unmodified geometry. Inspect the reference before migrating another
+feature, document intentional differences, and obtain manual visual acceptance.
+Do not copy block lifecycle, DOM registry, metadata or authored HTML dependencies.
 
 All owned component styles use `*.module.scss`. Global SCSS is limited to tokens,
 local fonts and base/accessibility rules. Sass 1.109.0 is a development dependency,
@@ -70,7 +72,8 @@ helpers emit no global CSS. Design tokens remain CSS custom properties. Existing
 breakpoints are 450px cards, 480px specifications, 600px carousel, 900px tablet,
 1065px Discovery and 1100px desktop PDP. Preserve component isolation, shallow
 selectors and shared controls instead of copied markup/styles. Source geometry
-may contain deliberate fixed dimensions; do not invent a new design system.
+may contain deliberate fixed dimensions. Extend this shared system rather than
+introducing feature-local palettes, control families or animation conventions.
 
 The approved PDP has one H1: above Gallery below 900px, inside Information from
 900px. At 1100px, Gallery/Information/Actions span 5/4/3 tracks and Tabs/Related
@@ -103,8 +106,10 @@ dependencies; future hosted compatibility requires its own approval.
 
 ## Mandatory acceptance for every future gate
 
-1. Demonstrate visual and interaction parity with the pinned EDS implementation
-   using equivalent data, states and viewports; document approved differences.
+1. Demonstrate consistency with the accepted TechStore design baseline using
+   equivalent data, states and viewports; retain migrated behavior and document
+   approved EDS differences. Gate 4H received manual visual acceptance on
+   2026-12-24; every future UI gate still requires its own explicit acceptance.
    Functional success alone is not visual acceptance.
 2. Use component-owned SCSS Modules, existing tokens/icons and modern Sass
    helpers. Build both Vite and Storybook successfully.
@@ -123,3 +128,83 @@ dependencies; future hosted compatibility requires its own approval.
    Hash exact staged bytes after Git attributes are applied: raw upstream snapshots
    retain their bytes, while owned/adapted text follows canonical LF. Confirm
    newline-only differences before normalizing or refreshing destination hashes.
+
+## TechStore interaction design system (Gate 4H)
+
+This is mandatory for all future phases, including authentication, Cart, Wishlist,
+Checkout, Payments, Orders and Account. These standards do not implement or
+authorize those features. Gate 4H uses only React and native CSS/Sass; no dependency
+or customer capability is added.
+
+### Shared foundations
+
+- `tokens.scss` owns semantic colors, typography, 4px spacing scale, radii,
+  elevation, control/icon dimensions and CSS motion variables. Preserve legacy
+  aliases. Purple remains the brand/action/selection color; use subtle neutral
+  borders and restrained hover/overlay elevation rather than extra shadows.
+- `_motion.scss`, exported through `_index.scss`, supplies shared control feedback
+  and content handoff mixins without emitting duplicate global CSS. Durations are
+  instant 100ms, fast 150ms, normal 250ms and slow 350ms. Interaction, entrance and
+  exit easing are named tokens. The loading pulse has its own restrained cycle.
+- Button remains the only general button/icon-button implementation. Controlled
+  status is additive to its existing loading API; loading or disabled always
+  prevents activation. A reserved status slot avoids success-icon width changes.
+  Callers own result semantics, announcements and any brief confirmation lifetime.
+- Tabs and SegmentedControl share SelectionControl's presentation, not semantics.
+  Tabs expose linked IDs/panels with manual native-button activation, roving focus
+  and Left/Right/Home/End navigation. Segmented controls retain pressed buttons.
+  The local indicator measures only its group/active choice on selection or
+  resize. It does not subscribe to business stores or run an animation-frame loop.
+  Wrapped-row changes snap instead of gliding diagonally.
+- Skeleton is decorative; its owning region supplies the meaningful loading
+  announcement. ProductCardSkeleton reuses card layout classes. The PDP skeleton
+  uses the same article shell, gallery aspect ratio, responsive tracks and related
+  summary presentation as ready content. Unknown copy length is not fabricated.
+- StateIcon owns fixed-size decorative heart, menu/close and chevron layers.
+  Accessible names/pressed/expanded semantics belong to the actual control,
+  never to the animated spans.
+
+### Pattern usage and exclusions
+
+| Pattern | Use | Do not use |
+| --- | --- | --- |
+| Tap & Pill Glide | Tabs and small mutually exclusive segmented choices | Navigation that does not select a local view; animated keyboard focus; large grids |
+| Skeleton Handoff | Genuine initial catalogue/PDP/media loading, including the related region of a loading PDP | Empty/error/unavailable states; filtering/sorting already-loaded products; artificial minimum waits |
+| Pause to Confirm Success | Brief checkmark after an existing operation returns confirmed success | Optimistic/uncertain/rejected outcomes; enabling disabled commerce; implying browser reviews were published |
+| Crossfade Icons with Blur | Meaningful decorative selected/menu/disclosure/status changes, with at most the shared subtle icon blur | Text, focus indicators, whole panels, constant idle animation |
+| Press Feedback | Native enabled controls using shared feedback; keep keyboard focus distinct | Disabled actions, essential information revealed only on press, layout-changing dimensions |
+| Progressive Reveal | Native dialogs, sheets, mobile navigation and facet popovers | Replacing focus/scroll/dismissal ownership with animation state; delaying teardown until an event fires |
+| Hover Feedback | Pointer-capable controls/cards with theme-aligned color/border/elevation | Layout shifts, hover-only actions, indiscriminate card translation |
+| Layout Transitions | Small selection indicators and local opacity handoffs; existing accessible carousel scrolling | Staggered/reordered product grids, forced scroll resets, duplicated old/new focusable trees |
+
+Ready content replaces skeletons immediately; only decorative opacity eases.
+Skeleton pulses start after the slow-motion interval to avoid unnecessary flashes.
+Missing/broken media keeps its factual fallback. Price availability and formatted
+amounts remain selector/service-owned, never inferred from skeleton completion.
+The current review operation is synchronous browser storage: do not fake a pending
+phase. Its 900ms confirmation timer is presentation-only, resets on another result,
+and cleans up on unmount. Storage rejection preserves drafts and visible errors.
+Future asynchronous operations may supply pending/success/error only from their
+existing controller result; uncertain results retain existing recovery messaging.
+
+Native modal ownership, focus restoration and exact scroll-lock cleanup remain
+immediate on dismissal/unmount. CSS display/overlay transitions progressively
+enhance entry/exit without extending business/component lifetimes. Unsupported
+engines may close immediately. Use only a small opacity/translation reveal;
+avoid movement of full page layouts. Reduced motion removes decorative movement,
+blur, pulses and smooth scrolling; forced colors retain borders/selection cues.
+
+### Required acceptance
+
+Public primitives have isolated synthetic stories. Each new feature must cover
+its meaningful loading, empty, error, pending, success and disabled states, not
+manufacture inapplicable states. Test keyboard operation, touch targets, responsive
+containment, reduced motion, forced colors and owner cleanup. Keep domain state
+single-owned and presentation state local.
+
+Validate Local and DummyJSON at 320, 360, 375, 600, 768, 900, 1024, 1064, 1065,
+1100, 1280, 1440 and 1600px, plus affected short-height/breakpoint edges. Capture
+matched before/after evidence and real interaction recordings with synthetic
+data. Check layout shifts and animation performance rather than assuming that a
+functional pass establishes visual quality. Full regression/build/provenance
+checks and explicit manual visual acceptance remain required before gate closure.

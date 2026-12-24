@@ -1,6 +1,6 @@
 import { StrictMode, createRef } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProductTabs } from './ProductTabs'
 import type { ProductTabsHandle } from './ProductTabs'
@@ -41,8 +41,8 @@ describe('complete PDP presentation', () => {
   })
   it('renders factual missing states and disclosures only on the enriched fields', () => {
     render(<ProductTabs product={{ id: 'MISSING', name: 'Missing', sourceCurrency: 'USD' }} source="local" storage={createSyntheticReviewStorage()} />)
-    expect(screen.getByText('No product overview has been supplied.')).toBeVisible()
-    for (const [tab, text] of [['Specifications', 'No product specifications have been supplied.'], ['Q&A', 'No questions and answers have been supplied.'], ['Support', 'Warranty information has not been supplied.']]) {
+    expect(screen.getByText('Product overview is not available.')).toBeVisible()
+    for (const [tab, text] of [['Specifications', 'Specifications are not available.'], ['Q&A', 'No Q&A available.'], ['Support', 'Warranty information is unavailable.']]) {
       fireEvent.click(screen.getByRole('tab', { name: tab }))
       expect(screen.getByText(text!)).toBeVisible()
     }
@@ -50,9 +50,9 @@ describe('complete PDP presentation', () => {
   })
   it('opens the actual review form through its explicit local presentation handle', () => {
     const ref = createRef<ProductTabsHandle>()
-    render(<><button onClick={() => ref.current?.openReviews()}>Write a Review</button>
+    render(<><button onClick={() => ref.current?.openReviews()}>Write a review</button>
       <ProductTabs ref={ref} product={syntheticContentProduct} source="local" storage={createSyntheticReviewStorage()} /></>)
-    fireEvent.click(screen.getByRole('button', { name: 'Write a Review' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Write a review' }))
     expect(screen.getByRole('tab', { name: 'Reviews' })).toHaveAttribute('aria-selected', 'true')
     expect(within(screen.getByRole('form', { name: 'Write a review' })).getByRole('heading', { name: 'Write a review' })).toHaveFocus()
   })
@@ -60,6 +60,8 @@ describe('complete PDP presentation', () => {
     const storage = createSyntheticReviewStorage()
     const product = { ...syntheticContentProduct, reviews: [...syntheticContentProduct.reviews!, { author: 'Not a real customer', rating: 5, comment: 'Hidden demonstration', demonstration: true }] }
     const view = render(<ProductReviews product={product} source="local" storage={storage} />)
+    expect(screen.getByText('Your reviews are saved in this browser only, not published or included in product ratings.')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Save review' })).toBeVisible()
     fireEvent.submit(screen.getByRole('form'))
     expect(screen.getByRole('textbox', { name: 'Reviewer name' })).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('Enter your name')
@@ -67,11 +69,11 @@ describe('complete PDP presentation', () => {
     fireEvent.click(screen.getByRole('radio', { name: '5 stars' }))
     fireEvent.change(screen.getByRole('textbox', { name: 'Review' }), { target: { value: ' <img src=x> Great device ' } })
     fireEvent.submit(screen.getByRole('form'))
-    expect(screen.getByRole('status')).toHaveTextContent('Review saved on this device.')
+    expect(screen.getByRole('status')).toHaveTextContent('Review saved in this browser.')
     expect(screen.getByText('<img src=x> Great device')).toBeVisible()
     expect(screen.queryByText('Hidden demonstration')).not.toBeInTheDocument()
     expect(screen.getByText('Supplied synthetic review.')).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Catalogue rating' })).toHaveTextContent('4.5')
+    expect(screen.getByRole('region', { name: 'Product rating' })).toHaveTextContent('4.5')
     expect(storage.read('local', product.id).reviews).toEqual([{ name: '<b>Local author</b>', rating: 5, text: '<img src=x> Great device' }])
     view.unmount()
     render(<ProductReviews product={product} source="local" storage={storage} />)
@@ -107,6 +109,29 @@ describe('complete PDP presentation', () => {
     const removed = remove.mock.calls.filter(([name]) => name === 'storage').map(([, listener]) => listener)
     expect(added).toHaveLength(2)
     expect(removed).toEqual(added)
+  })
+  it('briefly confirms only a successfully stored review and clears its presentation timer on unmount', () => {
+    vi.useFakeTimers()
+    const view = render(<ProductReviews product={syntheticContentProduct} source="local" storage={createSyntheticReviewStorage()} />)
+    const button = screen.getByRole('button', { name: 'Save review' })
+    fireEvent.submit(screen.getByRole('form'))
+    expect(button).toHaveAttribute('data-status', 'error')
+    fireEvent.change(screen.getByRole('textbox', { name: 'Reviewer name' }), { target: { value: 'Preview reviewer' } })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Review' }), { target: { value: 'Confirmed storage test' } })
+    fireEvent.click(screen.getByRole('radio', { name: '4 stars' }))
+    fireEvent.submit(screen.getByRole('form'))
+    expect(button).toHaveAttribute('data-status', 'success')
+    act(() => vi.advanceTimersByTime(899))
+    expect(button).toHaveAttribute('data-status', 'success')
+    act(() => vi.advanceTimersByTime(1))
+    expect(button).toHaveAttribute('data-status', 'idle')
+    fireEvent.change(screen.getByRole('textbox', { name: 'Reviewer name' }), { target: { value: 'Another reviewer' } })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Review' }), { target: { value: 'Unmount during confirmation' } })
+    fireEvent.click(screen.getByRole('radio', { name: '4 stars' }))
+    fireEvent.submit(screen.getByRole('form'))
+    expect(button).toHaveAttribute('data-status', 'success')
+    view.unmount()
+    expect(vi.getTimerCount()).toBe(0)
   })
   it('reuses summary ProductCard outside Discovery with source-aware links, unavailable prices and keyboard carousel windows', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))

@@ -94,6 +94,13 @@ export function DiscoveryPage() {
   function reportFailure(error: unknown) {
     setFeedback(error instanceof Error ? error.message : 'The requested operation is unavailable.')
   }
+  function retryProducts() {
+    setFeedback('')
+    void runtime.state.initialize().catch((error) => {
+      console.error('Product loading failed.', error)
+      if (runtime.state.getState().status !== 'error') setFeedback('Products could not be loaded. Please try again.')
+    })
+  }
   function reportCommerce(result: CommerceInteractionResult, message: string) {
     if (result.outcome === 'uncertain') setFeedback(commerceMessages.uncertain)
     else if (result.outcome === 'rejected') setFeedback(commerceFailureMessage(result.code))
@@ -121,8 +128,9 @@ export function DiscoveryPage() {
           <p role="status">{app.comparisonIds.length} of {app.comparisonLimit} selected for comparison.</p>
           {feedback && <p role="alert">{feedback}</p>}
           <ProductResults products={shown} snapshot={app} prices={prices} formatMoney={runtime.formatMoney}
+            loadingCount={desktop ? discoveryPresentation.desktopPageSize : discoveryPresentation.mobileBatchSize}
             source={runtime.configuration.catalogue.source} layout={layout}
-            onRetry={() => { setFeedback(''); void runtime.state.initialize().catch(reportFailure) }}
+            onRetry={retryProducts}
             onCompare={(id, selected) => {
               setFeedback('')
               try { runtime.state.setComparisonSelected(id, selected) } catch (error) { reportFailure(error) }

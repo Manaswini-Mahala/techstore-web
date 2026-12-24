@@ -38,9 +38,9 @@ export function ProductComparison({ entries, source, limit, status, desktop, ope
   const wasOpen = useRef(open)
   const groups = useMemo(() => comparisonSpecificationGroups(entries.map(({ product }) => product)), [entries])
   const count = entries.length
-  const description = `Select up to ${limit} products using Compare in the Product Listing.`
+  const description = `Select up to ${limit} products to compare.`
   const feedback = status === 'error'
-    ? 'Comparison is unavailable until products can be loaded. Use the Product Listing to retry.'
+    ? 'Products could not be loaded. Try again from the product list.'
     : status !== 'ready' ? 'Loading products for comparison...' : ''
 
   useEffect(() => {

@@ -42,9 +42,12 @@ export function createConfiguration(input: unknown, href: string) {
   const shipping = validateShippingPresentation(shippingFixture)
   const navigation = Object.freeze([
     Object.freeze({ label: 'Products', path: '/', source: 'dummyjson' as const }),
-    Object.freeze({ label: 'Local catalogue', path: '/local/', source: 'local' as const }),
     Object.freeze({ label: 'My account', path: '/account/profile', source: null }),
   ])
+  const discoveryCopy = Object.freeze({
+    heading: 'Explore our products',
+    description: 'Browse products and compare features. Sample details are labelled.',
+  })
   return Object.freeze({
     catalogue: Object.freeze({ source: source as ProductSource }),
     currency: currency as CurrencyCode,
@@ -57,8 +60,8 @@ export function createConfiguration(input: unknown, href: string) {
     navigation,
     pages: Object.freeze({
       discovery: Object.freeze({
-        dummyjson: Object.freeze({ heading: 'Explore our products', description: 'Discover products from the DummyJSON catalogue. Enriched specifications and variants may include demonstration content.' }),
-        local: Object.freeze({ heading: 'Local product listing', description: 'Explore the TechStore local catalogue. Enriched specifications and variants may include demonstration content.' }),
+        dummyjson: discoveryCopy,
+        local: discoveryCopy,
       }),
       foundation: Object.freeze({
         heading: 'Runtime foundation',

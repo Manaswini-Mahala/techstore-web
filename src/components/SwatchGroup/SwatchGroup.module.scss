@@ -1,3 +1,5 @@
+@use '../../styles' as ds;
+
 .group {
   box-sizing: border-box;
   min-width: 0;
@@ -23,6 +25,7 @@
 .options { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
 
 .option {
+  @include ds.control;
   position: relative;
   display: flex;
   align-items: center;

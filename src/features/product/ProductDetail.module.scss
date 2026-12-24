@@ -3,6 +3,7 @@
 :export { desktopBreakpoint: #{ds.breakpoint(tablet)}; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'heading' 'gallery' 'information' 'actions' 'lower'; gap: var(--ds-space-6); padding: var(--ds-space-6) var(--ds-gutter-mobile); color: var(--ds-color-commerce-text); min-width: 0; overflow-wrap: anywhere; }
+.layout:not([data-product-status='loading']) { @include ds.handoff; }
 .lower { grid-area: lower; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); min-width: 0; align-items: start; }
 .heading { grid-area: heading; margin: 0; font-family: var(--ds-font-family-body); font-size: var(--ds-font-size-pdp-title); line-height: var(--ds-line-height-heading); }
 .gallery { grid-area: gallery; min-width: 0; }

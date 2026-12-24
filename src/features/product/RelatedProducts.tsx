@@ -1,6 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button'
 import { ProductCard } from '../../components/ProductCard/ProductCard'
+import { ProductCardSkeleton } from '../../components/ProductCard/ProductCardSkeleton'
+import { Skeleton } from '../../components/Skeleton/Skeleton'
 import type { PricePresentation } from '../../components/ProductPrice/ProductPrice'
 import type { Product, ProductSource } from '../../domain/models/product'
 import { buildProductUrl } from '../../domain/utils/product-navigation.js'
@@ -11,6 +13,17 @@ interface RelatedProductsProps {
   readonly products: readonly Product[]
   readonly source: ProductSource
   readonly priceFor: (product: Product) => PricePresentation
+}
+
+export function RelatedProductsSkeleton() {
+  return <section className={styles.related} aria-hidden="true">
+    <div className={styles.toolbar}><h2>You May Also Like</h2>
+      <div className={styles.controls}><Skeleton shape="circle" /><Skeleton shape="circle" /></div>
+    </div>
+    <div className={styles.list}>
+      {[0, 1].map(index => <div key={index} className={styles.slide}><ProductCardSkeleton presentation="summary" /></div>)}
+    </div>
+  </section>
 }
 
 function stride(node: HTMLUListElement) {

@@ -191,7 +191,7 @@ describe('discovery runtime composition', () => {
     await act(() => f.runtime.start())
     await waitFor(() => expect(screen.getByText('20% off')).toBeVisible())
     expect(screen.getAllByText('20% off')).toHaveLength(1)
-    expect(screen.getByText(/Enriched specifications and variants may include demonstration content/)).toBeVisible()
+    expect(screen.getByText('Browse products and compare features. Sample details are labelled.')).toBeVisible()
   })
 
   it('removes expired rendered prices while refreshing, publishes fresh prices and fails closed on a later outage', async () => {

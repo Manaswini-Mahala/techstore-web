@@ -28,15 +28,27 @@ export function FacetOptions({ label, options, selected, desktop, disabled, onCh
     const element = popup.current
     const controller = new AbortController()
     const returnFocus = trigger.current
+    let frame = 0
     function position() {
       if (!element || !anchor.current) return
       const bounds = anchor.current.getBoundingClientRect()
       const width = element.getBoundingClientRect().width
       const height = element.getBoundingClientRect().height
-      const margin = 12
-      const right = bounds.right + 8
-      element.style.left = `${Math.max(margin, Math.min(right, window.innerWidth - width - margin))}px`
-      element.style.top = `${Math.max(margin, Math.min(bounds.top, window.innerHeight - height - margin))}px`
+      const viewport = window.visualViewport
+      const left = viewport?.offsetLeft ?? 0
+      const top = viewport?.offsetTop ?? 0
+      const availableWidth = viewport?.width ?? window.innerWidth
+      const availableHeight = viewport?.height ?? window.innerHeight
+      const margin = Number(styles.popupMargin)
+      const overlap = Number(styles.popupOverlap)
+      element.style.maxWidth = `${Math.max(0, availableWidth - margin * 2)}px`
+      element.style.maxHeight = `${Math.max(0, Math.min(Number(styles.popupHeight), availableHeight - margin * 2))}px`
+      element.style.left = `${Math.max(left + margin, Math.min(bounds.right - overlap, left + availableWidth - width - margin))}px`
+      element.style.top = `${Math.max(top + margin, Math.min(bounds.top, top + availableHeight - height - margin))}px`
+    }
+    function schedulePosition() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(position)
     }
     element.showPopover()
     position()
@@ -44,12 +56,15 @@ export function FacetOptions({ label, options, selected, desktop, disabled, onCh
     element.addEventListener('toggle', (event) => {
       if (event.newState === 'closed') setExpanded(false)
     }, { signal: controller.signal })
-    window.addEventListener('resize', position, { signal: controller.signal })
-    document.addEventListener('scroll', position, { capture: true, passive: true, signal: controller.signal })
-    const observer = new ResizeObserver(position)
+    window.addEventListener('resize', schedulePosition, { signal: controller.signal })
+    window.visualViewport?.addEventListener('resize', schedulePosition, { signal: controller.signal })
+    window.visualViewport?.addEventListener('scroll', schedulePosition, { signal: controller.signal })
+    document.addEventListener('scroll', schedulePosition, { capture: true, passive: true, signal: controller.signal })
+    const observer = new ResizeObserver(schedulePosition)
     observer.observe(element)
     return () => {
       controller.abort()
+      cancelAnimationFrame(frame)
       observer.disconnect()
       const restore = element.contains(document.activeElement)
       element.hidePopover()
@@ -88,25 +103,26 @@ export function FacetOptions({ label, options, selected, desktop, disabled, onCh
             setQuery('')
             setExpanded((value) => !value)
           }}>View all<span className="ds-visually-hidden"> {label}</span></Button>
-          {expanded && (
-            <div className={styles.popover} id={popupId} ref={popup} popover="auto" role="dialog" aria-label={`All ${label}`} aria-modal="false">
+            <div className={styles.popover} id={popupId} ref={popup} popover="auto" role="dialog"
+              aria-label={`All ${label}`} aria-modal="false" aria-hidden={!expanded || undefined} inert={!expanded}>
               <div className={styles.popupHeader}>
                 <label className="ds-label">Search {label}
                   <input ref={search} type="search" className="ds-control" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
                 </label>
-                <Button variant="outline" aria-label="Close filter options" onClick={() => setExpanded(false)}>Close</Button>
+                <Button variant="quiet" icon="close" aria-label="Close filter options" onClick={() => setExpanded(false)}>Close filter options</Button>
               </div>
-              <div className={styles.letters}>
+              <div className={styles.popupOptions}>
+                <div className={styles.letters}>
                 {letters.map((letter) => (
                   <section key={letter} aria-label={`${label} starting with ${letter}`}>
                     <h3>{letter}</h3>
                     {matches.filter(({ label: text }) => facetInitial(text) === letter).map(choice)}
                   </section>
                 ))}
+                </div>
+                {!matches.length && <p role="status">No matching options.</p>}
               </div>
-              {!matches.length && <p role="status">No matching options.</p>}
             </div>
-          )}
         </>
       )}
     </fieldset>

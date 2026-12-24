@@ -25,9 +25,9 @@ export function ProductInformation({ product, price, onReview, heading, children
     <div className={styles.rating}>
       {product.rating !== undefined && <Rating value={product.rating} reviewCount={product.reviewCount} showReviewCount={false} />}
       {product.rating !== undefined && onReview && <span className={styles.ratingSeparator} aria-hidden="true" />}
-      {onReview ? <Button variant="quiet" className={styles.reviewAction} onClick={onReview}>Write a Review</Button>
+      {onReview ? <Button variant="quiet" className={styles.reviewAction} onClick={onReview}>Write a review</Button>
         : <p className={styles.muted}>Review form is not available on this page.</p>}
-      {product.reviewCount !== undefined && <p>Review count: {product.reviewCount}</p>}
+      {product.reviewCount !== undefined && <p>{product.reviewCount} {product.reviewCount === 1 ? 'review' : 'reviews'}</p>}
     </div>
     <div className={styles.priceRow} role="status" aria-label="Product price"><ProductPrice price={price} size="detail" /></div>
     {children}

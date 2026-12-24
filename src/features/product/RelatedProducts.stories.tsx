@@ -1,6 +1,6 @@
 import { MemoryRouter } from 'react-router-dom'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RelatedProducts } from './RelatedProducts'
+import { RelatedProducts, RelatedProductsSkeleton } from './RelatedProducts'
 import { syntheticRelatedProducts } from './fixtures'
 import { readyPrice } from '../../components/fixtures/products'
 
@@ -13,6 +13,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Populated: Story = {}
 export const Empty: Story = { args: { products: [] } }
+export const Loading: Story = { render: () => <RelatedProductsSkeleton /> }
 export const Single: Story = { args: { products: syntheticRelatedProducts.slice(0, 1) } }
 export const OddCount: Story = { args: { products: syntheticRelatedProducts.slice(0, 5) } }
 export const UnavailablePrices: Story = { args: { priceFor: () => ({ status: 'unavailable' }) } }

@@ -13,9 +13,13 @@
   font-size: var(--ds-font-size-body-m);
   line-height: var(--ds-line-height-body);
   overflow-wrap: anywhere;
+  box-shadow: var(--ds-shadow-overlay);
+  opacity: 0;
+  translate: 0 var(--ds-reveal-distance);
+  transition: opacity var(--ds-motion-fast) var(--ds-ease-exit), translate var(--ds-motion-fast) var(--ds-ease-exit), display var(--ds-motion-fast) allow-discrete, overlay var(--ds-motion-fast) allow-discrete;
 }
 
-.dialog[open] { display: flex; flex-direction: column; }
+.dialog[open] { display: flex; flex-direction: column; opacity: 1; translate: 0; transition-timing-function: var(--ds-ease-enter); }
 .dialog[data-size='fullscreen'] { width: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
 .dialog[data-size='sheet'] { inset: auto 0 0; width: 100%; max-height: 85dvh; margin: 0; border: 0; border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0; overflow: auto; overscroll-behavior: contain; }
 .dialog[data-size='sheet'][open] { display: block; }
@@ -27,7 +31,6 @@
 .title { flex: 1; min-width: 0; margin: 0; font-size: var(--ds-font-size-heading-s); line-height: var(--ds-line-height-heading); }
 .headerStatus { flex: none; margin: 0; color: var(--ds-color-commerce-muted); font-size: var(--ds-font-size-caption); }
 .close { flex: none; width: var(--ds-control-height); padding: var(--ds-space-2); }
-.closeIcon { width: var(--ds-icon-size); height: var(--ds-icon-size); background: currentColor; mask: url('/icons/close.svg') center / contain no-repeat; }
 .body { min-height: 0; padding: var(--ds-space-4); overflow: auto; }
 .footer { flex: none; padding: var(--ds-space-4); border-top: 1px solid var(--ds-color-divider); }
 .dialog[data-size='fullscreen'] .header { align-items: center; gap: var(--ds-space-3); }
@@ -42,8 +45,11 @@
 .dialog[data-size='viewer'] .body { padding: 0; }
 .description { margin-top: 0; color: var(--ds-color-commerce-muted); }
 
+@starting-style {
+  .dialog[open] { opacity: 0; translate: 0 var(--ds-reveal-distance); }
+}
+
 @media (forced-colors: active) {
   .dialog { border-color: CanvasText; }
   .dialog::backdrop { background: Canvas; opacity: 0.7; }
-  .closeIcon { forced-color-adjust: none; background: ButtonText; }
 }

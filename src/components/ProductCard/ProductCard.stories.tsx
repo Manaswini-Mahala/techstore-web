@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import { discountedPrice, readyPrice, syntheticDestination, syntheticProduct } from '../fixtures/products'
 import { ProductCard } from './ProductCard'
+import { ProductCardSkeleton } from './ProductCardSkeleton'
 import type { ProductCardProps } from './ProductCard.types'
 
 const meta = {
@@ -37,6 +38,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Full: Story = {}
+export const SkeletonGrid: Story = { render: () => <ProductCardSkeleton /> }
+export const SkeletonList: Story = { args: { layout: 'list' }, render: () => <ProductCardSkeleton layout="list" /> }
+export const SkeletonSummary: Story = { render: () => <ProductCardSkeleton presentation="summary" /> }
 export const Summary: Story = { args: { presentation: 'summary' } }
 export const List: Story = { args: { layout: 'list' } }
 export const SummaryList: Story = { args: { presentation: 'summary', layout: 'list' } }

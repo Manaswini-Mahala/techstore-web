@@ -34,7 +34,7 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
   const quantityDisabled = !product || !variants.canPurchase || !canMutate || adding || capacity === 0
   const capacityMessage = !product ? 'Choose an available configuration.'
     : product.availability === false || product.stock === 0 ? 'Out of stock.'
-      : !variants.canPurchase ? 'Purchasing SKU configurations is not available yet.'
+      : !variants.canPurchase ? 'Purchasing is unavailable for this option.'
         : capacity === 0 ? 'No more can be added to your cart.'
           : product.stock === undefined ? UNKNOWN_STOCK_MESSAGE : `${capacity} more available to add.`
   const policies = product ? ([
@@ -74,8 +74,8 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
     <p id={`${helpId}-buy`} className={styles.muted}>{canMutate ? 'Buy Now is currently unavailable.' : 'Purchasing and wishlist updates are currently unavailable.'}</p>
     {inCart !== null && <p>In cart: {inCart}</p>}
     <p id={errorId} role="alert">{edited ? error : ''}</p>
-    {policies.length > 0 && <><dl className={styles.policies} aria-label="Supplied delivery and policies">
+    {policies.length > 0 && <><dl className={styles.policies} aria-label="Delivery and policies">
       {policies.map(([label, text, icon]) => <div key={label}><dt><ProductIcon kind={icon} /><span className="ds-visually-hidden">{label}</span></dt><dd>{text}</dd></div>)}
-    </dl>{(!product || !hasDemonstration(product) || showDemonstrationNotice) && <p className={styles.disclosure}>{product && hasDemonstration(product) ? demonstrationDisclosure : 'Supplied policy information; not a verified store promise.'}</p>}</>}
+    </dl>{(!product || !hasDemonstration(product) || showDemonstrationNotice) && <p className={styles.disclosure}>{product && hasDemonstration(product) ? demonstrationDisclosure : 'Policy details are unverified. Confirm with the seller.'}</p>}</>}
   </form>
 }

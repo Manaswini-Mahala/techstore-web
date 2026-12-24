@@ -18,12 +18,12 @@ describe('pure PDP presentation', () => {
     }
     const view = render(<ProductInformation product={enriched} price={{ status: 'unavailable' }} />)
     const highlights = screen.getByLabelText('Product specification highlights')
-    expect(highlights).toHaveTextContent('Sample content, not manufacturer-verified.')
+    expect(highlights).toHaveTextContent('Sample content - not manufacturer-verified.')
     view.rerender(<ProductInformation product={{ ...enriched, specificationHighlights: [
       { key: 'display', label: 'Supplied display', value: 'Authoritative display', icon: 'monitor' },
     ] }} price={{ status: 'unavailable' }} />)
     expect(screen.getByText('Authoritative display')).toBeVisible()
-    expect(screen.queryByText('Sample content, not manufacturer-verified. Confirm details with the seller.')).not.toBeInTheDocument()
+    expect(screen.queryByText('Sample content - not manufacturer-verified.')).not.toBeInTheDocument()
   })
   it('deduplicates images, navigates with keyboard and resets selected media for a new effective product', () => {
     const view = render(<ProductGallery product={{ ...product, images: [product.image!, '/icons/cart.svg', '/icons/cart.svg'] }} />)
@@ -82,7 +82,7 @@ describe('pure PDP presentation', () => {
     render(<ProductInformation product={{ ...product, rating: 0, reviewCount: 0, availability: false, stock: 0 }}
       price={{ status: 'ready', text: 'INR 0.00' }} />)
     expect(screen.getByRole('img', { name: 'Rating: 0 out of 5, 0 reviews' })).toBeVisible()
-    expect(screen.getByText('Review count: 0')).toBeVisible()
+    expect(screen.getByText('0 reviews')).toBeVisible()
     expect(screen.getByRole('status', { name: 'Product price' })).toHaveTextContent('INR 0.00')
     expect(screen.getByText('Review form is not available on this page.')).toBeVisible()
     expect(screen.queryByRole('button', { name: /review/i })).not.toBeInTheDocument()
@@ -115,7 +115,7 @@ describe('pure PDP presentation', () => {
       onAdd={vi.fn()} onWishlist={vi.fn()} /></>)
     expect(screen.getByText('This variant is sold out.')).toBeVisible()
     expect(screen.getByText('Out of stock.')).toBeVisible()
-    expect(screen.queryByText('Purchasing SKU configurations is not available yet.')).not.toBeInTheDocument()
+    expect(screen.queryByText('Purchasing is unavailable for this option.')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled()
   })
 })

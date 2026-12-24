@@ -182,6 +182,29 @@ test('anchored View All is alphabetic, prefix-only, keyboard dismissible and bas
   await expect(page.getByText('1-4 of 4 products', { exact: true })).toBeVisible()
 })
 
+test('refined facet popup overlaps its section and keeps its header fixed while options scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 360 })
+  await page.goto('/')
+  const trigger = page.getByRole('button', { name: 'View all Brands', exact: true })
+  await trigger.click()
+  const popup = page.getByRole('dialog', { name: 'All Brands', exact: true })
+  await expect(popup).toHaveCSS('opacity', '1')
+  const search = popup.getByRole('searchbox')
+  const searchBox = await search.boundingBox()
+  expect(searchBox!.width).toBeGreaterThanOrEqual(260)
+  expect(searchBox!.width).toBeLessThanOrEqual(300)
+  const bounds = await popup.boundingBox()
+  const section = await trigger.locator('..').boundingBox()
+  expect(bounds!.x).toBeLessThan(section!.x + section!.width)
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(1280)
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(360)
+  await popup.getByRole('checkbox').last().scrollIntoViewIfNeeded()
+  expect(Math.abs((await search.boundingBox())!.y - searchBox!.y)).toBeLessThan(1)
+  expect(await popup.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
+  await popup.getByRole('button', { name: 'Close filter options' }).click()
+  await expect(trigger).toBeFocused()
+})
+
 test('three comparison selections remain ordered across pages and allow deselection', async ({ page }) => {
   await page.goto('/')
   const comparisons = page.getByRole('checkbox', { name: /^Compare / })
@@ -296,16 +319,17 @@ test('client-side source mismatches require a document reload instead of switchi
     history.pushState(null, '', '/local')
     window.dispatchEvent(new PopStateEvent('popstate'))
   })
-  await expect(page.getByRole('heading', { name: 'Catalogue reload required', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Refresh required', exact: true })).toBeVisible()
   expect(fixture.catalogueRequests).toHaveLength(1)
-  await page.getByRole('link', { name: 'Reload with this catalogue', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Local product listing', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Refresh page', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Explore our products', exact: true })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('link').first()).toHaveAttribute('href', /source=local$/)
   await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('article')).toHaveCount(6)
   await page.evaluate(() => {
     history.pushState(null, '', '/')
     window.dispatchEvent(new PopStateEvent('popstate'))
   })
-  await expect(page.getByRole('heading', { name: 'Catalogue reload required', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Refresh required', exact: true })).toBeVisible()
   expect(fixture.catalogueRequests).toHaveLength(2)
 })
 
@@ -322,6 +346,22 @@ test('catalogue loading, failure, lifecycle retry and empty catalogue are distin
   await expect(page.getByText('No products are available yet.')).toBeVisible()
   expect(fixture.catalogueRequests).toHaveLength(2)
 })
+
+for (const path of ['/', '/local/']) {
+  test(`${path} failed catalogue retries keep provider details outside storefront copy`, async ({ page, discoveryFixture: fixture }) => {
+    fixture.failures = 2
+    await page.goto(path)
+    await expect(page.getByRole('alert')).toHaveText('Products could not be loaded. Please try again.')
+    await page.getByRole('button', { name: 'Retry products', exact: true }).click()
+    await expect.poll(() => fixture.catalogueRequests.length).toBe(2)
+    await expect(page.getByRole('alert')).toHaveCount(1)
+    await expect(page.getByRole('alert')).toHaveText('Products could not be loaded. Please try again.')
+    await expect(page.locator('body')).not.toContainText(/DummyJSON|local product catalogue|catalogue adapter/i)
+    await page.getByRole('button', { name: 'Retry products', exact: true }).click()
+    await expect(page.getByRole('list', { name: 'Products', exact: true })).toBeVisible()
+    expect(fixture.catalogueRequests).toHaveLength(3)
+  })
+}
 
 test('INR pricing loading and failure never become USD fallback', async ({ page, discoveryFixture: fixture }) => {
   let release = () => {}
@@ -603,7 +643,7 @@ test('comparison stories render and remove synthetic products without runtime or
     await page.waitForFunction((storyId) => document.documentElement.dataset.storybookPrepared === storyId, id)
     await expect(page.getByRole('heading', { name: 'Product Comparison', exact: true }).first()).toBeVisible()
     if (story === 'enriched-specifications') {
-      await expect(page.getByRole('table')).toContainText('Sample content, not manufacturer-verified. Confirm details with the seller.')
+      await expect(page.getByRole('table')).toContainText('Sample content - not manufacturer-verified.')
     } else if (story === 'narrow-sheet') {
       await page.getByRole('button', { name: 'Compare (3/3)', exact: true }).click()
       await expect(page.getByRole('dialog', { name: 'Product Comparison', exact: true })).toBeVisible()

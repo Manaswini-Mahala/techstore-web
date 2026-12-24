@@ -1,0 +1,12 @@
+.group { position: relative; isolation: isolate; display: inline-flex; flex-wrap: wrap; gap: var(--ds-space-1); max-width: 100%; padding: var(--ds-space-1); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-card); background: var(--ds-color-surface-subtle); }
+.indicator { position: absolute; z-index: -1; top: 0; left: 0; width: var(--selection-width); height: var(--selection-height); transform: translate(var(--selection-x), var(--selection-y)); border-radius: var(--ds-radius-control); background: var(--ds-color-action-primary); }
+.group[data-measured='true']:not([data-wrapped='true']) .indicator { transition: transform var(--ds-motion-normal) var(--ds-ease-interaction), width var(--ds-motion-fast) var(--ds-ease-interaction), height var(--ds-motion-fast) var(--ds-ease-interaction); }
+.group .choice { position: relative; min-width: 0; color: var(--ds-color-commerce-text); background: transparent; }
+.group .choice:is([aria-selected='true'], [aria-pressed='true']) { color: var(--ds-color-on-action); }
+.group[data-tabs='true'] { display: flex; }
+.group[data-tabs='true'] .choice { flex: 1 1 auto; }
+.choice:focus-visible { outline-offset: var(--ds-focus-offset-compact); }
+@media (forced-colors: active) {
+  .indicator { background: Highlight; }
+  .group .choice:is([aria-selected='true'], [aria-pressed='true']) { color: HighlightText; outline: 2px solid Highlight; }
+}

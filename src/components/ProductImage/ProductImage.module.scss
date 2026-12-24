@@ -19,6 +19,9 @@
 }
 
 .image { padding: inherit; object-fit: contain; }
+.placeholder { position: absolute; inset: 0; border-radius: inherit; }
+.image { opacity: 0; transition: opacity var(--ds-motion-fast) var(--ds-ease-enter); }
+.image[data-loaded='true'] { opacity: 1; }
 
 .fallback {
   display: grid;

@@ -1,4 +1,5 @@
 import { ProductCard } from '../../components/ProductCard/ProductCard'
+import { ProductCardSkeleton } from '../../components/ProductCard/ProductCardSkeleton'
 import { Button } from '../../components/Button/Button'
 import { buildProductUrl } from '../../domain/utils/product-navigation.js'
 import { selectAddCapacity, canPurchaseProduct } from '../../domain/selectors/cart-selectors.js'
@@ -16,17 +17,23 @@ interface ProductResultsProps {
   readonly formatMoney: CurrencyServiceContract['formatMoney']
   readonly source: ProductSource
   readonly layout: 'grid' | 'list'
+  readonly loadingCount: number
   readonly onRetry: () => void
   readonly onCompare: (id: string, selected: boolean) => void
   readonly onAdd: (product: Readonly<Product>) => void
   readonly onWishlist: (id: string, selected: boolean) => void
 }
 
-export function ProductResults({ products, snapshot, prices, formatMoney, source, layout, onRetry, onCompare, onAdd, onWishlist }: ProductResultsProps) {
+export function ProductResults({ products, snapshot, prices, formatMoney, source, layout, loadingCount, onRetry, onCompare, onAdd, onWishlist }: ProductResultsProps) {
   if (snapshot.status === 'error') return (
     <div><p role="alert">Products could not be loaded. Please try again.</p><Button variant="outline" onClick={onRetry}>Retry products</Button></div>
   )
-  if (snapshot.status !== 'ready') return <p role="status">Loading products...</p>
+  if (snapshot.status !== 'ready') return <>
+    <p role="status" className="ds-visually-hidden">Loading products...</p>
+    <ul className={styles.products} data-layout={layout} aria-hidden="true">
+      {Array.from({ length: loadingCount }, (_, index) => <li key={index}><ProductCardSkeleton layout={layout} /></li>)}
+    </ul>
+  </>
   if (!snapshot.products.length) return <p role="status">No products are available yet.</p>
   if (!products.length) return <p role="status">No products match your filters.</p>
   const commerce = selectCommerceReadiness(snapshot)

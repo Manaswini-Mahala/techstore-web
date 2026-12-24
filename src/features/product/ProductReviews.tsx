@@ -16,9 +16,9 @@ export interface ProductReviewsProps {
 }
 
 function storageMessage(status: string) {
-  if (status === 'full') return `This product has reached the limit of ${SAVED_REVIEW_LIMIT} saved reviews on this device. Your draft has been kept.`
-  if (status === 'invalid-data') return 'Saved review data is invalid and has not been overwritten. Your draft has been kept.'
-  if (status === 'unavailable') return 'Browser storage is unavailable. Your review could not be saved; your draft has been kept.'
+  if (status === 'full') return `You can save up to ${SAVED_REVIEW_LIMIT} reviews per product in this browser. Your draft has been kept.`
+  if (status === 'invalid-data') return 'Saved reviews could not be read and have not been replaced. Your draft has been kept.'
+  if (status === 'unavailable') return 'Your review could not be saved in this browser. Your draft has been kept.'
   return ''
 }
 
@@ -28,7 +28,13 @@ export function ProductReviews({ product, source, storage: suppliedStorage, head
   const [saved, setSaved] = useState(() => storage.read(source, product.id))
   const [feedback, setFeedback] = useState('')
   const [invalid, setInvalid] = useState<string | null>(null)
+  const [confirmation, setConfirmation] = useState<{ status: 'idle' | 'success' | 'error'; revision: number }>({ status: 'idle', revision: 0 })
   const id = useId()
+  useEffect(() => {
+    if (confirmation.status !== 'success') return
+    const timer = setTimeout(() => setConfirmation(value => ({ ...value, status: 'idle' })), 900)
+    return () => clearTimeout(timer)
+  }, [confirmation])
   useEffect(() => {
     function refresh(event: StorageEvent) {
       if (event.key === null || event.key.startsWith('product-discovery.reviews.v1.')) {
@@ -43,11 +49,11 @@ export function ProductReviews({ product, source, storage: suppliedStorage, head
     && product.pdpContentProvenance?.kind !== 'demonstration')
   const message = storageMessage(saved.status) || feedback
   return <div className={styles.reviews}>
-    {product.rating !== undefined && <section className={styles.summary} aria-label="Catalogue rating">
-      <h3>Customer reviews</h3>
+    {product.rating !== undefined && <section className={styles.summary} aria-label="Product rating">
+      <h3>Product reviews</h3>
       <Rating value={product.rating} presentation="stars" />
     </section>}
-    <p className={styles.notice}>Reviews submitted here are saved only on this device. They do not change the catalogue rating.</p>
+    <p className={styles.notice}>Your reviews are saved in this browser only, not published or included in product ratings.</p>
     <form className={styles.form} aria-label="Write a review" noValidate onSubmit={(event) => {
       event.preventDefault()
       const data = new FormData(event.currentTarget)
@@ -57,17 +63,22 @@ export function ProductReviews({ product, source, storage: suppliedStorage, head
       const firstInvalid = fields.find((field) => field && (!field.checkValidity() || (field.name !== 'rating' && !field.value.trim())))
       if (firstInvalid || !validReview(review)) {
         setInvalid(firstInvalid?.name ?? 'name')
-        setFeedback('Enter your name, choose a star rating, and enter review text.')
+        setConfirmation(value => ({ status: 'error', revision: value.revision + 1 }))
+        setFeedback('Enter your name, select a rating and write a review.')
         firstInvalid?.focus()
         return
       }
       setInvalid(null)
       const result = storage.append(source, product.id, review)
-      if (result.status !== 'success') setFeedback(storageMessage(result.status))
+      if (result.status !== 'success') {
+        setFeedback(storageMessage(result.status))
+        setConfirmation(value => ({ status: 'error', revision: value.revision + 1 }))
+      }
       else {
         setSaved(storage.read(source, product.id))
         event.currentTarget.reset()
-        setFeedback('Review saved on this device.')
+        setFeedback('Review saved in this browser.')
+        setConfirmation(value => ({ status: 'success', revision: value.revision + 1 }))
       }
     }}>
       <h3 ref={headingRef} tabIndex={-1}>Write a review</h3>
@@ -91,7 +102,7 @@ export function ProductReviews({ product, source, storage: suppliedStorage, head
         <textarea id={`${id}-text`} className="ds-control" name="text" required maxLength={REVIEW_TEXT_MAX_LENGTH}
           placeholder="Share your experience with this product" aria-invalid={invalid === 'text'} aria-describedby={`${id}-feedback`} />
       </div>
-      <Button type="submit">Submit review</Button>
+      <Button type="submit" status={confirmation.status}>Save review</Button>
       <p id={`${id}-feedback`} role="status" aria-atomic="true">{message}</p>
     </form>
     <div className={styles.list} aria-label="Product reviews">

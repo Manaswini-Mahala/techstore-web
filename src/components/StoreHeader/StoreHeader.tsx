@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import type { ProductSource } from '../../domain/models/product'
 import { Button } from '../Button/Button'
 import { Dialog } from '../Dialog/Dialog'
+import { StateIcon } from '../StateIcon/StateIcon'
 import styles from './StoreHeader.module.scss'
 
 export interface StoreHeaderProps {
@@ -51,7 +52,7 @@ export function StoreHeader({ source, navigation }: StoreHeaderProps) {
         <Button className={styles.toggle} variant="quiet" aria-label="Open navigation"
           aria-haspopup="dialog" aria-controls={menuId} aria-expanded={menu.open}
           onClick={() => setMenu({ location: location.key, open: true })}>
-          <span className={styles.hamburger} aria-hidden="true" />
+          <StateIcon kind="menu" active={menu.open} />
         </Button>
         <Link ref={brand} className={styles.brand} to="/" reloadDocument={source !== 'dummyjson'} aria-label="TechStore home">
           <img src="/icons/laptop.svg" width="32" height="32" alt="" />

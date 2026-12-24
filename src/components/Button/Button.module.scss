@@ -1,6 +1,7 @@
 @use '../../styles' as ds;
 
 .button {
+  @include ds.control;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -37,6 +38,11 @@
 
 .neutral { border-color: var(--ds-color-border); background: var(--ds-color-surface); color: var(--ds-color-commerce-text); }
 .quiet { border-color: transparent; background: transparent; color: var(--ds-color-commerce-muted); }
+.button[data-status='success']:not(:disabled) { border-color: var(--ds-color-success); }
+.button[data-status='error']:not(:disabled) { border-color: var(--ds-color-error); }
+.statusSlot, .confirmation { display: inline-grid; flex: none; place-items: center; width: var(--ds-icon-size); height: var(--ds-icon-size); }
+.confirmation { animation: ds-content-in var(--ds-motion-fast) var(--ds-ease-enter); }
+.confirmation svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .button[data-icon] { flex: none; width: var(--ds-control-height); height: var(--ds-control-height); padding: var(--ds-space-2); }
 .icon { @include ds.icon('arrow-right'); }
 .button[data-icon='previous'] .icon { transform: rotate(180deg); }
@@ -52,6 +58,7 @@
   .primary:hover:not(:disabled) { background: var(--ds-color-action-primary-hover); }
   .secondary:hover:not(:disabled) { background: var(--ds-color-action-secondary-hover); }
   .outline:hover:not(:disabled) { background: var(--ds-color-surface-soft); }
+  .neutral:hover:not(:disabled), .quiet:hover:not(:disabled) { background: var(--ds-color-surface-soft); color: var(--ds-color-action-primary); }
 }
 
 .button:disabled {

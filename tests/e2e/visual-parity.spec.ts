@@ -54,6 +54,10 @@ for (const source of ['local','dummyjson'] as const) {
     await expect(products.getByRole('article')).toHaveCount(width >= 1065 ? 6 : 8)
     const header = page.getByRole('banner')
     const home = header.getByRole('link', { name: 'TechStore home', exact: true })
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore our products')
+    await expect(page.getByText('Browse products and compare features. Sample details are labelled.', { exact: true })).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Local catalogue', exact: true })).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText(/DummyJSON|internal adapter|Runtime foundation|Local product listing/)
     await expect(header).toHaveCSS('height', '65px')
     if (width < 900) {
       await expect(header.getByRole('button', { name: 'Open navigation', exact: true })).toBeVisible()
@@ -61,7 +65,7 @@ for (const source of ['local','dummyjson'] as const) {
     } else {
       await expect(header.getByRole('button', { name: 'Open navigation', exact: true })).not.toBeVisible()
       const links = header.getByRole('navigation', { name: 'Main navigation', exact: true })
-      await expect(links.getByRole('link')).toHaveCount(3)
+      await expect(links.getByRole('link')).toHaveCount(2)
       const brandBox = await home.boundingBox()
       const linksBox = await links.boundingBox()
       expect(Math.abs(brandBox!.y + brandBox!.height / 2 - linksBox!.y - linksBox!.height / 2)).toBeLessThan(1)
@@ -137,7 +141,8 @@ for (const source of ['local','dummyjson'] as const) {
     const menu = page.getByRole('dialog', { name: 'Navigation', exact: true })
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(menu.getByRole('link', { name: 'Products', exact: true })).toHaveAttribute('href', '/')
-    await expect(menu.getByRole('link', { name: 'Local catalogue', exact: true })).toHaveAttribute('href', '/local/')
+    await expect(menu.getByRole('link')).toHaveCount(2)
+    await expect(menu.getByRole('link', { name: 'Local catalogue', exact: true })).toHaveCount(0)
     const account = menu.getByRole('link', { name: 'My account', exact: true })
     await expect(account).toHaveAttribute('href', '/account/profile')
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden')
@@ -152,7 +157,7 @@ for (const source of ['local','dummyjson'] as const) {
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
     await trigger.click()
     await account.click()
-    await expect(page.getByRole('heading', { name: 'Protected page unavailable', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Page unavailable', exact: true })).toBeVisible()
     await expect(menu).not.toBeVisible()
     await expect(page.getByRole('main')).toBeFocused()
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('')
@@ -169,7 +174,8 @@ for (const source of ['local','dummyjson'] as const) {
     await expect(home).toHaveCSS('color', 'rgb(133, 0, 223)')
     await page.setViewportSize({ width: 375, height: 900 })
     await trigger.click()
-    await menu.getByRole('link', { name: source === 'local' ? 'Products' : 'Local catalogue', exact: true }).click()
+    if (source === 'local') await menu.getByRole('link', { name: 'Products', exact: true }).click()
+    else await page.goto('/local/')
     const otherSource = source === 'local' ? 'dummyjson' : 'local'
     await expect(page.getByRole('list', { name: 'Products', exact: true }).getByRole('link').first())
       .toHaveAttribute('href', new RegExp(`source=${otherSource}$`))
@@ -287,9 +293,9 @@ for (const source of ['local','dummyjson'] as const) {
       json:{local:{'VIS-1':supplementary},dummyjson:{'81':supplementary}},
     }))
     await page.goto(detail(source))
-    await expect(page.getByText('Demonstration configurations and supplementary details are not manufacturer-verified. Confirm specifications and policies with the seller.',{exact:true})).toHaveCount(1)
+    await expect(page.getByText('Sample options and details - not manufacturer-verified. Confirm with the seller.',{exact:true})).toHaveCount(1)
     await page.getByRole('tab',{name:'Q&A',exact:true}).click()
-    await expect(page.getByRole('tabpanel',{name:'Q&A',exact:true}).getByText('Example Q&A - not manufacturer-verified',{exact:true})).toBeVisible()
+    await expect(page.getByRole('tabpanel',{name:'Q&A',exact:true}).getByText('Sample Q&A - not manufacturer-verified.',{exact:true})).toBeVisible()
   })
 
   test(`${source} mobile comparison preserves its header status and source typography`, async ({page}) => {

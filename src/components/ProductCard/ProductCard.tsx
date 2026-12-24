@@ -6,6 +6,7 @@ import { Button } from '../Button/Button'
 import { ProductImage } from '../ProductImage/ProductImage'
 import { ProductPrice } from '../ProductPrice/ProductPrice'
 import { Rating } from '../Rating/Rating'
+import { StateIcon } from '../StateIcon/StateIcon'
 import type { ProductCardProps } from './ProductCard.types'
 import styles from './ProductCard.module.scss'
 
@@ -115,7 +116,7 @@ export function ProductCard({
           aria-pressed={wishlist.selected}
           aria-describedby={wishlist.reason ? wishlistReasonId : undefined}
         >
-          <span className={styles.heart} aria-hidden="true" />
+          <StateIcon kind="heart" active={wishlist.selected} />
         </Button>
       )}
     </article>

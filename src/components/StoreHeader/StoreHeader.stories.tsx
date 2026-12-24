@@ -4,7 +4,6 @@ import { StoreHeader } from './StoreHeader'
 
 const navigation = [
   { path: '/', label: 'Products', source: 'dummyjson' },
-  { path: '/local/', label: 'Local catalogue', source: 'local' },
   { path: '/account/profile', label: 'My account', source: null },
 ] as const
 

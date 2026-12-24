@@ -67,7 +67,7 @@ describe('comparison specification presentation', () => {
     expect(row('spec:Zero').values).toEqual(['0', 'Not available'])
     expect(row('spec:False').values).toEqual(['false', 'Not available'])
     for (const key of ['description', 'spec:Zero', 'spec:False']) {
-      expect(row(key).disclosures).toEqual(['Sample content, not manufacturer-verified. Confirm details with the seller.', null])
+      expect(row(key).disclosures).toEqual(['Sample content - not manufacturer-verified.', null])
     }
   })
 })

@@ -38,7 +38,7 @@ export function RouteBoundary({ children }: { children: ReactNode }) {
       return <Navigate to={destination} replace />
     }
     if (access.kind === 'unavailable') {
-      return <section><h1>Protected page unavailable</h1><p role="alert">Your session could not be verified. No protected content or customer operations are available.</p></section>
+      return <section><h1>Page unavailable</h1><p role="alert">Your session could not be verified. Account changes and purchases are unavailable.</p></section>
     }
     if (access.kind !== 'allowed' || runtime.access.policy.kind !== 'protected'
       || runtime.access.policy.source !== policy.source || runtime.access.policy.step !== policy.step) {
@@ -49,5 +49,5 @@ export function RouteBoundary({ children }: { children: ReactNode }) {
 }
 
 function ScopeBoundary({ href }: { href: string }) {
-  return <section><h1>Catalogue reload required</h1><p>A catalogue source is fixed for this document. Switching sources requires a full page load.</p><a href={href}>Reload with this catalogue</a></section>
+  return <section><h1>Refresh required</h1><p>Refresh the page to view these products.</p><a href={href}>Refresh page</a></section>
 }

@@ -2,7 +2,7 @@ import type { Product } from '../../domain/models/product'
 import type { ProductDetailSnapshot } from '../../domain/models/product-detail'
 import type { AvailabilityProps } from '../../components/Availability/Availability'
 
-export const demonstrationDisclosure = 'Demonstration configurations and supplementary details are not manufacturer-verified. Confirm specifications and policies with the seller.'
+export const demonstrationDisclosure = 'Sample options and details - not manufacturer-verified. Confirm with the seller.'
 export function productSpecificationLabel(key: string) {
   return key.replace(/_+/g, ' ').replace(/\b[a-z]+\b/gi, (word) =>
     ['ram', 'sku', 'cpu', 'gpu', 'ssd', 'hdd', 'usb'].includes(word.toLowerCase())

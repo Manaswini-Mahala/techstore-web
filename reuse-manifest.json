@@ -129,9 +129,9 @@
     {
       "source": "styles/tokens.css",
       "destination": "src/styles/tokens.scss",
-      "sha256": "98df1d5f6d8ec4c85ac883567bbfc7309a80c78c02f41ac410ea57a840f0e1c3",
+      "sha256": "93fbc9a0313ac02d99ac0f83060f07618691375997fdd3c66f492864c4bbedb6",
       "kind": "adapted",
-      "adaptation": "Preserve the complete upstream palette and scale; add named card-title, swatch-size and dialog-width tokens for independent React presentation.",
+      "adaptation": "Preserve the complete upstream palette and scale; add named card-title, swatch-size and dialog-width tokens for independent React presentation. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
       "sourceSha256": "edbc5ff77737c3a046806459732c9650098630a5d36c26f011f6031776d479fa"
     },
     {
@@ -1490,8 +1490,8 @@
       "destination": "src/components/ProductCard/ProductCard.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "d5fbc6ec6322aa51df91397e33dbcfba1880110a080663fa5898ce50a185066e"
+      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "7e3c4f85f084b25212b883b88527ab824cdd4d27d36775b9f9d97fa4767840c8"
     },
     {
       "source": "components/product-card/product-card.types.d.ts",
@@ -1506,24 +1506,24 @@
       "destination": "src/components/ProductCard/ProductCard.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
-      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "0ee364cb28a49d5321a36ce7bf4657c8f022d5260e9b5dc479ea6f35e876b337"
+      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "51bd452499e2e4608049589b5efcf4f4e9d613a27c0f4d15b76c0a2ac5012acf"
     },
     {
       "source": "components/product-card/product-card.js",
       "destination": "src/components/ProductImage/ProductImage.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller. Add optional image load/error notifications so Gallery only enables enlargement for successfully loaded media. Existing rendering/fallback consumers remain unchanged. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "37eaa7f8c445c31936f373e508b7c20538b648d1ca5d3911a9143abcd94441f5"
+      "adaptation": "Declarative media fallback and loading attributes; source-keyed local failure lifecycle replaces imperative listeners. Decorative swatch fallback stays text-labeled by its caller. Add optional image load/error notifications so Gallery only enables enlargement for successfully loaded media. Existing rendering/fallback consumers remain unchanged. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "54c6c1c97c33fdbfba47312c1fef1a4d8eaf843b11db37f776c36c449c11901d"
     },
     {
       "source": "components/product-card/product-card.css",
       "destination": "src/components/ProductImage/ProductImage.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
-      "adaptation": "Extract independently scoped media dimensions, object-fit and missing/broken-image fallback styles.",
-      "sha256": "6e5bc4731922573b3b7d349ae277c86d17cc1f4f775b51fca5083b2d96682418"
+      "adaptation": "Extract independently scoped media dimensions, object-fit and missing/broken-image fallback styles. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "b49570f63a4041e2a3b1d764f980e7ee80e7222be7cdf29fe05d7e287f194c65"
     },
     {
       "source": "blocks/product-information/product-information.js",
@@ -1592,16 +1592,16 @@
       "destination": "src/components/SwatchGroup/SwatchGroup.module.scss",
       "sourceSha256": "7e3ab34d2dd978d7cd494f73a98cd440333ed2ef7877aecaeed3f21ec1e4ea6a",
       "kind": "adapted",
-      "adaptation": "Scope swatch styles with existing tokens; preserve selected/unavailable/disabled/focus states and expose native radios in forced colors.",
-      "sha256": "00efc511bf0058aa29a8232d48db3eee1ed1f17d30ab8c20050467a1c2f34821"
+      "adaptation": "Scope swatch styles with existing tokens; preserve selected/unavailable/disabled/focus states and expose native radios in forced colors. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "7b0a457cd506dc14c22eeb1640210817e074b36fa4d4cc67dfa056ce95d4eb5a"
     },
     {
       "source": "scripts/utils/product-discovery-dialog.js",
       "destination": "src/components/Dialog/Dialog.tsx",
       "sourceSha256": "c5f7814b0c020bbc092e4ed9c186b120f092de3f08b794f5b81b04078f3a2b69",
       "kind": "adapted",
-      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior. An optional id associates the responsive header trigger with its dialog; lifecycle behavior is unchanged.",
-      "sha256": "c2ed91f2ef206d74a2a16f8ff3bafb083f0ab2d6753722c8090128582da43b2f",
+      "adaptation": "React-owned native dialog effects replace EDS helpers. Preserve exclusive modal ownership, focus trap/restoration, exact scroll cleanup, Escape and native close; handle Strict Mode without application Event Bus coupling. Gates 4C and 4D add opt-in full-screen and sheet presentation sizes without altering regular sizing or lifecycle behavior. An optional id associates the responsive header trigger with its dialog; lifecycle behavior is unchanged. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "e4071744861ff48480539849357d01e1027a929546a63ca14348951eb9cad73f",
       "additionalSources": [
         {
           "source": "blocks/product-comparison/product-comparison.js",
@@ -1614,32 +1614,32 @@
       "destination": "src/styles/base.scss",
       "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
       "kind": "adapted",
-      "adaptation": "Retain the owned standalone base; selectively port invalid/disabled controls, checkboxes and visually-hidden utility. No EDS block selectors or lifecycle styles.",
-      "sha256": "9313d21865117b9513d47b5d77826c0cd51494b99cdf045205ee2011984ec463"
+      "adaptation": "Retain the owned standalone base; selectively port invalid/disabled controls, checkboxes and visually-hidden utility. No EDS block selectors or lifecycle styles. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "4f2274441a7d80069904c92f7a4504f7c71a1b7eb559cafe3da4ba1f35cd5d4b"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/DiscoveryPage.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. The approved mobile sort sheet joins the same exclusive overlay owner and unchanged sort command; shared applied chips supply filter counts.",
-      "sha256": "cefdc14659c4e183c81d47ee95864d0c8b1f899a59f4fbb38a975a59e7fcb7b0"
+      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. The approved mobile sort sheet joins the same exclusive overlay owner and unchanged sort command; shared applied chips supply filter counts. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "786f466fd52ca092ba878db987c60e99faf74370b1468cbcf477c2066237e5b9"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/DiscoveryToolbar.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants and shared sort validation; retain the desktop select while the approved mobile presentation uses a controlled selection sheet. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "da2cb6725d883e3f8d5927fece1f2e625c0118aaa25765f6c0587d8c9ff02837"
+      "adaptation": "Controlled React result count, sort and view controls replace imperative toolbar construction. Reuse unchanged sort constants and shared sort validation; retain the desktop select while the approved mobile presentation uses a controlled selection sheet. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "4cd91958002dc2476017889b623f24bd158c19b0978d87c091b9876937bd5bb1"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
       "destination": "src/features/discovery/ProductResults.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "4787900a97e4b2ccc30be54fe92e4950b514e777b3d29598d7d86a2919a9b0eb"
+      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "ecfe655c1601217b6509531b6b5a7a729318d828d6bcaa5ee1760086ad8f619a"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
@@ -1654,8 +1654,8 @@
       "destination": "src/features/discovery/FacetOptions.tsx",
       "sourceSha256": "a911ac6980cda78def871958be099962800dc30f261a17683e99ad769cdc4798",
       "kind": "adapted",
-      "adaptation": "Controlled React facets retain three desktop choices, View All, full-catalogue counts, alphabetic groups and case-insensitive prefix search. A native anchored nonmodal popover replaces imperative options dialogs; clean scroll/resize/observer resources and restore keyboard focus. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "8952ee39ea3e1cf99d1cbfd2aa4df4bacc206336659500755ae563dcef74c0fb"
+      "adaptation": "Controlled React facets retain three desktop choices, View All, full-catalogue counts, alphabetic groups and case-insensitive prefix search. A native anchored nonmodal popover replaces imperative options dialogs; clean scroll/resize/observer resources and restore keyboard focus. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "5dd92ba729b0547ef46e7dc8dafa52028bfeb4f16b32e9afb1bbede64ec23712"
     },
     {
       "source": "components/filter-summary/filter-summary.js",
@@ -1686,8 +1686,8 @@
       "destination": "src/features/discovery/Discovery.module.scss",
       "sourceSha256": "0054ec5a045c263b179caf6e02065abbaff8a9c03c7b22c8750421539d8f0765",
       "kind": "adapted",
-      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split and mobile single/two-column behavior. Approved responsive correction restores two equal icon actions in a fixed safe-area-aware bottom bar, with comparison stacked above and matching reserved content space. Card internals are exclusively styled by Gate 4B; preserve domain policies, accessibility and existing regression assertions.",
-      "sha256": "058637769067970ce3d5c8a971b629f9d94eac91fa582ef59d04e51574579970",
+      "adaptation": "Scope collection/toolbar/pagination/progress styles to discovery. Retain existing tokens, desktop 1065px split and mobile single/two-column behavior. Approved responsive correction restores two equal icon actions in a fixed safe-area-aware bottom bar, with comparison stacked above and matching reserved content space. Card internals are exclusively styled by Gate 4B; preserve domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "9e138460a829a7cb9fe0666b05f0f056c43827ca52eddd58d95a3a5286687333",
       "additionalSources": [
         {
           "source": "blocks/advanced-search-filter/advanced-search-filter.css",
@@ -1700,16 +1700,16 @@
       "destination": "src/features/discovery/SearchFilters.module.scss",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Scope filter groups, chips, anchored options and mobile group navigation using existing tokens. Remove EDS wrappers, authored layouts and block selectors; preserve keyboard focus and forced-colors selection cues. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "501e9330337608c905fdc6c77e49706dab1e2507c80d3a4b644907674ec58ba9"
+      "adaptation": "Scope filter groups, chips, anchored options and mobile group navigation using existing tokens. Remove EDS wrappers, authored layouts and block selectors; preserve keyboard focus and forced-colors selection cues. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "7ec3c2629b1076cbcba04ed51c5a03d81402db6a5dfd2c81795d98a0556b43c3"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.css",
       "destination": "src/components/Dialog/Dialog.module.scss",
       "sourceSha256": "88fb697728c497c224c6858c5ab8f66e93a00fd46d88fc9626ad3b3f0dc9584c",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Sheet footers also reserve device safe-area padding for the mobile sort sheet. Regular/full-screen sizing and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants.",
-      "sha256": "4c48eb51cf632fe01e70f8172ae30022c81098986913da2946edc953728a414d",
+      "adaptation": "Retain the owned Gate 4B dialog styles and explicit full-screen size adapted from the mobile filter dialog. Gate 4D adds opt-in bottom-sheet sizing from blocks/product-comparison/product-comparison.css, separately pinned in this manifest. Sheet footers also reserve device safe-area padding for the mobile sort sheet. Regular/full-screen sizing and shared lifecycle remain unchanged; feature CSS never overrides dialog descendants. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "ed37a54615fa3bd61e456a85f219da3412a8553df334704e5f11609fbe257a00",
       "additionalSources": [
         {
           "source": "blocks/product-image-gallery/product-image-gallery.css",
@@ -1742,8 +1742,8 @@
       "destination": "src/features/comparison/ProductComparison.tsx",
       "sourceSha256": "21ff150bc8962189feaeae30a7f4642766d779f8f7fff5711db982e0fc472c59",
       "kind": "adapted",
-      "adaptation": "Replace EDS DOM decoration, context lookup and Event Bus pairing with controlled React presentation. Retain product-only semantic table columns, spanning groups/labels, explicit header associations and focus-aware removal. Reuse shared ProductImage, ProductPrice, Button and native Dialog. Discovery supplies ordered complete-catalogue entries and owns the exclusive mobile overlay choice. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "7e65fda580f9bf13c9ccce4feec0012a05d1bde45ae3330dfe174dd6e4cc9cfb"
+      "adaptation": "Replace EDS DOM decoration, context lookup and Event Bus pairing with controlled React presentation. Retain product-only semantic table columns, spanning groups/labels, explicit header associations and focus-aware removal. Reuse shared ProductImage, ProductPrice, Button and native Dialog. Discovery supplies ordered complete-catalogue entries and owns the exclusive mobile overlay choice. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
+      "sha256": "a5736da3cf5668b0683113e29005a37538342fb4f9b9eb41654b13e03e9a3f80"
     },
     {
       "source": "blocks/product-comparison/product-comparison.css",
@@ -1758,8 +1758,8 @@
       "destination": "src/features/comparison/presentation.test.ts",
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
-      "adaptation": "Translate upstream dynamic-attribute, insertion-order, missing-key and zero-value expectations into isolated pure projection tests; extend explicit numeric-zero/boolean-false scalar cases without modifying domain input validation.",
-      "sha256": "953a97702c7b3041aa8fa2275e7371b73f300e32e117bdb95d42d5ae65ed9494"
+      "adaptation": "Translate upstream dynamic-attribute, insertion-order, missing-key and zero-value expectations into isolated pure projection tests; extend explicit numeric-zero/boolean-false scalar cases without modifying domain input validation. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
+      "sha256": "32e0c0910cefe31c2a4090cfc8f30e53b83b882250604d97469d514b3efb1ab5"
     },
     {
       "source": "test/product-comparison.browser.js",
@@ -1774,8 +1774,8 @@
       "destination": "tests/e2e/discovery.spec.ts",
       "sourceSha256": "ba0c767f6b0a47b812d3369b825060c9c480e198546d928359976ee9e6f6c51d",
       "kind": "adapted",
-      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
-      "sha256": "089d87b70d86d9f3309902e32b9bb4821dd6888f3a1b8b9b24cc3e69f5542921"
+      "adaptation": "Retain the owned Gate 4C browser suite and translate upstream comparison behavior into source-isolated Playwright journeys: ordered complete-catalogue selection, table associations/alignment, missing attributes, removal, responsive sheet/focus lifecycle and shared pricing. Extend exclusive overlay, route cleanup and synthetic Storybook coverage without weakening existing assertions or timeouts. Gate 4E replaces only genuinely implemented PDP pending-heading expectations with selected product headings; existing discovery/comparison assertions and timeouts are retained. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "a8956ac21f3ea362e9253ee9421762000ebcd9882c29ea502e3d683cb9e7877d"
     },
     {
       "source": "scripts/controllers/product-detail-context.js",
@@ -1804,9 +1804,9 @@
     {
       "source": "scripts/controllers/product-detail-context.js",
       "destination": "src/features/product/ProductDetailPage.tsx",
-      "sha256": "d79d1a48bf47faba8fc1fb011c6a72940a77cd92a4163a879bbfc3e05d9a7d70",
+      "sha256": "9eda54cd070ec8f77b49691539288ed7f706e506cc120ab0625bc476406acb58",
       "kind": "adapted",
-      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
       "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b",
       "additionalSources": [
         {
@@ -1826,33 +1826,33 @@
     {
       "source": "blocks/product-information/product-information.js",
       "destination": "src/features/product/ProductInformation.tsx",
-      "sha256": "1e3daef58f9cc0d148279a9d6376dc900affa2c76ea4f0ee9c59f54a14ba55d3",
+      "sha256": "42a04bbd8d849d61ad2ac67e3b8a1f653209212193a1596184863b227dce55fa",
       "kind": "adapted",
-      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Compose shared price/rating/availability components using supplied content, zero values and pure prepared pricing. Route composition owns one product H1; review interaction is honestly deferred. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b"
     },
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.tsx",
-      "sha256": "bd9043c95f434c6813bba8e9f2cd36faf9aaf6791a864a39bf0125bb074aa0b9",
+      "sha256": "7692e357b58e30feb498ae0bf0f03b0b67f7313a2286485e854b24fb5808c7d5",
       "kind": "adapted",
-      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
       "source": "scripts/utils/product-detail-block.js",
       "destination": "src/features/product/presentation.ts",
-      "sha256": "d4afc14d1670ab00c3ce6e2e8c68bcdaa16af71035e37b001220ae4594e4c035",
+      "sha256": "aaae23fd8c9e840f67f8eb34136fca703a96178b29cac35a30cdda47de22ed43",
       "kind": "adapted",
-      "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Retain supplied status/disclosure/highlight labeling behavior as pure React presentation projections. Omit EDS block discovery, element construction, compatibility subscriptions and DOM lifecycle. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "794a544ef3d0ca4e5224d30f733c9a9022e775015eef1d44d5eda0987fa57918"
     },
     {
       "source": "styles/styles.css",
       "destination": "src/features/product/ProductDetail.module.scss",
-      "sha256": "344133b1da64c3721809bc0a85ce770f88fd64f0d4a103881e9e88d57b44ee01",
+      "sha256": "b95d3aa453a6c0a0961c77c0d88b7fc94881f81b9633fe3f96acb85c96c39c4e",
       "kind": "adapted",
-      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Scope approved PDP layout and supporting presentation to CSS Modules: mobile-first single heading, stacked below 900px, gallery with information/actions at 900px and Gallery/Information/Actions at 1100px. Retain shared tokens and left desktop/horizontal mobile thumbnails without global EDS selectors. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
       "sourceSha256": "1bd22d83cefd3c07b41f6ae69c7fdca67f8687f1a14b08919da7cee5d6ea7754",
       "additionalSources": [
         {
@@ -1872,25 +1872,25 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/integration/product.test.tsx",
-      "sha256": "b04ed1dc6104830bd759e6d3da54417abf50b32aa9fda39759ec7eb6a7abb96b",
+      "sha256": "7720dbaeedaea6cdbc46b3dc525509c69a628976f9130b69299b5691b3766a20",
       "kind": "adapted",
-      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions.",
+      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "src/features/product/product-presentation.test.tsx",
-      "sha256": "45fa157e856b8f72f347a783335ae03bede362c435939bfb687a9e7ae8fed407",
+      "sha256": "9d8411b40a9465ab9451d6059dcb35825d064763b9df33b39ab949e380d04ff4",
       "kind": "adapted",
-      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Focused isolated React cases retain gallery deduplication/keyboard/fallback, zero values and quantity boundaries; add scoped retired-completion regressions for the adapted interaction utility. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/e2e/product.spec.ts",
-      "sha256": "6a81696275d4aea8a2605053c9643325cb9172d6da6c21531f87439b4094a24b",
+      "sha256": "3da66af027dbd452b89dc0fb315c92545d1ad286e92d92b05b4f545dde259da1",
       "kind": "adapted",
-      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Adapt synthetic browser cases to both standalone sources, real route lifecycle, optional SKU/deep entry/refresh/new tabs, gallery native Dialog focus/cleanup, disabled customer operations, pricing expiry, original responsive boundaries and isolated stories. All service requests are intercepted and customer/payment/EDS requests prohibited. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
@@ -1935,26 +1935,26 @@
     {
       "source": "blocks/product-tabs/product-tabs.js",
       "destination": "src/features/product/ProductTabs.tsx",
-      "sha256": "d73bbe2f5c7926dfe02d6ee23f808f49ba65cb1d9edad5ca53b089d85d4b8f37",
+      "sha256": "9b63c7a9db2719f3482ccb4a547b939261a7ece9325545d376aa3ec5fe860510",
       "kind": "adapted",
       "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
-      "adaptation": "Adapt tab content, missing-data behavior, manual activation and selected-tab retention into React with explicit local review navigation; use approved factual fallbacks and normalized field disclosures. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Adapt tab content, missing-data behavior, manual activation and selected-tab retention into React with explicit local review navigation; use approved factual fallbacks and normalized field disclosures. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "blocks/product-tabs/product-tabs.css",
       "destination": "src/features/product/ProductTabs.module.scss",
-      "sha256": "4274b70d6fb87a79551fdd4c2d74feb777eea0c07bfffc1418239e14f23f9333",
+      "sha256": "af4a14ee41a0e9e65015e5d91a84f2a35f754b6a4fae174e2476191dd1256099",
       "kind": "adapted",
       "sourceSha256": "c370ba0ef74d55cd0d4ee256b4329475fd3b41d4f1ca8d1197c779f095c48419",
-      "adaptation": "Scope tab typography, navigation, scroll viewport and content styles to a CSS Module using shared standalone tokens. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Scope tab typography, navigation, scroll viewport and content styles to a CSS Module using shared standalone tokens. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "blocks/product-tabs/product-tabs.js",
       "destination": "src/features/product/ProductReviews.tsx",
-      "sha256": "733aba1a2cc4c78c4f036dad5642eec39ed531ccdb94cab812c269164d39e6ec",
+      "sha256": "0ec6ecc4986f3571675ffca796eaa1545d8850de2ab488d6886680490c536be2",
       "kind": "adapted",
       "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
-      "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "blocks/product-tabs/product-tabs.css",
@@ -1967,18 +1967,18 @@
     {
       "source": "blocks/related-products/related-products.js",
       "destination": "src/features/product/RelatedProducts.tsx",
-      "sha256": "6c1f0f7d5eb228b05e0b1259c0371260764c9ef65d25e1fa8368f89ef62543a6",
+      "sha256": "e4d6433ea5e7b0f6f5ab7aa2cbf3acaf3746deaea4240dcba32b35b232904f20",
       "kind": "adapted",
       "sourceSha256": "ba82189254caf738ac316f2444d71af34bcd1839b0023c299052da50d8b314a3",
-      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "blocks/related-products/related-products.css",
       "destination": "src/features/product/RelatedProducts.module.scss",
-      "sha256": "efb2d56665026ba806ab21fa4bf93fa5cf383aaf1b38a5e55524fe1106009432",
+      "sha256": "eeb70aac0a1d8dc84fdb5d2f528d7940fb1bad5de1f89c974de838fdf9e33a91",
       "kind": "adapted",
       "sourceSha256": "f88826880284bde5364f181355eef7bf2d66058f1f80b7e0f80cd60b405fa0a9",
-      "adaptation": "Replace EDS import and global selectors with component-owned carousel styles and the independently styled React ProductCard. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Replace EDS import and global selectors with component-owned carousel styles and the independently styled React ProductCard. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "test/product-review-storage.test.mjs",
@@ -1991,10 +1991,10 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "src/features/product/product-completion.test.tsx",
-      "sha256": "47109a0a0047d535131cbfd54829bee6f156e7ea3fbe470eea900eaf7f71638c",
+      "sha256": "ffb9da5839b2b8900ead8b2d4940d8a6d62b192d29e0f1e6cd4fd83eb068d9fc",
       "kind": "adapted",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd",
-      "adaptation": "Adapt tab, review, storage, carousel and presentation-lifecycle assertions into isolated React tests with synthetic storage and no runtime network."
+      "adaptation": "Adapt tab, review, storage, carousel and presentation-lifecycle assertions into isolated React tests with synthetic storage and no runtime network. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     },
     {
       "source": "blocks/product-information/product-information.js",
@@ -2013,18 +2013,18 @@
     {
       "source": "blocks/product-information/product-information.js",
       "destination": "src/features/product/ProductVariants.tsx",
-      "sha256": "f3b69bad057570b1c70e737c8dec0985f32994fb45a098b8c436c305d54a90ef",
+      "sha256": "8cae6b8f204748a40124a7afc1fa9c1aea0c110cb1970408c4d74b315abd5a7b",
       "kind": "adapted",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
-      "adaptation": "Render existing controlled swatch presentation inside Product Information, including incomplete configurations, using the existing immutable detail context and selectors without another resolver or store. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions."
+      "adaptation": "Render existing controlled swatch presentation inside Product Information, including incomplete configurations, using the existing immutable detail context and selectors without another resolver or store. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy."
     },
     {
       "source": "styles/components.css",
       "destination": "src/components/Button/Button.module.scss",
-      "sha256": "dff7365befc65095ca7492fc449dc028a964c69ba324fa766e89d345107fb9db",
+      "sha256": "394356fae5f44ccc4a067e0baa68c2789324a0ecf5f739b251842ecfc9d49516",
       "kind": "adapted",
       "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
-      "adaptation": "Adapt established shared controls and gallery expand glyph to isolated Sass button/icon variants, preserving labels, focus, disabled controls and reduced-motion behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Adapt established shared controls and gallery expand glyph to isolated Sass button/icon variants, preserving labels, focus, disabled controls and reduced-motion behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
       "additionalSources": [
         {
           "source": "blocks/product-image-gallery/product-image-gallery.css",
@@ -2045,16 +2045,16 @@
       "destination": "src/components/StoreHeader/StoreHeader.tsx",
       "sourceSha256": "43176fe7e77722374ba97f3577e8fdd08fa20673b0730c8a2cca6e8e6b1353f8",
       "kind": "adapted",
-      "adaptation": "Replace EDS decoration/authored navigation with existing owned links and source-aware React navigation. Reuse native Dialog for accessible mobile disclosure, focus trapping, Escape, route/resize cleanup and scroll restoration; retain the desktop 900px transition without adding customer or account workflows.",
-      "sha256": "9618d6d489ed0222f3ee18bee2cc2d9738cdd9488bb599e7889b55caf8ffcff5"
+      "adaptation": "Replace EDS decoration/authored navigation with existing owned links and source-aware React navigation. Reuse native Dialog for accessible mobile disclosure, focus trapping, Escape, route/resize cleanup and scroll restoration; retain the desktop 900px transition without adding customer or account workflows. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "a45f87e240ecd5ff061fe78d90963e8b1a052432a508875e7305622d387bcfec"
     },
     {
       "source": "blocks/header/header.css",
       "destination": "src/components/StoreHeader/StoreHeader.module.scss",
       "sourceSha256": "bd55c50b84dda9cda717b0f15736f648bfffd2eb17ce0f95fc609aa1d7169ea9",
       "kind": "adapted",
-      "adaptation": "Scope EDS header alignment, typography, gutters, hamburger and purple navigation states to a standalone Sass Module. Use sticky mobile positioning without an EDS spacer and the shared native fullscreen dialog; preserve owned navigation routes and the 900px desktop transition.",
-      "sha256": "a0ffd8500de27db598f72b0a29f7e29d9e41fbc2fbb0dfb9244682c4afe2b439"
+      "adaptation": "Scope EDS header alignment, typography, gutters, hamburger and purple navigation states to a standalone Sass Module. Use sticky mobile positioning without an EDS spacer and the shared native fullscreen dialog; preserve owned navigation routes and the 900px desktop transition. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "sha256": "03a07abaee5ccf15dadba6489f494820306439c88d079866d750ce3794c49320"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -2063,6 +2063,22 @@
       "kind": "adapted",
       "adaptation": "Use controlled equal-width Sort/Filter actions and the shared Dialog selection sheet instead of an inline mobile select. Consume existing sort constants/commands and parent overlay ownership; derive filter counts from shared applied chips and retain comparison stacking, keyboard navigation and focus restoration.",
       "sha256": "276c15ef56f19a36c807f363374c871aa9bf9513f565862cbb8f7b60a52f1809"
+    },
+    {
+      "source": "blocks/product-tabs/product-tabs.js",
+      "destination": "src/components/SelectionControl/SelectionControl.tsx",
+      "kind": "adapted",
+      "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
+      "sha256": "4317db4da88d997655a3d9a5637d27fcfa050836f77c1d64a4b8058fe1724562",
+      "adaptation": "Extract migrated manual tab keyboard/selection presentation into shared native-button Tabs and pressed-button SegmentedControl with a local measured indicator. No business state or catalogue behavior. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
+    },
+    {
+      "source": "components/product-card/product-card.css",
+      "destination": "src/components/StateIcon/StateIcon.module.scss",
+      "kind": "adapted",
+      "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
+      "sha256": "936e789d22507a47abfaffc59c9952d71bf5f1ddd8c0835dba3647ba33101ec0",
+      "adaptation": "Extract existing heart masks into fixed-size decorative icon layers; add owned menu/chevron crossfades with reduced-motion and forced-color safeguards. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
     }
   ],
   "schemaVersion": 2

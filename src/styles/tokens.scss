@@ -71,13 +71,29 @@
   --ds-space-8: 32px;
   --ds-space-10: 40px;
 
-  /* Shape and elevation: no new decorative shadows. */
+  /* Approved TechStore surfaces retain the original brand palette. */
   --ds-radius-control: 6px;
   --ds-radius-card: 8px;
   --ds-radius-pill: 999px;
   --ds-radius-authored-button: 2.4em;
   --ds-shadow-none: none;
   --ds-shadow-selected: inset 0 0 0 1px var(--ds-color-action-primary);
+  --ds-shadow-hover: 0 3px 12px rgb(33 9 61 / 7%);
+  --ds-shadow-overlay: 0 8px 28px rgb(33 9 61 / 12%);
+  --ds-color-border-subtle: #e3d9ec;
+  --ds-color-skeleton: #e9e3ef;
+
+  --ds-motion-instant: 100ms;
+  --ds-motion-fast: 150ms;
+  --ds-motion-normal: 250ms;
+  --ds-motion-slow: 350ms;
+  --ds-ease-interaction: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ds-press-scale: 0.98;
+  --ds-reveal-distance: 6px;
+  --ds-icon-blur: 1px;
+  --ds-skeleton-cycle: 1400ms;
 
   /* Layout and controls: content and border-box PDP widths are separate. */
   --ds-container-content: 1200px;

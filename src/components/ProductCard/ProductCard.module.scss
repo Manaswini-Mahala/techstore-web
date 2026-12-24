@@ -15,6 +15,10 @@
   font-size: var(--ds-font-size-product);
   line-height: var(--ds-line-height-body);
   overflow-wrap: anywhere;
+  transition: border-color var(--ds-motion-fast) var(--ds-ease-interaction), box-shadow var(--ds-motion-fast) var(--ds-ease-interaction);
+}
+@media (hover: hover) {
+  .card:hover { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-hover); }
 }
 
 .media { flex: none; border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0; background: var(--ds-color-surface-soft); }
@@ -43,18 +47,6 @@
   border-radius: var(--ds-radius-pill);
 }
 
-.heart {
-  display: block;
-  flex: none;
-  width: var(--ds-icon-size);
-  height: var(--ds-icon-size);
-  background: currentColor;
-  mask: url('/icons/heart.svg') center / contain no-repeat;
-}
-
-.wishlist[aria-pressed='true'] .heart {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21l-8.5-8.2C-2 7.4 5.8-.4 12 5.5c6.2-5.9 14 1.9 8.5 7.3Z'/%3E%3C/svg%3E");
-}
 
 .card[data-presentation='summary'] .title { font-size: var(--ds-font-size-product-title-compact); }
 .card[data-presentation='summary'] .body { display: grid; grid-template-rows: 1fr auto auto; gap: var(--ds-space-2); }
@@ -88,6 +80,11 @@
 .card[data-presentation='full'][data-layout='grid'] .compareAction { grid-row: 1; }
 .card[data-presentation='full'][data-layout='grid'] .addAction { grid-row: 2; }
 
+.card.skeletonCard .media { height: auto; background: var(--ds-color-skeleton); }
+.skeletonCard .title { height: calc(var(--ds-font-size-product-title-card) * var(--ds-line-height-title)); }
+.skeletonCard .price { height: calc(var(--ds-font-size-price-card) * var(--ds-line-height-price)); }
+.skeletonCard:is([data-layout='list'], [data-presentation='summary']) .price { height: calc(var(--ds-font-size-product-title-compact) * var(--ds-line-height-price)); }
+
 @include ds.below(cards) {
   .card[data-layout='list'] { padding: var(--ds-space-2); }
   .card[data-layout='list'] .description { display: none; }
@@ -96,6 +93,5 @@
 @media (forced-colors: active) {
   .card { border-color: CanvasText; }
   .wishlist { border-color: ButtonText; }
-  .heart { forced-color-adjust: none; background: ButtonText; }
   .wishlist[aria-pressed='true'] { outline: 2px solid Highlight; }
 }

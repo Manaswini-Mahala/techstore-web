@@ -1,0 +1,14 @@
+@mixin control {
+  transition:
+    background-color var(--ds-motion-fast) var(--ds-ease-interaction),
+    color var(--ds-motion-fast) var(--ds-ease-interaction),
+    border-color var(--ds-motion-fast) var(--ds-ease-interaction),
+    box-shadow var(--ds-motion-fast) var(--ds-ease-interaction),
+    scale var(--ds-motion-instant) var(--ds-ease-interaction);
+
+  &:active:not(:disabled, [aria-disabled='true']) { scale: var(--ds-press-scale); }
+}
+
+@mixin handoff {
+  animation: ds-content-in var(--ds-motion-normal) var(--ds-ease-enter);
+}
