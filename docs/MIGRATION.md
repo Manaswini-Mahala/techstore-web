@@ -20,7 +20,7 @@ consolidates that sequence without authorizing the next implementation phase.
 | 4F: complete PDP | Closed at `9c358c268f5af17327c7c65685cff8cfa991575c` | Tabs, local reviews, related products and centralized enrichment |
 | 4G: integration, regression and EDS visual parity | Closed at `462db17fe4aa54eb1948d86ea105f19105a47301` | Functional fixes, visual/SCSS migration and manual acceptance |
 | Static discovery deployment | Live on Cloudflare Pages | Deployment preparation baseline `8d891206c980736578daaa7e5761bf94511c5a9b`; live smoke passed |
-| Responsive Header and mobile Sort/Filter | **Manual visual acceptance approved; publication authorized** | Approved presentation-only release; hosted verification pending |
+| Responsive Header and mobile Sort/Filter | **Complete; manually approved and live** | `c1904ef3b9eb72f6db1a73d6739ed0c70460daf5` pushed to `main`; hosted smoke and 26 responsive checks passed |
 | 5A: authentication and commerce assessment | **Prior read-only assessment retained; Phase 5 paused** | Source routing, isolated integration and EDS presentation decisions remain open; not closed |
 | 5B-5F: authentication, Cart, Saved for Later and Wishlist | **Not started; implementation approval required** | Customer-entry and commerce presentation over existing contracts |
 | Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
@@ -156,8 +156,8 @@ documentation changes.
 
 The Header/mobile Sort and Filter correction received **manual visual acceptance
 and authorization to commit/push on 2026-12-24**. It is a presentation-only release,
-not Phase 5 implementation or a new feature gate. Hosted verification follows
-publication and is recorded separately below.
+not Phase 5 implementation or a new feature gate. Publication and hosted
+verification are complete and recorded below.
 
 - `StoreHeader` owns EDS-referenced desktop alignment, typography/gutters and
   purple hover/active/focus states. The 900px hamburger transition uses the
@@ -210,6 +210,54 @@ Production JS is 629.99 kB (191.62 kB gzip), CSS 55.34 kB (9.64 kB gzip).
 Existing large-chunk warnings remain unsuppressed. The approved release includes
 presentation, regression coverage, provenance and documentation only. No unfinished
 Phase 5 implementation is included; both original repositories remain unchanged.
+
+### Responsive publication and hosted acceptance
+
+The approved 24-file release was committed and pushed to `main` as
+`c1904ef3b9eb72f6db1a73d6739ed0c70460daf5`. It includes the previously requested
+deployment milestone and read-only Gate 5A assessment documentation, but no
+authentication, Cart, Wishlist or other Phase 5 implementation. This
+documentation-only follow-up records the successful hosted verification.
+
+The production site at **https://techstore-web.pages.dev/** serves the matching
+production index, JavaScript, CSS, new Sort/Filter icons and Roboto font
+byte-for-byte. The index SHA-256 is
+`90db8604d8a7eef0195f61da1c770fca3573d7ec7cc2c1fd9d29deab22ed6aa4`;
+the entry assets are `index-BSh3uNs-.js` and `index-C-wHK8Je.css`.
+GitHub's status, check-run and deployment endpoints exposed no provider deployment
+record for this commit. Verification therefore establishes served build content,
+not an independently attested Cloudflare deployment ID/Git SHA.
+
+| Read-only responsive release smoke | Result |
+| --- | --- |
+| Local / DummyJSON at 375px / 1280px | Four Chromium journeys; 26 functional checkpoints passed |
+| Header and mobile actions | Purple desktop interaction; menu links/focus/Escape; equal Sort/Filter widths; retained sort, zero-USD filter count and comparison passed |
+| PDP and public data | Listing navigation, direct new tab, refresh, back/forward, consistent INR and decoded images passed |
+| Established responsive widths | 26 additional hosted checks across all 13 established widths and both sources; correct transitions and no horizontal overflow |
+| Currency / catalogue providers | Real Frankfurter responses 200 for both sources; DummyJSON responses 200 only for its catalogue |
+| Customer and commerce restrictions | Zero customer requests; Add to cart / Wishlist / Buy Now disabled; protected account route unavailable |
+| Production network / CSP | Zero unexpected requests, page errors, unexpected console errors, CSP violations or WebSockets |
+| Static routing / notices | Three directory-scoped missing assets returned 404; third-party notices returned 200 |
+
+The four explicit protected-account checks each produced the existing
+`Protected session verification unavailable.` console diagnostic. This API-off
+behavior was asserted separately, not hidden or fixed; discovery and PDP emitted
+no unexpected console errors. Fresh contexts used a GET-only public-origin
+allowlist, with no customer credentials or mutations.
+
+Release finalization reran lint, TypeScript, provenance and production build
+checks. The already approved 780 native / 137 React / 160 browser baseline and
+110 built stories were retained without repeating the expensive unchanged full
+suite. Staged and committed verification covered all 267 snapshots / 278 pinned
+references, 809 raw Git blob identities and 534 canonical attribute/EOL checks.
+Only the two new original SVGs needed LF formatting during staged whitespace
+review; application behavior and existing assertions did not change.
+
+Four additional live screenshots were captured outside Git. Existing bundle
+warnings, public-provider availability, Chromium-only automated coverage and
+simulated rather than physical-device safe areas remain limitations. Both
+original repositories remain clean at their pinned commits. Customer APIs remain
+disabled and Phase 5 remains paused pending separate approval.
 
 ## Gate 5A assessment and approval decisions
 

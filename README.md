@@ -47,8 +47,8 @@ Approved deployment preparations are documented in
 directory-scoped asset errors and publication checks. Static builds reject customer
 API activation in every Vite mode; the local development opt-in is unchanged.
 Font, icon and runtime dependency notices ship at `/THIRD-PARTY-NOTICES.txt`.
-No remote creation, push or deployment was performed during the deployment smoke
-test or Gate 5A assessment.
+The initial deployment smoke test and Gate 5A assessment were read-only.
+The separately approved responsive publication is recorded below.
 
 ## Cloudflare Pages deployment
 
@@ -140,8 +140,14 @@ actions open the shared sort sheet/existing filter dialog. Comparison stacks
 above the fixed safe-area-aware bar; desktop sorting/filtering remains unchanged.
 The [follow-up validation record](docs/MIGRATION.md#responsive-presentation-follow-up)
 documents 780 native, 137 React and 160 browser passes, plus screenshot evidence.
-Manual visual acceptance was approved on 2026-12-24. Publication is authorized;
-the tracker records the subsequent hosted verification. Phase 5 remains paused.
+Manual visual acceptance was approved on 2026-12-24 and the responsive release was
+pushed to `main` as `c1904ef3b9eb72f6db1a73d6739ed0c70460daf5`.
+Cloudflare serves the matching production build. Read-only hosted smoke passed
+four Local/DummyJSON journeys, 26 functional checkpoints and 26 responsive checks.
+Menu/sort/filter/comparison, PDP navigation/refresh/new tabs, INR and images passed;
+customer APIs and commerce remain disabled. The tracker records build fingerprints,
+the expected protected-route diagnostic and verification limitations.
+Phase 5 remains paused; no Phase 5 implementation is included.
 
 ```text
 src/
