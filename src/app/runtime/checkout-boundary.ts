@@ -10,7 +10,7 @@ type Role = CheckoutRole | 'billing'
 type Status = Extract<CheckoutSectionStatus, 'loading' | 'ready' | 'error'>
 
 export function createCheckoutBoundary({
-  state, pricing, configuration, currency, canAccess, entryStatus,
+  state, pricing, configuration, currency, canAccess, entryStatus, submissionEnabled = false,
 }: {
   state: ReturnType<typeof createAppState>
   pricing: ProductPricingServiceContract
@@ -18,6 +18,7 @@ export function createCheckoutBoundary({
   currency: CurrencyServiceContract
   canAccess: () => boolean
   entryStatus: () => string
+  submissionEnabled?: boolean
 }) {
   const registrations = new Map<Role, { token: symbol; status: Status }>()
   let disposed = false
@@ -44,9 +45,9 @@ export function createCheckoutBoundary({
         },
       })
     },
-    getReadiness() {
+    getReadiness(orderOverride?: ReturnType<typeof selectOrder>) {
       const app = state.getState()
-      const order = selectOrder(app, pricing.getSnapshot(), app.checkout, currency, true)
+      const order = orderOverride ?? selectOrder(app, pricing.getSnapshot(), app.checkout, currency, true)
       const input = {
         contactSchema: configuration.contact,
         addressSchema: configuration.address,
@@ -68,14 +69,15 @@ export function createCheckoutBoundary({
       const registered = (['contact', 'address', 'shipping', 'summary'] as const)
         .every((role) => status(role) === 'ready')
         && (app.checkoutDetails.billingSameAsDelivery || status('billing') === 'ready')
+      const paymentReady = !disposed && registered && canAccess() && order.canProceed
+        && entryStatus() === 'ready' && details.valid && paymentDraftReady(state, Date.now(), true)
       return Object.freeze({
         order,
         checkout,
         details,
-        paymentReady: !disposed && registered && canAccess() && order.canProceed
-          && entryStatus() === 'ready' && details.valid && paymentDraftReady(state, Date.now(), true),
-        canSubmit: false as const,
-        deferred: 'Payment workflow/order-context assembly and feature UI are not connected.',
+        paymentReady,
+        canSubmit: submissionEnabled && paymentReady,
+        deferred: submissionEnabled ? null : 'Payment submission is disabled in this runtime.',
       })
     },
     dispose() { disposed = true; registrations.clear() },

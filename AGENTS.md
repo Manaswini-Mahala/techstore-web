@@ -30,7 +30,8 @@
   is only localhost:4191 to localhost:3003. Never enable hosted access implicitly,
   infer anonymous sessions from failures or show USD as an INR error fallback.
 - Checkout/payment consume the same owned schemas and explicit section lifecycle.
-  Keep submission disabled until the full order-context/recovery boundary exists.
+  Permit submission only in approved localhost Phase 6 with complete
+  order-context/recovery assembly and authoritative readiness.
 - Storybook uses synthetic fixtures and mocked services only. Never connect it to
   Railway, customer accounts or the private inbox. Keep outbound requests blocked.
 - Keep native Node tests for reused domain logic; use Vitest for React/adapters
@@ -42,6 +43,17 @@
   approval. Do not copy secrets, customer data, databases or dependency folders.
 
 ## Mandatory design and interaction standards
+
+- All forms, including future Account forms, use touched-field validation through
+  `useFieldValidation` and shared `FormFields` where supported. Keep untouched
+  field errors hidden before submission; validate on blur and revalidate touched
+  fields immediately on change, including cross-field dependencies. Each submit
+  validates all applicable fields and focuses the first enabled invalid control
+  after rendering errors. Reset irrelevant touched/submitted state when switching
+  payment methods or conditional form flows. Reuse authoritative schemas/validators;
+  preserve required indicators, accessible error associations and server errors.
+- Native-only controls such as review ratings/textareas and private test OTPs
+  follow the same shared validation lifecycle without duplicating domain policies.
 
 - All future authentication, Cart, Wishlist, Checkout, Payments, Orders and Account
   UI must reuse shared tokens/primitives rather than recreate controls or motion.
@@ -77,5 +89,7 @@
   states (for example, success for a selection-only control).
 - Read `docs/ARCHITECTURE.md` for when each pattern applies. Phase 5 manual visual
   acceptance and local commit are approved; full regression remains deferred to
-  final migration closure. Hosted customer APIs, push/deployment, payment
-  submission and Phase 6 remain unauthorized.
+  final migration closure. Hosted customer APIs, push/deployment and real payment
+  submission remain unauthorized. Phase 6 localhost implementation and all
+  refinements received manual visual and functional acceptance on 2026-12-26;
+  local closure commit is approved. Do not begin Phase 7 without separate approval.

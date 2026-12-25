@@ -42,6 +42,7 @@ export interface PaymentState {
 export interface PaymentRequestOptions extends CustomerHttpOptions {
   readonly customerId?: string;
   readonly onUnauthorized?: () => void;
+  readonly buyNow?: boolean;
 }
 
 export type PaymentRecoveryStatus = 'success' | 'empty' | 'storage-unavailable'
@@ -124,6 +125,10 @@ export interface PaymentService {
     Promise<PaymentSubmissionResult>;
   submitCartOrder(input: AccountCartPaymentInput, submissionId: string, options?: PaymentRequestOptions):
     Promise<PaymentSubmissionResult>;
+  submitBuyNowOrder(input: PaymentSubmissionInput, submissionId: string, options?: PaymentRequestOptions):
+    Promise<PaymentSubmissionResult>;
+  getBuyNowSubmission(submissionId: string, options?: PaymentRequestOptions): Promise<PaymentSubmissionResult>;
+  getBuyNowUnresolved(source: ProductSource, options?: PaymentRequestOptions): Promise<PaymentSubmissionResult | null>;
   getCartSubmission(submissionId: string, options?: PaymentRequestOptions): Promise<PaymentSubmissionResult>;
   getCartUnresolved(source: ProductSource, options?: PaymentRequestOptions): Promise<PaymentSubmissionResult | null>;
   getSubmission(submissionId: string, options?: PaymentRequestOptions): Promise<PaymentSubmissionResult>;

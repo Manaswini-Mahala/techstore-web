@@ -10,6 +10,13 @@ const drawings: Readonly<Record<string, string>> = {
   battery: 'M2 6h18v12H2z M20 10h2v4h-2 M6 10h3 M7.5 8.5v3 M13 10h3',
   'shield-check': 'M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M7 12l3 3 7-7',
   truck: 'M2 5h12v12H2z M14 9h4l4 4v4h-8 M7 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M18 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+  zap: 'M13 2L3 14h8l-1 8 11-13h-8z',
+  clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M12 6v6l4 2',
+  card: 'M3 5h18v14H3z M3 9h18 M6 15h4',
+  package: 'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5v5',
+  copy: 'M9 9h12v12H9z M5 15H3V3h12v2',
+  upi: 'M4 4h5v5H4z M15 4h5v5h-5z M4 15h5v5H4z M15 15h2v2h3v3h-5 M12 4v5 M4 12h5 M12 12h8 M12 15v5',
+  cod: 'M2 6h20v12H2z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M5 9h1 M18 15h1',
   shield: 'M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z',
   return: 'M3 10a9 9 0 1 1 2 8 M3 3v7h7',
 }

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import type { OrderTotals } from '../../domain/models/order'
 import type { CheckoutState } from '../../domain/models/checkout'
 import { Button } from '../../components/Button/Button'
@@ -14,14 +14,25 @@ export interface OrderSummaryProps {
   readonly onApply: (code: string) => void
   readonly onRemove: () => void
   readonly onRetrySave: () => void
+  readonly actionLabel?: string
+  readonly onProceed?: () => void
+  readonly canProceed?: boolean
+  readonly proceeding?: boolean
+  readonly note?: string
+  readonly showAction?: boolean
+  readonly presentation?: 'checkout'
+  readonly children?: ReactNode
 }
-export function OrderSummary({ totals, coupon, appliedCode, disabled, persistenceWarning, onApply, onRemove, onRetrySave }: OrderSummaryProps) {
+export function OrderSummary({ totals, coupon, appliedCode, disabled, persistenceWarning, onApply, onRemove, onRetrySave,
+  actionLabel = 'Proceed to checkout', onProceed, canProceed = false, proceeding = false,
+  note = 'Checkout and payment are not available yet.', showAction = true, presentation, children }: OrderSummaryProps) {
   const id = useId()
   const toast = useToast()
   const [draft, setDraft] = useState('')
   const pending = coupon.status === 'pending'
-  return <aside className={styles.summary} aria-labelledby={`${id}-title`}>
+  return <aside className={styles.summary} data-presentation={presentation} aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>Order summary</h2>
+    {children}
     <dl>{(['subtotal', 'discount', 'shipping', 'tax', 'total'] as const).map((key) => <div key={key} data-total={key === 'total'}>
       <dt>{key === 'total' ? 'Total payable' : key[0].toUpperCase() + key.slice(1)}</dt>
       <dd>{totals?.[key] ?? 'Unavailable'}</dd>
@@ -39,7 +50,7 @@ export function OrderSummary({ totals, coupon, appliedCode, disabled, persistenc
       {appliedCode && <div><p>Applied coupon: {appliedCode}</p><Button variant="quiet" disabled={disabled || pending} onClick={onRemove}>Remove coupon</Button></div>}
     </form>
     {persistenceWarning && <div><p role="alert">{persistenceWarning}</p><Button variant="outline" disabled={disabled || pending} onClick={onRetrySave}>Retry saving preferences</Button></div>}
-    <Button disabled>Proceed to checkout</Button>
-    <p className={styles.note}>Checkout and payment are not available yet.</p>
+    {showAction && <Button disabled={!onProceed || !canProceed} loading={proceeding} loadingLabel="Checking order..." onClick={onProceed}>{actionLabel}</Button>}
+    {note && <p className={styles.note}>{note}</p>}
   </aside>
 }

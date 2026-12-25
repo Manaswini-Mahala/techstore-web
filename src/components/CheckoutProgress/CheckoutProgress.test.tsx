@@ -11,3 +11,11 @@ it('exposes the current step without enabling unavailable destinations or invent
   expect(screen.getByText('Checkout').closest('li')).toHaveAttribute('aria-current', 'step')
   expect(container.querySelectorAll('[data-kind="check"]')).toHaveLength(1)
 })
+it('shows four completed checkmarks on confirmed orders without enabling navigation', () => {
+  const { container } = render(<CheckoutProgress currentStep="order-confirmation"
+    completedSteps={['cart', 'checkout', 'payment', 'order-confirmation']} unavailableSteps={[]} />)
+  expect(screen.getAllByRole('listitem')).toHaveLength(4)
+  expect(screen.getByText('Order Confirmation').closest('li')).toHaveAttribute('aria-current', 'step')
+  expect(container.querySelectorAll('[data-kind="check"]')).toHaveLength(4)
+  expect(container.querySelector('a, button')).toBeNull()
+})

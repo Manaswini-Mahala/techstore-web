@@ -28,12 +28,25 @@ export function buildCommerceUrl(step, source) {
 }
 
 /** @param {string} source @param {string} orderId */
-export function buildOrderConfirmationUrl(source, orderId) {
+export function buildOrderConfirmationUrl(source, orderId, buyNow = false) {
   if (!isProductSource(source)
     || typeof orderId !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(orderId)) {
     throw new TypeError('Invalid order confirmation reference.');
   }
-  return `${buildCommerceUrl('order-confirmation', source)}?${orderParameter}=${encodeURIComponent(orderId)}`;
+  return `${buildCommerceUrl('order-confirmation', source)}?${orderParameter}=${encodeURIComponent(orderId)}${buyNow ? '&mode=buy-now' : ''}`;
+}
+
+/** @param {'checkout'|'payment'} step @param {ProductSource} source
+ * @param {{productId:string,quantity:number,variantId?:string}} purchase */
+export function buildPurchaseUrl(step, source, purchase) {
+  const url = new URL(buildCommerceUrl(step, source), parsingBase);
+  url.searchParams.set('mode', 'buy-now');
+  url.searchParams.set('productId', purchase.productId);
+  url.searchParams.set('quantity', String(purchase.quantity));
+  if (purchase.variantId !== undefined) url.searchParams.set('variantId', purchase.variantId);
+  const route = readCommerceRoute(url, { count: 1, value: source });
+  if (route.status !== 'selected') throw new TypeError('Invalid purchase intent.');
+  return url.pathname + url.search;
 }
 
 /** @param {string | URL} input @param {{count: number, value: string}} metadata
@@ -55,10 +68,28 @@ export function readCommerceRoute(input, metadata, selection = null) {
   const orderIds = url.searchParams.getAll(orderParameter);
   const orderId = step?.id === 'order-confirmation' && orderIds.length === 1
     && /^[A-Za-z0-9_-]{1,100}$/.test(orderIds[0]) ? orderIds[0] : null;
-  let queryValid = step?.id === 'order-confirmation' ? orderId !== null : url.search === '';
+  const buyNow = url.searchParams.get('mode') === 'buy-now';
+  const productId = url.searchParams.get('productId');
+  const quantityText = url.searchParams.get('quantity') ?? '';
+  const quantity = Number(quantityText);
+  const variantId = url.searchParams.get('variantId');
+  const purchase = buyNow && ['checkout', 'payment'].includes(step?.id ?? '')
+    && productId && productId === productId.trim() && productId.length <= 100
+    && /^[1-9][0-9]*$/.test(quantityText) && Number.isSafeInteger(quantity) && quantity <= 1000
+    && (variantId === null || isVariantIdentifier(variantId))
+    ? Object.freeze({ productId, quantity, ...(variantId === null ? {} : { variantId }) }) : null;
+  let queryValid = step?.id === 'order-confirmation' ? orderId !== null
+    : buyNow ? purchase !== null : url.search === '';
+  if (buyNow || step?.id === 'order-confirmation') {
+    const allowed = step?.id === 'order-confirmation' ? [orderParameter, ...(buyNow ? ['mode'] : [])]
+      : ['mode', 'productId', 'quantity', ...(variantId === null ? [] : ['variantId'])];
+    url.searchParams.forEach((value, key) => {
+      if (!allowed.includes(key) || !value || url.searchParams.getAll(key).length !== 1) queryValid = false;
+    });
+  }
   if (step?.id === 'order-confirmation') {
     url.searchParams.forEach((value, key) => {
-      if (key !== orderParameter || !value) queryValid = false;
+      if (key !== orderParameter && !(buyNow && key === 'mode') || !value) queryValid = false;
     });
   }
   if (!step || !queryValid
@@ -70,6 +101,8 @@ export function readCommerceRoute(input, metadata, selection = null) {
     step: step.id,
     source: metadata.value,
     orderId,
+    purchase,
+    buyNow,
     implemented: checkoutConfig.implementedSteps.includes(step.id),
     message: '',
   });

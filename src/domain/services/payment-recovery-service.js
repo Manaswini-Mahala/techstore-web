@@ -27,15 +27,17 @@ export function validPurchasedLines(lines) {
 
 /** @param {{source: import('../models/product').ProductSource, customerId: string,
  * isCurrent: () => boolean,
+ * namespace?: 'cart'|'buy-now',
  * getStorage?: () => Pick<Storage, 'getItem'|'setItem'|'removeItem'> | null | undefined}} options
  * @returns {import('../models/payment').PaymentRecoveryService} */
 export default function createPaymentRecoveryService({
-  source, customerId, isCurrent, getStorage = () => window.localStorage,
+  source, customerId, isCurrent, getStorage = () => window.localStorage, namespace = 'cart',
 }) {
   if (!isProductSource(source) || !uuid.test(customerId) || typeof isCurrent !== 'function') {
     throw new TypeError('Verified customer recovery scope is required.');
   }
-  const key = `product-discovery.payment-submission.v2.${source}.${customerId}`;
+  if (!['cart', 'buy-now'].includes(namespace)) throw new TypeError('Invalid recovery namespace.');
+  const key = `product-discovery.payment-submission.v2.${source}.${customerId}${namespace === 'buy-now' ? '.buy-now' : ''}`;
   /** @type {Snapshot} */
   let snapshot = Object.freeze({ ticket: null, durable: false, status: 'empty' });
   /** @param {Ticket|null} ticket @param {boolean} durable @param {Status} status */

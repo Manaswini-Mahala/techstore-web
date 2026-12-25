@@ -136,7 +136,10 @@ export function CartPage() {
         persistenceWarning={!['idle', 'success'].includes(app.checkout.persistence.writeStatus) ? 'Your order preferences have not been saved.' : undefined}
         onApply={(code) => preferences(() => runtime.state.applyCoupon(code), 'apply', code)}
         onRemove={() => preferences(runtime.state.removeCoupon, 'remove')}
-        onRetrySave={() => preferences(() => runtime.state.retryCheckoutPersistence())} />
+        onRetrySave={() => preferences(() => runtime.state.retryCheckoutPersistence())}
+        canProceed={runtime.configuration.features.paymentUi && order.canProceed}
+        onProceed={() => { void runtime.orderContext.proceedToCheckout() }}
+        note={runtime.configuration.features.paymentUi ? order.reasons.join(' ') : undefined} />
     </div>
   </section>
 }

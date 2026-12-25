@@ -1,15 +1,64 @@
 # Standalone storefront architecture
 
+## Phase 6 assembly (manually accepted on 2026-12-26)
+
+The completed checkout, independent Buy Now, test payment, confirmation and
+subsequent presentation/validation/reconciliation refinements received manual
+visual and functional acceptance. Local commit on `feature/phase-6-checkout`
+is authorized. This closes Phase 6 only: hosted APIs, real payments/SMS,
+push/deployment and Phase 7 remain disabled or unauthorized. Both original
+repositories stay unchanged; final migration-closure regression remains deferred.
+
+`checkout-controller.ts` adapts the pinned EDS order-context orchestration without
+authored DOM discovery or block lifecycle. One runtime owns its cached publication,
+source/route/customer guards, section registration, coalesced preparation and
+payment workflow. Checkout mounts editable contact/address/shipping/summary
+sections; Payment uses a read-only contact/delivery summary with the same geography
+readiness registrations and no duplicate editable sections. Optional billing
+shares the address schema. Edit/Back retain the validated purchase intent and
+existing durable draft. Payment displays the runtime's authoritative formatted
+total in one primary action; it does not calculate prices or add amounts to
+submission inputs. Simulation controls are test-only and default collapsed;
+recovery controls appear only for actual pending/uncertain evidence.
+React owns only temporary
+interaction/field-validation state. The boundary permits submission only in the
+approved localhost runtime and after complete draft/section/finance readiness.
+
+Independent Buy Now projects one validated URL purchase intent through existing
+cart/order selectors. It does not publish a replacement cart. Coupon validation
+uses that same selection through the existing preferences commands. Regular
+account-cart payment retains full-cart revision, identity and reservation checks;
+Buy Now uses a distinct owned localhost endpoint and recovery namespace. Success
+requires an authoritative owned order. Account-cart cleanup is transactional on
+the backend and followed by controller refresh; Buy Now leaves all cart items
+untouched. Uncertain operations are recovered by GET, never mutation replay.
+
+The Location Service singleton now reads owned same-origin geography responses;
+its validator/cache and independent injectable provider factory remain reusable.
+The bundle contains complete supported IN/US state coverage and explicit city
+results, not legacy sample options. Provider reads occur only during explicit
+preparation. Payment credentials remain ephemeral presentation-only fictional
+inputs and never enter state, transport, storage or diagnostics.
+
+The owned localhost extension and explicit simulated provider preserve the pinned
+backend and SQLite contracts. Default provider rejection and production API-off
+policy remain intact. Phase 6 approval does not authorize hosted activation,
+original-repository changes, push or deployment. Earlier deferred-feature statements
+below describe the accepted Phase 5 baseline, not the Phase 6 implementation.
+
 Status: Gate 4H accepted; Phase 5 implementation and subsequent commerce refinements
-received manual visual acceptance on 2026-12-25. Local commit approved; final
+received manual visual acceptance on 2026-12-25. Phase 6 and all follow-up
+refinements received manual visual and functional acceptance on 2026-12-26.
+Local closure commit approved; final
 migration-closure regression remains deferred. This document records the current
 architecture, not permission to implement the next phase. See the
 [migration tracker](MIGRATION.md) for validation results, limitations and the
 proposed dependency sequence; the [README](../README.md) contains detailed
 runtime and enrichment contracts.
 
-Phase 5 is visually accepted on `feature/phase-5-commerce`. Local review and commit
-are authorized, not pushing, deployment, hosted customer API activation or Phase 6.
+Historical Phase 5 boundary: Phase 5 was visually accepted on
+`feature/phase-5-commerce`; its approval authorized local review/commit, not
+pushing, deployment, hosted customer API activation or Phase 6 at that milestone.
 Shared authentication/account destinations accept only
 validated catalogue source metadata (and authentication's safe `returnTo`).
 Unknown, duplicate and conflicting metadata is rejected before feature rendering.
@@ -94,6 +143,47 @@ replay. Event Bus facts do not replace authoritative state publications.
 Keep reusable JavaScript/declarations alongside strict TypeScript; do not add a
 state library or migrate working algorithms merely for consistency.
 
+## Form validation standard
+
+All current and future forms (including Account) use the shared
+`useFieldValidation` presentation hook with existing schema/domain validation
+results. Untouched fields have no visible errors before submission. Blur marks
+only that field touched; subsequent changes immediately update touched errors,
+including dependent fields. Every submission reveals all applicable errors and
+focuses the first enabled invalid control after React commits the messages.
+Payment method and UPI option changes reset irrelevant validation state.
+
+`FormFields` retains labels, required asterisks, native required attributes and
+error descriptions. Native review rating/textarea and private OTP controls use
+the same lifecycle with their existing constraints. Server errors stay separate;
+client presentation never weakens validation, ownership or submission guards.
+Components own only touched/submission state, not a second business store.
+
+## Order confirmation presentation
+
+The page retains the existing owned-order loading and reconciliation controller.
+Its isolated presentation uses the pinned EDS confirmation hierarchy with shared
+four-stage CheckoutProgress, StateIcon, ProductImage, Button and Toast components.
+An owned SCSS Module restores the 3:2 desktop layout, mobile stacking, green
+success marker, reduced-motion-safe one-shot confetti and purple historical total.
+
+Names, images, quantities, unit prices, line totals, fulfillment and completion
+time come from the confirmed snapshot; historical money is formatted, not
+recalculated. Shipping labels do not imply an estimated arrival date: the snapshot
+has no delivery estimate, so the UI explicitly reports it unavailable. COD remains
+distinct from simulated paid confirmation. Only actual controller errors show
+reconciliation/retry feedback. The outlined View Order Details action is disabled
+until Phase 7 implements its destination; Continue Shopping stays source-aware.
+
+Confirmation loads are coalesced per route/owner to avoid racing recovery-ticket
+acknowledgement. Once an account-cart ticket is gone, confirmation refreshes the
+server cart through the existing commerce GET instead of falling back to legacy
+purchased-line cleanup. The backend already reconciles purchases transactionally.
+Existing tickets still require ownership/submission/order binding before retirement;
+Buy Now never modifies cart lines. Genuine refresh failures render a compact
+notification, not a large synchronization panel. Reload recovery never submits
+payment; unresolved tickets retain their existing GET-only recovery contracts.
+
 ## Product composition
 
 - Discovery resolves products, ordered comparison selections and shared pricing
@@ -161,8 +251,9 @@ Never infer anonymous identity from unavailable authentication. Credentials,
 CSRF, exact origins, ownership, idempotency, revisions and GET-only uncertain
 operation recovery stay in existing domain services/controllers.
 
-Buy Now, unsupported modern-SKU purchasing and payment submission remain disabled.
-Checkout remains `canSubmit: false` until separately approved complete assembly.
+Unsupported modern-SKU purchasing remains disabled. Buy Now and simulated payment
+submission are enabled only in approved localhost Phase 6 with complete
+order-context/recovery assembly. Default and hosted runtimes remain blocked.
 The image CSP adds only `https://cdn.dummyjson.com` to self/data images; no wildcard,
 lookalike origin or unrelated directive relaxation is allowed. Diagnostics stay
 outside storefront routes in an isolated developer story.

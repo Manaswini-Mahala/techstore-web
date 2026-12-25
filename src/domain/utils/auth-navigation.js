@@ -30,11 +30,12 @@ export function validateAuthDestination(value, base) {
     const route = readSharedRouteSource(url);
     return route.status === 'selected' ? `${url.pathname}${url.search}` : null;
   }
-  if (['/order-confirmation', '/local/order-confirmation'].includes(url.pathname)) {
+  if (['/checkout', '/local/checkout', '/payment', '/local/payment',
+    '/order-confirmation', '/local/order-confirmation'].includes(url.pathname)) {
     const route = readCommerceRoute(url, {
       count: 1, value: url.pathname.startsWith('/local/') ? 'local' : 'dummyjson',
     });
-    return route.status === 'selected' && route.step === 'order-confirmation'
+    return route.status === 'selected'
       ? `${url.pathname}${url.search}` : null;
   }
   return (['/', '/local/', '/cart', '/local/cart'].includes(url.pathname)

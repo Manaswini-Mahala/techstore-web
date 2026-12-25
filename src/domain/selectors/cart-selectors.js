@@ -179,8 +179,8 @@ export function selectCartLines(snapshot, pricing) {
 
 /** @template {import('../models/currency').CartPricingInput | null | undefined} Pricing
  * @param {import('../models/commerce').CartSelectionInput} snapshot
- * @param {Pricing} pricing @param {boolean} [accountPaymentsEnabled] */
-export function selectCart(snapshot, pricing, accountPaymentsEnabled = accountCartPaymentsEnabled) {
+ * @param {Pricing} pricing @param {boolean} [accountPaymentsEnabled] @param {boolean} [independent] */
+export function selectCart(snapshot, pricing, accountPaymentsEnabled = accountCartPaymentsEnabled, independent = false) {
   const commerce = selectCommerceReadiness(snapshot);
   const products = new Map(snapshot.products.map((product) => [product.id, product]));
   const lines = selectCartLines(snapshot, pricing).map((line) => (
@@ -210,8 +210,8 @@ export function selectCart(snapshot, pricing, accountPaymentsEnabled = accountCa
           && selectAddCapacity(snapshot, product, entry.variantId) > 0),
       });
     })),
-    canCheckout: (commerce.canUseLegacyCheckout
-      || selectAccountCartCheckout(snapshot, accountPaymentsEnabled))
+    canCheckout: (independent ? commerce.mode === 'account' && commerce.canMutate
+      : commerce.canUseLegacyCheckout || selectAccountCartCheckout(snapshot, accountPaymentsEnabled))
       && verified && lines.length > 0
       && lines.every((line) => !line.issues.length),
     commerce,

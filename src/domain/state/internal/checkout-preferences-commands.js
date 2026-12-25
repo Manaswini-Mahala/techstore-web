@@ -224,6 +224,7 @@ export default function createCheckoutPreferencesCommands({
   /** @param {AppState} snapshot */
   function reconcileCoupon(snapshot) {
     if (!checkoutHydrated || snapshot.status !== 'ready') return;
+    snapshot = { ...snapshot, cart: getState().cart };
     const { source } = /** @type {SourceSelection} */ (getSourceSelection());
     const fingerprint = cartFingerprint(snapshot, source);
     const { appliedCoupon, coupon } = snapshot.checkout;

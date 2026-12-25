@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "dev:manual": "node scripts/manual-acceptance.mjs",
+    "prepare:geography": "node scripts/prepare-geography.mjs",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",

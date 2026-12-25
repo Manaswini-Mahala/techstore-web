@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import type { Ref } from 'react'
 import { Link } from 'react-router-dom'
 import type { FormErrors, FormValues, FieldValue } from '../../domain/models/forms'
 import { authLabels, authPresentation, authSchemas, passwordRequirements } from '../../domain/config/auth-forms.js'
@@ -12,6 +12,7 @@ export interface AuthenticationViewProps {
   readonly mode: AuthenticationMode
   readonly values: FormValues
   readonly errors?: FormErrors
+  readonly validationRef?: Ref<HTMLFormElement>
   readonly pending?: boolean
   readonly checking?: boolean
   readonly disabled?: boolean
@@ -30,10 +31,9 @@ export interface AuthenticationViewProps {
 }
 
 export function AuthenticationView({
-  mode, values, errors = {}, pending, checking, disabled, authenticated, success, error,
+  mode, values, errors = {}, validationRef, pending, checking, disabled, authenticated, success, error,
   resetAvailable, alternateUrl, forgotUrl, onChange, onBlur, onSubmit, onRetry, onContinue, onLogout,
 }: AuthenticationViewProps) {
-  const form = useRef<HTMLFormElement>(null)
   const recovery = mode === 'forgot-password' || mode === 'reset-password'
   const requirements = inspectPasswordRequirements(String(values[mode === 'reset-password' ? 'newPassword' : 'password'] ?? ''))
   return <section className={styles.shell}>
@@ -49,11 +49,10 @@ export function AuthenticationView({
         <p role="status">{authLabels.signedIn}</p>
         <Button disabled={pending} onClick={onContinue}>{authLabels.continue}</Button>
         <Button variant="quiet" disabled={pending} onClick={onLogout}>{authLabels.logout}</Button>
-      </> : !checking && !success && <form ref={form} noValidate onSubmit={(event) => {
+      </> : !checking && !success && <form ref={validationRef} noValidate onSubmit={(event) => {
         event.preventDefault()
         if (disabled || pending) return
         onSubmit()
-        queueMicrotask(() => form.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus())
       }}>
         <FormFields schema={authSchemas[mode]} values={values} errors={errors}
           disabled={disabled || pending} onChange={onChange} onBlur={onBlur} />

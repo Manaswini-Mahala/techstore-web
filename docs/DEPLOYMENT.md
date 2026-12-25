@@ -1,5 +1,14 @@
 # Cloudflare Pages deployment
 
+Phase 6 is localhost-only and manually accepted on 2026-12-26 on
+`feature/phase-6-checkout`. Only local commit is authorized; no push or deployment.
+Checkout/payment presentation does not authorize
+production customer access. Keep `VITE_CUSTOMER_API_ENABLED=false`; static builds
+still reject activation. The owned backend extension, synthetic provider, private
+OTP mechanism and geography middleware run only in the local acceptance launcher.
+No Pages backend origin, Function, secret or CSP relaxation is introduced.
+Neither Phase 5 nor Phase 6 may be pushed or deployed without separate approval.
+
 The static storefront is live at **https://techstore-web.pages.dev/**.
 Gate 4H and the pending content improvements received explicit manual acceptance,
 commit/push/publication approval and successful hosted verification on 2026-12-24.

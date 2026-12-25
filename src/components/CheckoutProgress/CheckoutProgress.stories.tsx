@@ -8,3 +8,4 @@ type Story = StoryObj<typeof meta>
 export const Cart: Story = {}
 export const ConfirmedCart: Story = { args: { currentStep: 'checkout', completedSteps: ['cart'], unavailableSteps: ['payment'] } }
 export const ConfirmedCheckout: Story = { args: { currentStep: 'payment', completedSteps: ['cart', 'checkout'], unavailableSteps: [] } }
+export const OrderConfirmation: Story = { args: { currentStep: 'order-confirmation', completedSteps: ['cart', 'checkout', 'payment', 'order-confirmation'], unavailableSteps: [] } }

@@ -81,7 +81,7 @@ export function createConfiguration(input: unknown, href: string) {
     features: Object.freeze({
       skuCommerce: false as const,
       accountCartPayments: true as const,
-      paymentUi: false as const,
+      paymentUi: input.customerApiEnabled,
       hostedCustomerApi: false as const,
     }),
     fixtureNotice: 'Repository authoring fixtures, validated locally; not verified snapshots of published content.',

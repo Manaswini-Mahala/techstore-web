@@ -4,8 +4,9 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RuntimeContext } from '../../src/app/runtime/runtime-context'
 import { ProductDetailPage } from '../../src/features/product/ProductDetailPage'
+import { ProductActions } from '../../src/features/product/ProductActions'
 import { createProductDetail } from '../../src/features/product/create-product-detail'
-import { syntheticDetailProducts } from '../../src/features/product/fixtures'
+import { syntheticDetailProducts, syntheticVariantState } from '../../src/features/product/fixtures'
 import { normalizeLocalCatalogue } from '../../src/domain/services/product-normalizer.js'
 import { runtimeFixture } from './runtime-fixture'
 import pdpVariantFixture from '../domain/pdp-variant-fixture.js'
@@ -36,6 +37,45 @@ function fixture(url = '/product?productId=preview-laptop&source=local', source:
 }
 
 describe('route-scoped product detail', () => {
+  it('uses touched review validation and focuses the first applicable error on every submission', async () => {
+    const f = fixture()
+    f.show()
+    await act(() => f.runtime.start())
+    fireEvent.click(screen.getByRole('button', { name: 'Write a review' }))
+    const reviews = screen.getByRole('tabpanel', { name: 'Reviews' })
+    const name = within(reviews).getByRole('textbox', { name: 'Reviewer name' })
+    const text = within(reviews).getByRole('textbox', { name: 'Review' })
+    expect(name).not.toHaveAttribute('aria-invalid')
+    fireEvent.blur(name)
+    expect(name).toHaveAttribute('aria-invalid', 'true')
+    expect(text).not.toHaveAttribute('aria-invalid')
+    fireEvent.change(name, { target: { value: 'Synthetic reviewer' } })
+    expect(name).not.toHaveAttribute('aria-invalid')
+    fireEvent.submit(within(reviews).getByRole('form'))
+    expect(within(reviews).getByRole('radio', { name: '1 star' })).toHaveFocus()
+    expect(text).toHaveAttribute('aria-invalid', 'true')
+    fireEvent.click(within(reviews).getByRole('radio', { name: '5 stars' }))
+    fireEvent.submit(within(reviews).getByRole('form'))
+    expect(text).toHaveFocus()
+    fireEvent.change(text, { target: { value: 'Synthetic review' } })
+    expect(text).not.toHaveAttribute('aria-invalid')
+    fireEvent.submit(within(reviews).getByRole('form'))
+    expect(within(reviews).getByText('Synthetic review')).toBeVisible()
+    expect(name).not.toHaveAttribute('aria-invalid')
+  })
+
+  it('allows independent Buy Now quantity when the existing cart is already at its capacity', () => {
+    const onAdd = vi.fn(), onBuy = vi.fn()
+    render(<ProductActions product={syntheticDetailProducts[0]!} variants={syntheticVariantState()}
+      capacity={0} buyCapacity={5} canMutate inCart={5} wishlisted={false}
+      onAdd={onAdd} onBuyNow={onBuy} onWishlist={() => {}} adding={false} wishing={false} />)
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Quantity' }), { target: { value: '2' } })
+    expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Buy Now' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Buy Now' }))
+    expect(onBuy).toHaveBeenCalledWith(2)
+    expect(onAdd).not.toHaveBeenCalled()
+  })
   it('connects eligible related cards to the same guest controller while preserving out-of-stock guards', async () => {
     const f = fixture('/product?productId=PRIMARY&source=local')
     f.catalogue.loadProducts.mockResolvedValue(normalizeLocalCatalogue([

@@ -1,10 +1,11 @@
 @use '../../styles' as ds;
 
-.fields { display: grid; gap: var(--ds-space-4); }
+.fields { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ds-space-4); container: form-fields / inline-size; }
 .field {
+  grid-column: 1 / -1;
   min-width: 0;
   label { display: block; margin-bottom: var(--ds-space-2); font-weight: var(--ds-font-weight-medium); }
-  input:not([type='checkbox']) {
+  input:not([type='checkbox']), select {
     width: 100%;
     min-height: var(--ds-command-height);
     padding: var(--ds-space-2) var(--ds-space-3);
@@ -15,8 +16,11 @@
     &[aria-invalid='true'] { border-color: var(--ds-color-error); }
     &:disabled { background: var(--ds-color-surface-subtle); color: var(--ds-color-muted); }
   }
+  .required { color: var(--ds-color-error); }
+  .label { display: flex; align-items: baseline; gap: var(--ds-space-1); margin-bottom: var(--ds-space-2); label { margin: 0; } }
   &[data-checkbox='true'] label { margin: 0; padding-block: var(--ds-space-3); }
 }
+@container form-fields (min-width: 480px) { .fields[data-layout='schema'] > .field { grid-column: span var(--field-span, 12); } }
 .control {
   position: relative;
   display: flex;

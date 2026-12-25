@@ -370,8 +370,8 @@
       "destination": "src/domain/state/app-state.js",
       "kind": "adapted",
       "sourceSha256": "1a638afcd979a36a2f6680c84ff291d3d070caee5b6e78e4c07df25050cc013e",
-      "sha256": "6076dceee94cc46376060a617ec253151cbde53225dea524dd2d70e0d11ad865",
-      "adaptation": "Retain the owned state factory; complete existing guest catalogue hydration after verified guest activation so the existing validated persistence path is armed."
+      "sha256": "03c006154c087760a9043d92d091758063b93e8d4aeecb1dd205921168413b13",
+      "adaptation": "Retain guest hydration and owned state; add authenticated independent-purchase admission and an active purchase merchandise projection for existing coupon commands, without rewriting the cart."
     },
     {
       "source": "scripts/config/product-source.js",
@@ -490,9 +490,10 @@
     {
       "source": "scripts/models/payment.d.ts",
       "destination": "src/domain/models/payment.d.ts",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "0a09fedc6d4f3fd2776108ea8a04fc8cb35ec75815d3e6cc9216284c2746cc87",
-      "sha256": "0a09fedc6d4f3fd2776108ea8a04fc8cb35ec75815d3e6cc9216284c2746cc87"
+      "sha256": "5b2d72aeb20991cedccb434251cddfcb25504d5811fed37b4c1cc222977e3df6",
+      "adaptation": "Type separately owned Buy Now payment/recovery transport and COD mode selection while preserving existing full-cart contracts."
     },
     {
       "source": "scripts/events/application-events.js",
@@ -628,9 +629,10 @@
     {
       "source": "scripts/selectors/cart-selectors.js",
       "destination": "src/domain/selectors/cart-selectors.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "b49932aa93a39a166d6ffbb38b7f0f69cd2aa9453d9d5887a385d951bd909ca6",
-      "sha256": "b49932aa93a39a166d6ffbb38b7f0f69cd2aa9453d9d5887a385d951bd909ca6"
+      "sha256": "a8040135a4564c4215bd91ceb1a80c9e861e42f16be658c2e2c8981987b50d0f",
+      "adaptation": "Add explicit independent account-purchase readiness without changing regular cart identity, inventory or pricing calculations."
     },
     {
       "source": "scripts/selectors/commerce-selectors.js",
@@ -657,16 +659,18 @@
     {
       "source": "scripts/state/internal/payment-commands.js",
       "destination": "src/domain/state/internal/payment-commands.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "c2883dec1611c1624ee3b504e0972a9ea20c3e7ee1bbaa28cfc05f7b42ff4f74",
-      "sha256": "c2883dec1611c1624ee3b504e0972a9ea20c3e7ee1bbaa28cfc05f7b42ff4f74"
+      "sha256": "1ad715eaa378296a528ab24be9f750ee2ee59431a63dbc8cc8e4fcd36e849c5c",
+      "adaptation": "Route independently admitted purchase intents through distinct submission and GET-recovery methods, retaining customer, dispatch, idempotency and result guards."
     },
     {
       "source": "scripts/services/payment-service.js",
       "destination": "src/domain/services/payment-service.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "9f5a4f1ec5d8004654470e3c0b98e4d8a4ccf2575f90fff81194bb13725e6ad6",
-      "sha256": "9f5a4f1ec5d8004654470e3c0b98e4d8a4ccf2575f90fff81194bb13725e6ad6"
+      "sha256": "37c618171e45419cbed1ccb46bef30701d6f5d3ad79ab0c25642750945bcd713",
+      "adaptation": "Add exact localhost Buy Now and mode-specific COD endpoints using existing credentialed HTTP, CSRF, validation and response contracts."
     },
     {
       "source": "scripts/config/coupons.js",
@@ -742,9 +746,10 @@
     {
       "source": "scripts/services/location-service.js",
       "destination": "src/domain/services/location-service.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "a303eba716431049a6f53ab5e60bd7b4ef61c7afd67795e23563e8e21e654d90",
-      "sha256": "a303eba716431049a6f53ab5e60bd7b4ef61c7afd67795e23563e8e21e654d90"
+      "sha256": "cc72af04d2ee3db61b9c0e4ebf8eb6d7fe8e55188338532322a9696cb822e95e",
+      "adaptation": "Use owned same-origin supported geography for the runtime singleton; retain injectable provider transport, cache and country/state/city validators."
     },
     {
       "source": "scripts/checkout/address.js",
@@ -770,9 +775,10 @@
     {
       "source": "scripts/state/internal/checkout-preferences-commands.js",
       "destination": "src/domain/state/internal/checkout-preferences-commands.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "539f83a8a533b1574faaf34d5a2ad804c8accc2acd72446649301f94a705de5a",
-      "sha256": "539f83a8a533b1574faaf34d5a2ad804c8accc2acd72446649301f94a705de5a"
+      "sha256": "c798257dd702b653d27d78fa891bd712c059f31957fc904cffbbcb73aa2e365e",
+      "adaptation": "Revalidate existing coupons against the active purchase merchandise projection; preserve regular cart behavior and existing discount rules."
     },
     {
       "source": "scripts/services/checkout-persistence-service.js",
@@ -791,9 +797,10 @@
     {
       "source": "scripts/selectors/order-selectors.js",
       "destination": "src/domain/selectors/order-selectors.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "00e24f6afc871882ea4a8a8779c7a3907ef83f388e720a487672a258ffa87c66",
-      "sha256": "00e24f6afc871882ea4a8a8779c7a3907ef83f388e720a487672a258ffa87c66"
+      "sha256": "52afbd70a28cef9e57288deefd979720f2b8c8d450e22aec61a51ecaf5eed49d",
+      "adaptation": "Forward explicit independent-purchase eligibility through the existing authoritative cart and financial selectors."
     },
     {
       "source": "scripts/state/internal/commerce-commands.js",
@@ -942,9 +949,10 @@
     {
       "source": "scripts/utils/product-navigation.js",
       "destination": "src/domain/utils/product-navigation.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "ace0a9f3a739739ebd9fdea37dfb1193a78f6013e70b52665a2b2a7168538623",
-      "sha256": "ace0a9f3a739739ebd9fdea37dfb1193a78f6013e70b52665a2b2a7168538623"
+      "sha256": "689420db4cc6116b3d9192a35c0137e85262db8779dc70e231610d6c9b93ee5e",
+      "adaptation": "Add strict source-aware Buy Now checkout/payment intent and confirmation mode parsing, preserving safe auth return destinations and regular commerce paths."
     },
     {
       "source": "scripts/models/product-detail.d.ts",
@@ -959,8 +967,8 @@
       "destination": "src/domain/utils/auth-navigation.js",
       "kind": "adapted",
       "sourceSha256": "18fe56ad836c673826bd8473264d5ad98d54bceffd6ce5b3c1f0efd634d41a82",
-      "sha256": "7bd61b43265c7c4ef91fa1dc236ddb60978a2edf8c483e0acb187b11cff7a0ac",
-      "adaptation": "Preserve validated catalogue source in shared authentication links and account return destinations."
+      "sha256": "a2e0d75af3e42308baf0f7aed8d975daf6e29b9d370ada61b95ea5457534a40c",
+      "adaptation": "Preserve catalogue source in shared authentication/account links and accept only strictly validated source-specific checkout/payment purchase intents and confirmation return destinations."
     },
     {
       "source": "scripts/config/auth-forms.js",
@@ -1017,16 +1025,18 @@
     {
       "source": "scripts/checkout/payment-workflow.js",
       "destination": "src/domain/checkout/payment-workflow.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "b7017b29f673791a1cc30a01bd30bcda0b4dead1a199459054b7e1ec65502ae3",
-      "sha256": "b7017b29f673791a1cc30a01bd30bcda0b4dead1a199459054b7e1ec65502ae3"
+      "sha256": "2bed60e7530136e62fb0e0b0cdfb4e244a489f981812fb9b48bc6155fae238ab",
+      "adaptation": "Account-cart confirmation without a recovery ticket refreshes the authoritative server cart instead of attempting legacy cleanup. Preserve ticket ownership/binding, legacy cart provenance and GET-only recovery; report genuine refresh failures explicitly."
     },
     {
       "source": "scripts/services/payment-recovery-service.js",
       "destination": "src/domain/services/payment-recovery-service.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "7e26c3020878f7030971bd01a33a47d374ab6256d3470c5b1a4f8b320b4dba8c",
-      "sha256": "7e26c3020878f7030971bd01a33a47d374ab6256d3470c5b1a4f8b320b4dba8c"
+      "sha256": "facfda299422dc6ed188a124d8848321037c90c31e84763c47994c7633e02cdc",
+      "adaptation": "Add a separately owned Buy Now storage namespace without changing ticket schemas, regular account-cart keys or recovery validation."
     },
     {
       "source": "scripts/reset-token-bootstrap.js",
@@ -1344,8 +1354,8 @@
       "destination": "tests/domain/payment-workflow.test.mjs",
       "kind": "adapted",
       "sourceSha256": "0aba66deeaa42f6d392dfa494cebecc63ef618b6c5fdbbc0726067631502cda3",
-      "sha256": "5b7b0142738b598249fe96d191a710ef2c91193540313dfa9069588f036fcc85",
-      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+      "sha256": "90c587a59d9399211f0ce07f11279fc957d1f3f1daf3cba0459530e7cde99965",
+      "adaptation": "Retain original ownership, provenance and GET-only recovery assertions; add account-cart confirmation without a journal and genuine refresh failure cases, proving no cart clearing or payment dispatch."
     },
     {
       "source": "test/coupon-config.test.mjs",
@@ -1399,8 +1409,8 @@
       "destination": "tests/domain/payment-service.test.mjs",
       "kind": "adapted",
       "sourceSha256": "df6d2f102229c0bfe457a4d769abced5c80d21cf085cd37933092f88d281edad",
-      "sha256": "6969cd0188a1a29f9dcdc95bf0e580dace1e44cf8bdd7cc241835d22ddc02a29",
-      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+      "sha256": "541294e5934e213718206a354f306236fc90f91255617cedf833e06ae99aaa6e",
+      "adaptation": "Retain original assertions and adapted fixture URLs; add focused isolated Buy Now endpoint, single-line input and response-validation coverage."
     },
     {
       "source": "test/product-navigation.test.mjs",
@@ -1806,9 +1816,9 @@
     {
       "source": "scripts/controllers/product-detail-context.js",
       "destination": "src/features/product/ProductDetailPage.tsx",
-      "sha256": "bd648a6f6f7b4c28e7eb55d6555fef1225c5a1c3d592643450900ed62348a511",
+      "sha256": "2887d15d1c1107c73dfba845556d7e49c0ddbf4b172d161a0323e23bf9988129",
       "kind": "adapted",
-      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "adaptation": "Retain Phase 5 commerce controls; connect eligible source, variant and quantity-preserving Buy Now navigation to the approved independent localhost checkout controller.",
       "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b",
       "additionalSources": [
         {
@@ -1836,9 +1846,9 @@
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.tsx",
-      "sha256": "a8e78074275c0ae90eab76029c4f360d36bc2fda539c055341025c6856b0de89",
+      "sha256": "554e9043a5c63d070c86720b0e691e8f39468a04c652036d1c1ad68010227b8d",
       "kind": "adapted",
-      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "adaptation": "Retain Phase 5 presentation and cart controls; independently gate Buy Now and purchase quantity without treating existing cart capacity as purchase capacity.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
@@ -1874,9 +1884,9 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/integration/product.test.tsx",
-      "sha256": "d5dd39b5b43a0c74152600c30d5e9263add6a34579a303d552d71930ee864cbd",
+      "sha256": "a79aef48897adf4751fa6023af2d6e595f5a00beea6534ad45fbc41596e93b74",
       "kind": "adapted",
-      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "adaptation": "Retain Phase 5 domain/presentation assertions; add independent Buy Now capacity coverage that would fail when a full cart incorrectly blocks purchasing.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
@@ -1953,7 +1963,7 @@
     {
       "source": "blocks/product-tabs/product-tabs.js",
       "destination": "src/features/product/ProductReviews.tsx",
-      "sha256": "0ec6ecc4986f3571675ffca796eaa1545d8850de2ab488d6886680490c536be2",
+      "sha256": "975d74b566859cf99774d569729db74fb8b3b79ce47d842e73cf236769161efb",
       "kind": "adapted",
       "sourceSha256": "5ad1b67e664f1f2bbd293b65c113ad7f1405b102bd0d33c7adbcde32dccfc375",
       "adaptation": "Adapt supplied-review filtering, accessible review form, unchanged injected review storage and failure feedback; replace document registry with route-owned React presentation and listener cleanup. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
@@ -2001,7 +2011,7 @@
     {
       "source": "blocks/product-information/product-information.js",
       "destination": "src/components/ProductContent/ProductIcon.tsx",
-      "sha256": "5dc07c1b431a780d907cba1d1e632bfd2693a3809b8944ab847eb38cc8277997",
+      "sha256": "6b5bdd642c966436a5366e85d9cd2fd946e933544e42d5c9cad7eedc63a811e5",
       "kind": "adapted",
       "sourceSha256": "c15ef69b05564a3db9e39d08b294a225047aea2f33087c3bcdb62483dc460a2b",
       "adaptation": "Reuse original specification/feature/policy SVG drawings in one source-independent, decorative React presentation component. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
@@ -2109,6 +2119,48 @@
       "sha256": "04e1e6aad51f5d31759ce98fc813f18969a586661f0ced39b8951c43fd493b4a",
       "sourceSha256": "04e1e6aad51f5d31759ce98fc813f18969a586661f0ced39b8951c43fd493b4a",
       "kind": "unchanged"
+    },
+    {
+      "source": "scripts/controllers/order-context.js",
+      "destination": "src/domain/controllers/checkout-controller.ts",
+      "sourceSha256": "d6874806a57705d4300ce2ea00a4b538571282982bb359350a006cc968d612f2",
+      "sha256": "a0650eefb58b780f7f85afe7e49ced38a75adabbac4fa739ae1b34c53b75ea79",
+      "kind": "adapted",
+      "adaptation": "Replace EDS DOM discovery with explicit runtime/section lifecycle and cached framework-independent publication; reuse owned state, selectors, draft, fulfillment, workflow and recovery. Coalesce confirmation loads and expose only genuine cart refresh failures, preserving distinct purchase intents and ownership guards."
+    },
+    {
+      "source": "blocks/contact-information/contact-information.js",
+      "destination": "src/features/checkout/CheckoutPage.tsx",
+      "sourceSha256": "351ea2c63cbebf716a7f0e30f5fa433c18f4139aa4a9b7ed4b197996dde2d360",
+      "sha256": "30bc064c3261cc3f747d5c806b97ead570bb26126df9b3e7cd6a66e0416abd04",
+      "kind": "adapted",
+      "adaptation": "Compose schema-arranged editable Checkout and a distinct Payment stage with read-only delivery/contact, outlined intent-preserving Edit navigation and compact shared order summary, retaining geography readiness and controller commands.",
+      "additionalSources": [
+        {
+          "source": "blocks/delivery-address/delivery-address.js",
+          "sourceSha256": "457e65038101f12dc4413da3ee82318d5f4863bc4cae7f4451f251c4707cce64"
+        },
+        {
+          "source": "blocks/shipping-method/shipping-method.js",
+          "sourceSha256": "a9642229e7a432d04a2cf242e00530d3bd3baffb290a0d86f68fa392c8a099d9"
+        }
+      ]
+    },
+    {
+      "source": "blocks/payment/payment.js",
+      "destination": "src/features/payments/PaymentFields.tsx",
+      "sourceSha256": "3ea1bb688a85aff0d15d84a6032784449de9b4d886593b7ed821a47d521eec7a",
+      "sha256": "14adbc22f620bd35fe177614cb348c454730014f32514a54dc426ed354b3265d",
+      "kind": "adapted",
+      "adaptation": "Move fictional card, non-payable UPI and synthetic COD presentation to clean equal-sized choices, test-only collapsible simulation and one authoritative-amount action; retain ephemeral credentials, intent-scoped verification and contextual GET-only recovery."
+    },
+    {
+      "source": "blocks/order-confirmation/order-confirmation.js",
+      "destination": "src/features/checkout/OrderConfirmationPage.tsx",
+      "sourceSha256": "bf72998277af5a0671c492936b358c643df02070daf68402320bf661cc8ba8ff",
+      "sha256": "62354322ff1e79f95321b20f8458a7227663bc6c4986fc1683e5ed5a45dd4b63",
+      "kind": "adapted",
+      "adaptation": "Restore pinned EDS confirmation hierarchy, responsive 3:2 cards and historical line/totals presentation using shared progress, images, success, Button and Toast primitives. Preserve owned snapshots, source-correct navigation and genuine reconciliation retry; keep estimates unavailable and Phase 7 details navigation disabled."
     }
   ],
   "schemaVersion": 2

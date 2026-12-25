@@ -11,7 +11,7 @@ const owner = (overrides = {}) => ({ isCurrent: () => true, authorizeSubmission:
 const error = (code, uncertain = false) => Object.assign(new Error(code), { code, uncertain });
 const result = (id = submissionId, status = 'successful') => ({ ...customerResult(status), submissionId: id });
 function fixture({ check, discover = async () => null, submit, reconcile = () => true, changed = () => {},
-  storageDenied = false } = {}) {
+  storageDenied = false, mode = 'legacy', refreshAccountCart } = {}) {
   const values = new Map();
   let current = true;
   const recovery = createRecovery({ source: 'local', customerId, isCurrent: () => current,
@@ -22,7 +22,7 @@ function fixture({ check, discover = async () => null, submit, reconcile = () =>
     } });
   const calls = { submissions: [], checks: [], discoveries: 0, reconciliations: [] };
   const workflow = createWorkflow({
-    source: 'local', recovery, createSubmissionId: () => nextId,
+    source: 'local', mode, refreshAccountCart, recovery, createSubmissionId: () => nextId,
     discoverPaymentSubmission: async () => { calls.discoveries += 1; return discover(); },
     checkPaymentSubmission: async (id) => { calls.checks.push(id); return check ? check(id) : result(id); },
     submitPayment: async (choice, id, options) => {
@@ -36,6 +36,36 @@ function fixture({ check, discover = async () => null, submit, reconcile = () =>
   });
   return { workflow, recovery, calls, values, retire: () => { current = false; workflow.retire(); } };
 }
+
+test('account confirmation without a recovery ticket refreshes the server cart, never clears lines or resubmits', async () => {
+  let refreshed = 0;
+  const f = fixture({ mode: 'account-cart', refreshAccountCart: async (isCurrent) => {
+    assert.equal(isCurrent(), true); refreshed += 1;
+  } });
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const completed = await f.workflow.reconcileCompletedOrder(result().order, () => true);
+    assert.equal(completed.cart, 'reconciled');
+    assert.equal(completed.recovery, 'none');
+  }
+  assert.equal(refreshed, 2);
+  assert.deepEqual(f.calls.submissions, []);
+  assert.deepEqual(f.calls.checks, []);
+  assert.deepEqual(f.calls.reconciliations, []);
+  assert.equal(f.values.size, 0);
+});
+
+test('account confirmation preserves confirmed status and reports a genuine GET refresh failure without payment dispatch', async (t) => {
+  const failure = error('CART_UNAVAILABLE');
+  t.mock.method(console, 'error', () => {});
+  const f = fixture({ mode: 'account-cart', refreshAccountCart: async () => { throw failure; } });
+  const completed = await f.workflow.reconcileCompletedOrder(result().order, () => true);
+  assert.equal(completed.cart, 'pending');
+  assert.equal(completed.cleanupCode, 'ACCOUNT_CART_REFRESH_REQUIRED');
+  assert.equal(completed.order.orderId, result().order.orderId);
+  assert.deepEqual(f.calls.submissions, []);
+  assert.deepEqual(f.calls.reconciliations, []);
+  assert.deepEqual(console.error.mock.calls[0].arguments, ['PAYMENT_CART_REFRESH_FAILED', failure]);
+});
 
 test('explicit new payment discovers unresolved work first and persists original lines before one dispatch', async () => {
   const f = fixture();

@@ -321,16 +321,41 @@ export default function createPaymentService({
   }
   /** @type {import('../models/payment').PaymentService} */
   const service = {
+    async submitBuyNowOrder(input, id, options = {}) {
+      validateInput(input, id);
+      if (input.items.length !== 1) throw new PaymentServiceError('INVALID_DATA');
+      const result = await send('/v1/customer/buy-now-orders', options, input, id);
+      if (!validSubmission(result) || result.submissionId !== id
+        || (result.status === 'successful' && result.order.source !== input.source)) {
+        throw new PaymentServiceError('INVALID_DATA', true);
+      }
+      return freeze(result);
+    },
+    async getBuyNowSubmission(id, options = {}) {
+      if (!uuid.test(id)) throw new PaymentServiceError('INVALID_DATA');
+      const result = await send(`/v1/customer/buy-now-submissions/${id}`, options);
+      if (!validSubmission(result) || result.submissionId !== id) throw new PaymentServiceError('INVALID_DATA');
+      return freeze(result);
+    },
+    async getBuyNowUnresolved(source, options = {}) {
+      if (!isProductSource(source)) throw new PaymentServiceError('INVALID_DATA');
+      const result = await send(`/v1/customer/buy-now-submissions?source=${source}`, options);
+      if (!exact(result, ['submission']) || (result.submission !== null
+        && (!validSubmission(result.submission) || !['processing', 'unknown'].includes(result.submission.status)))) {
+        throw new PaymentServiceError('INVALID_DATA');
+      }
+      return result.submission === null ? null : freeze(result.submission);
+    },
     async codVerification(action, input, options = {}) {
       if (!['send', 'resend', 'verify'].includes(action)
         || (action === 'verify' ? !exact(input, ['challengeId', 'code'])
           || typeof input.challengeId !== 'string' || !uuid.test(input.challengeId)
           || typeof input.code !== 'string' || !/^[0-9]{6}$/.test(input.code)
-          : !exact(input, ['mode', 'input']) || !['legacy', 'account-cart'].includes(String(input.mode))
+          : !exact(input, ['mode', 'input']) || !['legacy', 'account-cart', ...(options.buyNow ? ['buy-now'] : [])].includes(String(input.mode))
           || !isRecord(input.input) || !isRecord(input.input.payment) || input.input.payment.method !== 'cod')) {
         throw new PaymentServiceError('INVALID_DATA');
       }
-      const result = await send(`/v1/customer/cod-verification/${action}`, {
+      const result = await send(`/v1/customer/${options.buyNow ? 'buy-now-cod-verification' : 'cod-verification'}/${action}`, {
         ...options, maximumRequestBytes: MAX_CART_PAYMENT_REQUEST_BYTES,
       }, input);
       if (!validCodVerification(result) || result.verified !== (action === 'verify')

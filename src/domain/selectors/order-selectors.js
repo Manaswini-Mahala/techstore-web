@@ -74,7 +74,8 @@ export function calculateOrderTotals(snapshot, coupon = null, shippingMethodId =
 /** @param {readonly {readonly lineTotal: Money | null}[]} lines
  * @param {import('../models/order').OrderTotals} totals
  * @param {import('../models/currency').ExchangeRate} quote
- * @param {Pick<CurrencyService, 'convertMoney'>} currencyService */
+ * @param {Pick<CurrencyService, 'convertMoney'>} currencyService
+ * @param {boolean} [accountPaymentsEnabled] @param {boolean} [independent] */
 export function calculateDisplayTotals(lines, totals, quote, currencyService) {
   if (lines.some((line) => !line.lineTotal
     || line.lineTotal.currency !== quote.target)) throw new Error('Prices unavailable');
@@ -107,8 +108,9 @@ export function selectOrder(
   preferences,
   currencyService,
   accountPaymentsEnabled = false,
+  independent = false,
 ) {
-  const cart = selectCart(snapshot, pricing, accountPaymentsEnabled);
+  const cart = selectCart(snapshot, pricing, accountPaymentsEnabled, independent);
   const { coupon, appliedCoupon } = preferences;
   const calculation = calculateOrderTotals(
     snapshot,

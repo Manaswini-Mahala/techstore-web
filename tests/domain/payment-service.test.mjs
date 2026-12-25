@@ -42,6 +42,25 @@ function fixture(handler = () => json(customerResult()), settings = {}) {
   };
 }
 
+test('independent Buy Now uses owned endpoints and never dispatches a full-cart or legacy order request', async () => {
+  const f = fixture((url) => url.includes('?source=')
+    ? json({ submission: customerResult('unknown') }) : json(customerResult()));
+  const result = await f.rawService.submitBuyNowOrder(paymentInput('card'), submissionId, { customerId });
+  assert.equal(result.status, 'successful');
+  await f.rawService.getBuyNowSubmission(submissionId, { customerId });
+  await f.rawService.getBuyNowUnresolved('local', { customerId });
+  assert.deepEqual(f.calls.map((call) => new URL(call.url).pathname), [
+    '/v1/customer/auth/csrf', '/v1/customer/buy-now-orders',
+    `/v1/customer/buy-now-submissions/${submissionId}`, '/v1/customer/buy-now-submissions',
+  ]);
+  assert.equal(f.payments().length, 1);
+  assert.deepEqual(JSON.parse(f.payments()[0].body), paymentInput('card'));
+  await assert.rejects(f.rawService.submitBuyNowOrder({
+    ...paymentInput('card'), items: [...paymentInput('card').items, { productId: 'P002', quantity: 1 }],
+  }, submissionId, { customerId }), { code: 'INVALID_DATA' });
+  assert.equal(f.payments().length, 1);
+});
+
 test('customer Card, UPI and COD use credentialed transport, fresh single-use CSRF and fixed fulfilment', async () => {
   for (const method of ['card', 'upi', 'cod']) {
     const f = fixture(() => json(customerResult('successful', method, 'local', method === 'upi' ? 'INR' : 'USD')));

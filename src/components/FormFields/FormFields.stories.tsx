@@ -18,3 +18,12 @@ type Story = StoryObj<typeof meta>
 export const Interactive: Story = {}
 export const Invalid: Story = { args: { errors: { email: 'Enter a valid email address.', password: 'Enter your password.' } } }
 export const Disabled: Story = { args: { disabled: true } }
+export const CheckoutGeography: Story = { args: {
+  schema: { version: 1, optionSets: {}, fields: [
+    { id: 'country', label: 'Country', type: 'select', required: true, order: 1, span: 12 },
+    { id: 'state', label: 'State', type: 'select', required: true, order: 2, span: 12 },
+  ] },
+  values: { country: '', state: '' },
+  runtime: { country: { options: [{ value: 'IN', label: 'India (synthetic story)' }], help: 'Validated supported coverage.' },
+    state: { disabled: true, options: [], help: 'Choose a country first.' } },
+} }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useRuntime } from '../../app/runtime/runtime-context'
 import { useAuthState } from '../../hooks/useAuthState'
+import { useFieldValidation } from '../../hooks/useFieldValidation'
 import { initializeValues } from '../../domain/forms/validation.js'
 import { validateAuthForm } from '../../domain/forms/auth-validation.js'
 import { authLabels, authPresentation, authSchemas } from '../../domain/config/auth-forms.js'
@@ -20,8 +21,8 @@ function AuthenticationEntry({ mode }: { mode: AuthenticationMode }) {
   const location = useLocation()
   const navigate = useNavigate()
   const [values, setValues] = useState(() => initializeValues(authSchemas[mode]))
-  const [touched, setTouched] = useState<ReadonlySet<string>>(new Set())
-  const [submitted, setSubmitted] = useState(false)
+  const form = useRef<HTMLFormElement>(null)
+  const validation = useFieldValidation(validateAuthForm(mode, values).errors, form)
   const [feedback, setFeedback] = useState({ error: '', success: '', busy: false })
   const [retryDelay, setRetryDelay] = useState(0)
   const owner = useRef(false)
@@ -94,7 +95,7 @@ function AuthenticationEntry({ mode }: { mode: AuthenticationMode }) {
 
   function submit() {
     if (pending || retryDelay !== 0 || (!recovery && snapshot.status !== 'anonymous')) return
-    setSubmitted(true)
+    validation.submit()
     const checked = validateAuthForm(mode, values)
     if (!checked.valid) return
     const text = (id: string) => String(checked.values[id] ?? '')
@@ -111,10 +112,9 @@ function AuthenticationEntry({ mode }: { mode: AuthenticationMode }) {
     }
   }
 
-  const errors = Object.fromEntries(Object.entries(validateAuthForm(mode, values).errors).filter(([id]) => submitted || touched.has(id)))
   const unavailable = snapshot.status === 'unavailable'
   const missingReset = mode === 'reset-password' && !runtime.getResetToken() && !feedback.success
-  return <AuthenticationView mode={mode} values={values} errors={errors} pending={pending}
+  return <AuthenticationView mode={mode} values={values} errors={validation.errors} validationRef={form} pending={pending}
     checking={!recovery && snapshot.status === 'unknown' && snapshot.operation.phase !== 'failed'}
     disabled={(!recovery && snapshot.status !== 'anonymous')
       || snapshot.operation.failure?.code === 'AUTHENTICATION_DISABLED' || retryDelay !== 0 || missingReset}
@@ -128,7 +128,7 @@ function AuthenticationEntry({ mode }: { mode: AuthenticationMode }) {
       setValues((previous) => ({ ...previous, [id]: value }))
       setFeedback({ error: '', success: '', busy: false })
     }}
-    onBlur={(id) => setTouched((previous) => new Set([...previous, id]))}
+    onBlur={validation.onBlur}
     onSubmit={submit} onRetry={() => { void execute(() => runtime.authentication.restoreSession()) }}
     onContinue={() => {
       if (snapshot.status === 'authenticated' && !pending) void navigate(destination, { replace: true })

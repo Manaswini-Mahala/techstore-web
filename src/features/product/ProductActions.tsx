@@ -23,10 +23,14 @@ export interface ProductActionsProps {
   readonly wishlistStatus?: ButtonProps['status']
   readonly onAdd: (quantity: number) => void
   readonly onWishlist: () => void
+  readonly onBuyNow?: (quantity: number) => void
+  readonly buyCapacity?: number
+  readonly buying?: boolean
   readonly showDemonstrationNotice?: boolean
 }
 
-export function ProductActions({ product, variants, canMutate, capacity, inCart, wishlisted, adding, wishing, addStatus, wishlistStatus, onAdd, onWishlist, showDemonstrationNotice = true }: ProductActionsProps) {
+export function ProductActions({ product, variants, canMutate, capacity, inCart, wishlisted, adding, wishing, addStatus, wishlistStatus, onAdd, onWishlist,
+  onBuyNow, buyCapacity = 0, buying = false, showDemonstrationNotice = true }: ProductActionsProps) {
   const [quantity, setQuantity] = useState('1')
   const [edited, setEdited] = useState(false)
   const errorId = useId()
@@ -34,8 +38,8 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
   const quantityInput = useRef<HTMLInputElement>(null)
   const value = Number(quantity)
   const error = !Number.isSafeInteger(value) || value <= 0 ? 'Enter a positive whole-number quantity.'
-    : value > capacity ? `You can add ${capacity} more to your cart.` : ''
-  const quantityDisabled = !product || !variants.canPurchase || !canMutate || adding || capacity === 0
+    : value > Math.max(capacity, buyCapacity) ? `You can add ${capacity} more to your cart.` : ''
+  const quantityDisabled = !product || !variants.canPurchase || !canMutate || adding || buying || Math.max(capacity, buyCapacity) === 0
   const capacityMessage = !product ? 'Choose an available configuration.'
     : product.availability === false || product.stock === 0 ? 'Out of stock.'
       : !variants.canPurchase ? 'Purchasing is unavailable for this option.'
@@ -48,7 +52,7 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
   return <form className={styles.actions} aria-label="Product actions" noValidate onSubmit={(event) => {
     event.preventDefault()
     setEdited(true)
-    if (!quantityDisabled && !error) onAdd(value)
+    if (!quantityDisabled && !error && value <= capacity) onAdd(value)
   }}>
     <fieldset className={styles.quantity} disabled={quantityDisabled}>
       <legend>Quantity</legend>
@@ -58,10 +62,10 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
           if (event.detail === 0 && value === 2) quantityInput.current?.focus()
         }}>-</Button>
       <input ref={quantityInput} className="ds-control" aria-label="Quantity" type="number" min="1" step="1" required
-        max={product?.stock === undefined ? undefined : Math.max(1, capacity)}
+        max={product?.stock === undefined ? undefined : Math.max(1, capacity, buyCapacity)}
         value={quantity} aria-invalid={edited && Boolean(error)} aria-describedby={`${helpId} ${errorId}`}
         onChange={(event) => changeQuantity(event.currentTarget.value)} />
-      <Button variant="outline" aria-label="Increase quantity" disabled={Boolean(error) || value >= capacity}
+      <Button variant="outline" aria-label="Increase quantity" disabled={!Number.isSafeInteger(value) || value >= Math.max(capacity, buyCapacity)}
         onClick={(event) => {
           changeQuantity(String(value + 1))
           if (event.detail === 0 && value + 1 >= capacity) quantityInput.current?.focus()
@@ -70,12 +74,15 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
     {product && <Availability className={styles.availabilityIndicator} {...availabilityPresentation(product)} />}
     <p id={helpId} role="status">{capacityMessage}</p>
     <div className={styles.commands}>
-    <Button type="submit" status={addStatus} disabled={quantityDisabled || Boolean(error)} loading={adding} loadingLabel="Adding...">Add to cart</Button>
-    <Button disabled aria-describedby={`${helpId}-buy`}>Buy Now</Button>
+    <Button type="submit" status={addStatus} disabled={quantityDisabled || Boolean(error) || value > capacity} loading={adding} loadingLabel="Adding...">Add to cart</Button>
+    <Button disabled={!onBuyNow || quantityDisabled || !Number.isSafeInteger(value) || value <= 0 || value > buyCapacity}
+      loading={buying} aria-describedby={`${helpId}-buy`} onClick={() => onBuyNow?.(value)}>Buy Now</Button>
     <Button variant="outline" status={wishlistStatus} disabled={!product || !canMutate || wishing} loading={wishing} loadingLabel="Updating wishlist..."
       aria-pressed={wishlisted} onClick={onWishlist}><StateIcon kind="heart" active={wishlisted} />{wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}</Button>
     </div>
-    <p id={`${helpId}-buy`} className={styles.muted}>{canMutate ? 'Buy Now is currently unavailable.' : 'Purchasing and wishlist updates are currently unavailable.'}</p>
+    <p id={`${helpId}-buy`} className={styles.muted}>{onBuyNow && buyCapacity > 0
+      ? 'Buy Now purchases only this selection. Your cart stays unchanged.'
+      : canMutate ? 'Buy Now requires verified stock and an available local checkout.' : 'Purchasing and wishlist updates are currently unavailable.'}</p>
     {inCart !== null && <p>In cart: {inCart}</p>}
     <p id={errorId} role="alert">{edited ? error : ''}</p>
     {policies.length > 0 && <><dl className={styles.policies} aria-label="Delivery and policies">

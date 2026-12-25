@@ -1,5 +1,138 @@
 # Migration tracker and next-phase proposal
 
+## Phase 6 closure - 2026-12-26
+
+Phase 6 manual visual and functional acceptance is **approved**, including
+checkout, independent Buy Now, simulated payments, synthetic COD, confirmation
+and all subsequent UI, touched-field validation and reconciliation refinements.
+Gates 6B-6F are complete. The user authorized a local closure commit on
+`feature/phase-6-checkout`, based on accepted Phase 5 commit
+`65b47a575009760dc74adc26fe3114dc9aa66df3`.
+
+Hosted customer APIs and real payments/SMS remain disabled. Both original
+repositories remain unchanged. No push, deployment or Phase 7 implementation is
+authorized. Comprehensive regression remains reserved for final migration closure;
+the focused and full-catalogue evidence below supports this accepted local phase.
+
+### Confirmation reconciliation follow-up
+
+Investigated the false pending state: account-cart confirmation with an already
+acknowledged/missing recovery ticket fell back to legacy purchased-line cleanup,
+which cannot reconcile authenticated account carts. It now refreshes the owned
+server snapshot with GET. Coalesced confirmation loads prevent duplicate mounts
+from racing ticket acknowledgement.
+
+Removed the normal large synchronization panel and its button. Only genuine cart
+refresh failures show compact feedback; unresolved ticket provenance stays intact,
+and reloads recover through reads only. Buy Now preserves matching and unrelated
+cart entries. Remaining confirmation styling is unchanged.
+
+Validation: **25 native workflow + 14 focused React/controller tests passed**;
+owned presentation/integration lint and TypeScript passed. Localhost checks
+confirmed normal cart/Buy Now views without the panel and zero payment/cart
+mutations. An injected failed cart GET produced a 43.5px compact notification;
+reloading recovered with no payment POST. No full regression, new payment,
+deployment or Phase 7 work.
+
+### Order Confirmation visual parity
+
+Restored the pinned EDS centered success hierarchy, one-shot decorative confetti,
+horizontal reference/copy/date/status card, 3:2 details/delivery layout, recorded
+product thumbnails and aligned historical finance rows with a purple total.
+Shared progress now presents all four stages. Delivery/contact, payment and
+What's Next cards stack on mobile. View Order Details remains outlined and
+disabled; Continue Shopping uses the shared primary Button.
+
+No controller, payment, ownership, persistence or reconciliation contract changed.
+Delivery estimates are explicitly unavailable instead of invented; only genuine
+controller warnings appear. Test-payment and COD acceptance copy stay accurate.
+
+Validation: **14 focused tests passed**, changed-file lint and TypeScript passed.
+Desktop/mobile visual checks at 1280px and 375px used existing owned synthetic
+card/COD orders: four checkmarks/full-width progress, 3:2/stacked layout, recorded
+totals, loaded historical thumbnails and disabled outlined details action passed.
+Reduced motion, no horizontal overflow and no page errors were checked. No new
+payments, full regression or evidence packages; servers remain available.
+
+### Permanent touched-field validation
+
+Authentication, Checkout, Payment and native review controls now share the
+`useFieldValidation` presentation lifecycle. Untouched errors stay hidden before
+submission; blur validates one field and changes immediately revalidate touched
+fields. Every submission reveals applicable errors and focuses the first enabled
+invalid control. Invalid checkout fields block progression before preparation;
+existing controller and server guards remain intact. Payment method/UPI-option
+changes reset irrelevant validation. The mandatory standard in AGENTS and
+architecture documentation applies to future Account forms.
+
+Validation: **25 focused tests passed**, changed-file lint and TypeScript passed.
+No full regression or browser evidence packages were run. Both original
+repositories remain unchanged and localhost servers remain available for review.
+
+### Manual-review UI corrections (2026-12-26)
+
+Final refinements use an outlined transparent Edit button, equal-sized clean
+payment labels, a default-collapsed accessible Payment simulation panel and one
+full-width authoritative-amount payment/COD action. Normal Cancel/status-check
+actions are removed; GET-only recovery remains contextual. Shared progress fills
+the available width across Cart, Checkout and Payment.
+
+Validation: **12 focused tests passed**, TypeScript and lint passed, and fresh-draft
+desktop/mobile smoke journeys at 1280px and 375px passed Checkout → Payment →
+Edit/Back to Checkout with preserved Buy Now details and intent. Verified equal
+method geometry, simulation expansion/default Success, authoritative amount labels,
+transparent Edit styling, full-width progress and no horizontal overflow or page
+errors. No payments were submitted during this refinement smoke.
+
+Separated Checkout editing from Payment selection/fields; added compact read-only
+delivery/contact with intent-aware Edit and Back. Restored compact progress,
+schema-based desktop field rows/mobile stacking, shared delivery/payment icons,
+selected states, required-field asterisks and an integrated purple-total Order
+Summary. No controller, draft, finance, payment or security contract was changed.
+Thirteen focused component cases, lint and TypeScript passed. Short 1280px/375px
+Checkout → Payment → Back smoke journeys preserved customer/address values and
+Buy Now quantity/source, with no horizontal overflow or payment submission.
+Both localhost servers remain running; these refinements are included in the
+manual visual and functional acceptance approved on 2026-12-26.
+
+Phase 6 assessment and all five decisions were approved on 2026-12-25.
+`feature/phase-6-checkout` starts from accepted Phase 5 commit
+`65b47a575009760dc74adc26fe3114dc9aa66df3`.
+
+- 6B: shared checkout forms, explicit section lifecycle, delivery, summary/coupons
+  and responsive accessible presentation.
+- 6C: framework-independent order context and source-aware regular/independent
+  purchase navigation; one existing business state.
+- 6D: separately owned localhost Buy Now contract, test provider, non-payable UPI
+  and private synthetic COD verification; original full-cart enforcement retained.
+- 6E: authoritative confirmation, transactional account-cart reconciliation,
+  preserved Buy Now cart and explicit recovery without automatic replay.
+- 6F: focused validation and representative desktop/mobile full-catalogue
+  acceptance; no repeated exhaustive regression, galleries or recordings.
+
+Local stock remains unverified and purchasing stays blocked. Owned geography
+preparation validated both supported countries and all 87 states, with zero
+unavailable state results. Real payments/SMS, hosted customer APIs, original
+repository edits, push, deployment and Phase 7 remain unauthorized.
+Manual visual and functional acceptance was approved on 2026-12-26.
+Historical approval boundaries below remain records of their respective phases.
+
+Focused automated evidence: 91 native checkout/payment/recovery/navigation cases,
+59 React runtime/PDP/cart/checkout/authentication/presentation cases and 7 isolated backend
+transaction/security cases passed. TypeScript, repository lint, production build,
+Storybook build and reuse-provenance verification passed. Production output is
+722.28 kB JavaScript (218.28 kB gzip), retaining the existing large-chunk warning.
+Original repository pins are unchanged and both worktrees remain clean.
+The bounded complete-catalogue browser profile passed: Local 8 and DummyJSON 194,
+Buy Now confirmation/cart isolation, one-POST lost-response GET recovery,
+ordinary full-cart reconciliation and private synthetic COD verification.
+Final manual visual and functional acceptance was approved on 2026-12-26.
+Representative 1280px desktop and 375px reduced-motion checkout inspection passed
+without horizontal overflow, with responsive columns and accessible validation.
+The integrated browser connection was unavailable; local Chromium provided the
+same localhost inspection. Both servers report `MANUAL_ACCEPTANCE_READY` and stay
+available for the user's acceptance. No push, deployment or Phase 7 was started.
+
 Gate 4H and the pending storefront content improvements received manual visual
 acceptance and commit/push/publication approval on 2026-12-24. Gate 4H is
 **complete and live**: automated validation and hosted release verification passed.
@@ -7,7 +140,9 @@ Phase 5 implementation was approved on 2026-12-24; the completed implementation
 and subsequent commerce refinements received manual visual acceptance on
 2026-12-25. Local review and commit are approved on `feature/phase-5-commerce`.
 Repetitive full regression is deferred to final migration closure. Hosted
-operations, payment submission, push, deployment and Phase 6 remain unauthorized.
+operations, real payments, push and deployment remain unauthorized. Phase 6
+localhost implementation and subsequent refinements received manual visual and
+functional acceptance on 2026-12-26; local commit is approved.
 The prior roadmap was recorded in the README and approved gate plans; this tracker
 consolidates that sequence without authorizing the next implementation phase.
 
@@ -33,10 +168,14 @@ consolidates that sequence without authorizing the next implementation phase.
 | 5A: authentication and commerce assessment | **Approved; source contract implemented** | All four decisions approved; strict shared source routing, baseline/reuse boundaries retained |
 | 5B: authentication presentation | **Implemented; focused checks passed** | Shared fields, four controlled views, pinned validation and isolated stories |
 | 5C: authentication/session integration | **Implemented; isolated browser proof passed** | Existing controller/session ownership, reset capability and source-aware Header; native secure cookies/CSRF remain intact |
-| 5D: Cart and Saved for Later | **Implemented; focused checks passed** | Existing commands/selectors, reservations, persistence/recovery, separate Summary/progress and applicable coupons; checkout disabled |
+| 5D: Cart and Saved for Later | **Implemented; focused checks passed** | Existing commands/selectors, reservations, persistence/recovery, separate Summary/progress and applicable coupons; checkout subsequently enabled in Phase 6 |
 | 5E: protected Wishlist | **Implemented; focused checks passed** | Pinned search/sort/share, ProductCard reuse, controller add/remove, missing products and owner retirement |
-| 5F: integration and visual acceptance | **Visually accepted; local commit approved** | Initial full validation and focused follow-up checks passed; final closure regression deferred; no push, deployment or Phase 6 |
-| Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
+| 5F: integration and visual acceptance | **Visually accepted; locally committed** | Accepted baseline `65b47a5`; final closure regression deferred; no push or deployment |
+| 6B: checkout presentation | **Complete; manually accepted** | Shared schema forms, delivery, coupon/summary and responsive accessible layout |
+| 6C: Buy Now and checkout integration | **Complete; manually accepted** | Independent purchase intent, source-aware navigation, durable draft and untouched unrelated cart |
+| 6D: isolated payment integration | **Complete; manually accepted** | Explicit test provider, non-payable UPI, private synthetic COD verification and server-authoritative validation |
+| 6E: confirmation and recovery | **Complete; manually accepted** | Recorded order details, automatic account-cart refresh, compact genuine failures and GET-only recovery |
+| 6F: validation and acceptance | **Complete; local commit approved** | Full catalogues, focused security/domain/UI checks, desktop/mobile review and all subsequent refinements accepted on 2026-12-26 |
 | Later: profile, saved addresses, orders/Buy Again, returns/refunds | Deferred | Existing backend/domain contracts plus separately approved feature UI |
 | Later: AI recommendation and remaining shell/content parity | Deferred | Reuse only actual upstream behavior; do not label placeholders as complete |
 | Hosted customer API compatibility / activation | Separate approval | Exact origins, cookies, reset destinations, trusted configuration and both storefronts |

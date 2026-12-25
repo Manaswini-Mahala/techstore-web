@@ -249,5 +249,13 @@ export function createLocationService({
   });
 }
 
-const locationService = createLocationService();
+const locationService = createLocationService({
+  fetchImpl: (input, options) => {
+    const url = new URL(String(input));
+    if (url.origin !== 'https://countriesnow.space'
+      || !url.pathname.startsWith('/api/v0.1/')) throw new LocationServiceError('Invalid owned geography request.');
+    const origin = typeof window === 'undefined' ? 'http://localhost:4191' : window.location.origin;
+    return fetch(new URL(`/api/geography${url.pathname.slice('/api/v0.1'.length)}${url.search}`, origin).href, options);
+  },
+});
 export default locationService;

@@ -21,6 +21,7 @@ import { RelatedProducts } from './RelatedProducts'
 import { ProductDetailSkeleton } from './ProductDetailSkeleton'
 import { productDetailMessage } from './presentation'
 import styles from './ProductDetail.module.scss'
+import { buildPurchaseUrl } from '../../domain/utils/product-navigation.js'
 
 export function ProductDetailPage() {
   const location = useLocation()
@@ -85,6 +86,13 @@ function ProductDetail({ url }: { readonly url: string }) {
       wishlisted={commerce.ready && commerce.mode !== 'blocked' && snapshot.appState.wishlistIds.includes(snapshot.catalogueProduct.id)}
       adding={interaction.status(addKey) === 'pending'} wishing={interaction.status(wishlistKey) === 'pending'}
       addStatus={interaction.status(addKey)} wishlistStatus={interaction.status(wishlistKey)}
+      buyCapacity={runtime.configuration.features.paymentUi && product?.stock !== undefined ? product.stock : 0}
+      onBuyNow={runtime.configuration.features.paymentUi ? (quantity) => {
+        if (!product || !snapshot.canPurchase || !commerce.canMutate) return
+        void runtime.access.navigate(buildPurchaseUrl('checkout', snapshot.route.source, {
+          productId: product.id, quantity, ...(variantId === undefined ? {} : { variantId }),
+        }))
+      } : undefined}
       onAdd={(quantity) => {
         if (!product || !snapshot.canPurchase || !commerce.canMutate) return
         void interaction.run(addKey, () => runtime.commerce.addToCart(product.id, quantity, variantId), commerceNotice('add', product.name).message)

@@ -27,6 +27,11 @@ import type { CurrencyServiceContract, NormalizedProductServiceContract } from '
 import type { ApplicationEvents } from '../../domain/events/application-events.types'
 import { takeResetToken } from '../../domain/reset-token-bootstrap.js'
 import { createCartPresentation } from './cart-presentation'
+import { createCheckoutController } from '../../domain/controllers/checkout-controller'
+import createPaymentService from '../../domain/services/payment-service.js'
+import paymentConfiguration from '../../domain/config/payment.js'
+import type { CartItem } from '../../domain/models/commerce'
+import type { PaymentService } from '../../domain/models/payment'
 
 interface RuntimeOptions {
   configuration: RuntimeConfiguration
@@ -39,6 +44,7 @@ interface RuntimeOptions {
     currency?: CurrencyServiceContract
     coordination?: CommerceCoordinationService
     recovery?: CommerceRecoveryService
+    payment?: PaymentService
   }
   now?: () => number
   onError?: (error: unknown) => void
@@ -57,11 +63,13 @@ export function createRuntime({
   const source = configuration.catalogue.source
   const metadata = Object.freeze({ count: 1, value: source })
   const catalogueService = services.catalogue
+  let checkoutItems: () => readonly CartItem[] | null = () => null
   const state = createAppState({
     readSource: () => metadata,
     ...(catalogueService ? { productServices: { [source]: () => catalogueService } } : {}),
     identity,
     events,
+    checkoutItems: () => checkoutItems(),
     currencyPreference: createCurrencyPreferenceService({
       readDefault: () => ({ count: 1, value: configuration.currency }),
       getStorage: () => null,
@@ -134,7 +142,26 @@ export function createRuntime({
     state, pricing, configuration: configuration.checkout, currency,
     canAccess: () => access.canAccess('payment'),
     entryStatus: paymentEntry.getStatus,
+    submissionEnabled: configuration.features.paymentUi,
   })
+  const orderContext = createCheckoutController({
+    state, pricing, currency, boundary: checkout, entry: paymentEntry, access, identity, commerce,
+    source, enabled: configuration.features.paymentUi,
+    getStorage: () => {
+      if (!doc.defaultView) throw new Error('Checkout storage is unavailable.')
+      return doc.defaultView.localStorage
+    },
+    service: services.payment ?? createPaymentService({
+      origin, ...(configuration.customerApi.enabled ? {} : {
+        configuration: { ...paymentConfiguration, allowedOrigins: [] },
+      }),
+    }),
+    now,
+  })
+  checkoutItems = () => {
+    const purchase = orderContext.getPurchase()
+    return purchase ? [purchase] : null
+  }
   let started: Promise<void> | undefined
   let disposed = false
   let offAuthPrivacy = () => {}
@@ -144,6 +171,7 @@ export function createRuntime({
     if (started) return started
     pricingState.connect()
     cartPresentation.connect()
+    orderContext.connect()
     accessState.connect()
     offAuthPrivacy = identity.subscribe((snapshot) => {
       if (snapshot.status !== 'authenticated') state.suspendCheckoutDraft()
@@ -177,7 +205,7 @@ export function createRuntime({
     clearResetToken,
     configuration, state, identity, accountState, authentication, account, commerce,
     events, pricing, pricingState, formatMoney: currency.formatMoney,
-    commerceState, access, accessState, checkout, paymentEntry, cartPresentation,
+    commerceState, access, accessState, checkout, paymentEntry, cartPresentation, orderContext,
     start,
     retryCommerce: () => lifecycle.reconcile(),
     connectNavigation(navigate: (destination: string, replace: boolean) => void) {
@@ -194,6 +222,7 @@ export function createRuntime({
       accessState.dispose()
       access.dispose()
       checkout.dispose()
+      orderContext.dispose()
       paymentEntry.dispose()
       pricingState.dispose()
       cartPresentation.dispose()

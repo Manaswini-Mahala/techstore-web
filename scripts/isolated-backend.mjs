@@ -5,6 +5,8 @@ import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createConnection } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createSimulation, mockedQrUrl } from './local-checkout/simulation.mjs';
+import { createCheckoutExtension } from './local-checkout/extension.mjs';
 
 export const pins = Object.freeze({
   backend: '6ed4836a476140473c19622fe065da50dd8f29cd',
@@ -58,21 +60,30 @@ async function archive(directory, kind, name, paths) {
 }
 
 /** Starts archived customer handlers with isolated accounts, never customer-runtime.mjs. */
-export async function startIsolatedBackend({ inputs: trustedInputs } = {}) {
+export async function startIsolatedBackend({ inputs: trustedInputs, profile, bind = true, testPort } = {}) {
+  assert.ok(profile === undefined || profile === 'phase6-simulation', 'Unknown isolated backend profile.');
+  assert.ok(typeof bind === 'boolean' && (bind || profile === 'phase6-simulation'),
+    'Unbound assembly is test-only and requires the explicit simulation profile.');
+  assert.ok(testPort === undefined || testPort === 0,
+    'Only ephemeral test binding is accepted.');
+  const simulation = profile === 'phase6-simulation' ? createSimulation() : undefined;
   if (trustedInputs !== undefined) {
     assert.equal(typeof trustedInputs.loadProducts, 'function');
     assert.equal(typeof trustedInputs.loadCurrency, 'function');
     assert.equal(typeof trustedInputs.currencyService?.getRate, 'function');
     assert.equal(typeof trustedInputs.couponService?.validateCoupon, 'function');
   }
-  await assertBackendPortFree();
+  if (bind && testPort === undefined) await assertBackendPortFree();
   const directory = await mkdtemp(join(root, 'tests', 'localhost', '.isolated-'));
   let application;
   let server;
   let stopping;
+  let extension;
   const stop = () => {
     if (!stopping) stopping = (async () => {
+      simulation?.settlePending({ cancel: true });
       if (server) assert.equal(await server.shutdown(), true);
+      extension?.http.close();
       application?.close();
       await rm(directory, { recursive: true, force: true });
     })();
@@ -124,13 +135,14 @@ export async function startIsolatedBackend({ inputs: trustedInputs } = {}) {
     };
     let providerAttempts = 0;
     let outboundAttempts = 0;
-    const provider = Object.freeze({
+    const provider = simulation?.provider ?? Object.freeze({
       async submitWithEvidence() {
         providerAttempts += 1;
         throw new Error('ISOLATED_PAYMENT_SUBMISSION_FORBIDDEN');
       },
     });
-    const fetchImpl = async () => {
+    const fetchImpl = async (url, options) => {
+      if (simulation && url === mockedQrUrl) return simulation.fetchQr(url, options);
       outboundAttempts += 1;
       throw new Error('ISOLATED_OUTBOUND_FETCH_FORBIDDEN');
     };
@@ -145,21 +157,36 @@ export async function startIsolatedBackend({ inputs: trustedInputs } = {}) {
       inputs, provider, fetchImpl, contentOrigin: 'http://localhost:4191',
       requireAccountCartPayments: true,
     });
-    server = createHttpServer(config, null, {
+    if (simulation) extension = await createCheckoutExtension(application, inputs, simulation, loadBackend);
+    if (bind) server = createHttpServer(config, null, {
       customerHttp: application.customerHttp,
       customerCommerceHttp: application.customerCommerceHttp,
       customerAccountHttp: application.customerAccountHttp,
-      customerPaymentHttp: application.customerPaymentHttp,
+      customerPaymentHttp: extension?.http ?? application.customerPaymentHttp,
     });
-    await new Promise((resolvePromise, reject) => {
+    if (server) await new Promise((resolvePromise, reject) => {
       server.once('error', reject);
-      server.listen(3003, '127.0.0.1', () => { server.removeListener('error', reject); resolvePromise(); });
+      server.listen(testPort ?? 3003, '127.0.0.1', () => { server.removeListener('error', reject); resolvePromise(); });
     });
     return Object.freeze({
       directory, provenance: Object.freeze(provenance), stop,
+      ...(testPort === 0 ? { portForTest: server?.address()?.port } : {}),
       // Reset delivery is consumed in the test process only, never HTTP, logs, files or environment.
       takeResetForTest(email) { return application.authentication.delivery.takeForTest(email); },
-      safety() { return { providerAttempts, outboundAttempts, requireAccountCartPayments: config.requireAccountCartPayments }; },
+      ...(simulation ? {
+        setProviderControl: simulation.setProviderControl,
+        settlePending: simulation.settlePending,
+        takeCodForTest: extension.takeCodForTest,
+        verifyCodForOperator: extension.verifyCodForOperator,
+        recoverForTest: extension.recoverForTest,
+        recoverForOperator: extension.recoverForOperator,
+        // Private in-process access for focused backend tests only, never an HTTP route.
+        applicationForTest: application,
+        paymentHttpForTest: extension.http,
+        portForTest: server?.address()?.port,
+      } : {}),
+      safety() { return { providerAttempts: simulation?.attempts() ?? providerAttempts,
+        outboundAttempts, requireAccountCartPayments: config.requireAccountCartPayments }; },
       inputs, provider, fetchImpl,
     });
   } catch (error) {

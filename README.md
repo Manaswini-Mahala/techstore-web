@@ -4,8 +4,88 @@ Independent React / TypeScript / Vite storefront with product discovery,
 comparison and a complete Product Detail Page, including variants, tabs,
 device-local reviews, related products and centrally managed demonstration
 enrichment, authentication, Cart/Saved for Later and a protected Wishlist.
-Customer APIs default off; hosted operations and payment submission remain
-disabled. No EDS or DA.live resources are required.
+Customer APIs default off; hosted operations and real payments remain disabled.
+Phase 6 adds localhost-only checkout and simulated payments, manually accepted
+with all subsequent refinements on 2026-12-26. Local commit is approved; push,
+deployment and Phase 7 are not authorized. No EDS or DA.live resources are required.
+
+## Phase 6: checkout and isolated test payments
+
+The React checkout uses owned contact/address schemas, shared FormFields,
+CheckoutProgress, OrderSummary/coupons and the existing authoritative state.
+The framework-independent checkout controller coordinates section readiness,
+draft persistence, source-aware navigation, price refresh, payment preparation,
+idempotent dispatch and explicit GET-only recovery. Components do not own finance
+rules or mirror business stores.
+
+Checkout owns editable customer/address/billing forms and delivery options.
+Payment contains only payment selection/fields, a compact read-only delivery/contact
+summary with Edit, and the shared Order Summary. Back returns to Checkout without
+losing the source or Buy Now product/quantity intent; Checkout returns to the cart
+or selected product as appropriate. Required-field markers and responsive field
+arrangement come from existing schemas. Compact progress, shipping/payment icons
+and selected states reuse shared components and Gate 4H purple design tokens.
+
+Payment uses equal-sized Card, UPI and Cash on Delivery choices, an outlined
+Edit button and one full-width action displaying the authoritative payable amount.
+The test-only Payment simulation panel starts collapsed with Success selected;
+the test disclosure remains visible separately. Shared progress spans the available
+width on Cart, Checkout and Payment.
+
+All forms follow the permanent touched-field standard: errors appear on blur,
+update immediately for touched fields, and all applicable errors appear with
+first-invalid focus on submission. Payment-method changes clear irrelevant
+validation state. Existing schemas and server validation remain authoritative;
+future Account forms must use the same shared lifecycle.
+
+Order Confirmation follows the pinned EDS four-stage progress, centered green
+success/confetti, horizontal reference card and responsive 3:2 details/delivery
+layout. Recorded thumbnails, unit prices, line totals and historical totals come
+only from the confirmed snapshot. No delivery estimate is invented; unavailable
+estimates are explicit. View Order Details remains disabled until Phase 7.
+Copy uses shared Toast feedback; real reconciliation warnings remain contextual.
+
+Confirmed account-cart orders automatically refresh the server cart, including
+reloads after their recovery journal has been acknowledged. Duplicate confirmation
+loads are coalesced. Buy Now never clears matching or unrelated cart items.
+There is no normal synchronization panel or retry button: genuine refresh failures
+show only a compact notification, and reloading performs GET-only recovery.
+
+Regular checkout purchases the complete authenticated account cart. Independent
+Buy Now carries a validated product/quantity intent in source-aware checkout and
+payment URLs. Its separately owned localhost backend contract never rewrites or
+clears the cart, including matching products. Both flows retain server-authoritative
+stock, pricing, shipping, tax and discounts. Local products without numeric stock
+remain ineligible; no inventory is invented.
+
+Run `npm run dev:manual` for full-catalogue acceptance, or
+`node scripts/manual-acceptance.mjs --verify-only` for the same bounded browser
+journeys with automatic shutdown. Wait for `MANUAL_ACCEPTANCE_READY`.
+Payment simulation is
+explicitly enabled by that test launcher only; the default isolated backend still
+rejects payment-provider calls. Card inputs accept only the documented fictional
+values and are never transported or stored. UPI uses a non-payable demo.
+COD requires a synthetic profile mobile and private test OTP verification, never
+real SMS. The launcher's private terminal operator handles provider outcomes and
+COD verification without displaying OTPs; no HTTP OTP endpoint is exposed.
+Automated acceptance uses the in-process private harness channel.
+Pending or uncertain operations retain recovery references and disable
+new submissions; contextual **Check payment status** performs reads only.
+Normal payment actions contain no Cancel or status-check buttons.
+Confirmed orders come from owned backend
+snapshots, not URL claims or optimistic UI.
+
+Address dropdowns use same-origin validated CountriesNow coverage for India and
+the United States: 87 states with explicit city results. The committed bundle
+records provenance and preparation time. `npm run prepare:geography` refreshes it
+using public geography reads and validates every supported state; provider failures
+fail explicitly without sample fallback. Storefront/backend acceptance makes no
+geography-provider calls. No new CSP origin or runtime dependency is required.
+
+This phase is not a hosted release. Production API activation remains rejected,
+and neither original repository is modified. Final full migration regression is
+deferred; focused validation and manual visual/functional acceptance govern this
+checkpoint.
 
 ## Run and validate
 
@@ -670,8 +750,9 @@ Default customer APIs remain off, so production Cart/Wishlist operations stay
 disabled. Positive tests use injected synthetic services and the existing domain
 controller, never a production guest fallback.
 
-**Approved limitation:** Buy Now is visibly disabled; no upstream Buy Now command
-or purchase workflow exists, and its behavior is deferred pending approval.
+**Gate 4E limitation, superseded by Phase 6:** Buy Now was disabled pending approval.
+Phase 6 uses a separately owned localhost purchase contract instead of rewriting
+the existing cart or inventing an upstream command.
 New-format SKU purchases remain blocked by existing domain policy. Incomplete,
 nonexistent, sold-out and unsupported configurations do not purchase a base
 product fallback. Basic supplied legacy 8GB/16GB demonstration choices are retained.
@@ -681,7 +762,8 @@ callbacks only: normal/missing/broken media, discounts/loading/unavailable/zero/
 long information, variants, stock/quantity boundaries, disabled/pending/selected
 actions and narrow presentation. No runtime or external service is initialized.
 Tabs, Reviews, Q&A, Support and Related Products are completed in Gate 4F below.
-Cart was subsequently implemented in Phase 5. Checkout and Payment remain unavailable.
+Cart was subsequently implemented in Phase 5. Checkout and Payment are implemented
+in approved localhost Phase 6 and received manual acceptance on 2026-12-26.
 
 ## Complete PDP and centralized enrichment (Gate 4F)
 

@@ -100,33 +100,36 @@ export default function createPaymentWorkflow({
    * @returns {Promise<Completion>} */
   async function reconcile(order, isCurrent, ticket, acknowledge, submission) {
     const account = submission?.cart?.mode === 'account-cart';
-    if (!account && ticket?.mode !== 'account-cart') {
+    const snapshotOnly = mode === 'account-cart' && !ticket && !submission;
+    if (!account && ticket?.mode !== 'account-cart' && !snapshotOnly) {
       return reconcileLegacy(order, isCurrent, ticket, acknowledge);
     }
     const pending = () => Object.freeze({
       order,
       cart: /** @type {const} */ ('pending'),
-      recovery: /** @type {const} */ ('retained'),
+      recovery: ticket ? /** @type {const} */ ('retained') : /** @type {const} */ ('none'),
       storageStatus: recovery.peek().status,
       cleanupCode: 'ACCOUNT_CART_REFRESH_REQUIRED',
     });
-    if (!account || submission.cart?.mode !== 'account-cart'
-      || submission.cart.status !== 'reconciled' || !isCurrent()
-      || !ticket || !recovery.owns(ticket) || !refreshAccountCart
+    if (!isCurrent() || !refreshAccountCart || (!snapshotOnly && (
+      !account || submission?.cart?.mode !== 'account-cart'
+      || submission.cart.status !== 'reconciled'
+      || !ticket || !recovery.owns(ticket)
       || (ticket.cartRevision !== null && ticket.cartRevision !== undefined
-        && ticket.cartRevision !== submission.cart.admittedRevision)) return pending();
+        && ticket.cartRevision !== submission.cart.admittedRevision)))) return pending();
     try {
       await refreshAccountCart(isCurrent);
-    } catch {
+    } catch (failure) {
+      console.error('PAYMENT_CART_REFRESH_FAILED', failure);
       return pending();
     }
-    if (!isCurrent() || !recovery.owns(ticket)) return pending();
-    const saved = acknowledge ? recovery.acknowledge(ticket) : recovery.peek();
+    if (!isCurrent() || (ticket && !recovery.owns(ticket))) return pending();
+    const saved = acknowledge && ticket ? recovery.acknowledge(ticket) : recovery.peek();
     onRecoveryChange();
     return Object.freeze({
       order,
       cart: 'reconciled',
-      recovery: saved.ticket ? 'retained' : 'cleared',
+      recovery: saved.ticket ? 'retained' : ticket ? 'cleared' : 'none',
       storageStatus: saved.status,
     });
   }

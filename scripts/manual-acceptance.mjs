@@ -8,19 +8,24 @@ import { assertBackendPortFree, startIsolatedBackend } from './isolated-backend.
 import { loadManualAcceptanceData, createManualAcceptanceInputs } from './manual-acceptance-data.mjs';
 import { calculateOrderTotals, calculateDisplayTotals } from '../src/domain/selectors/order-selectors.js';
 import { canonicalPriceMinor, resolveCartProduct } from '../src/domain/selectors/cart-selectors.js';
+import { createInterface } from 'node:readline';
+import { verifyPhase6Browser } from './local-checkout/browser-acceptance.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const verifyOnly = process.argv.length === 3 && process.argv[2] === '--verify-only';
 const password = 'TechStoreDemo2026!';
 const accounts = [
-  { email: 'manual.shopper@example.test', source: 'local' },
-  { email: 'manual.other@example.test', source: 'dummyjson' },
+  { email: 'manual.shopper@example.test', source: 'local', mobile: '+919000000001' },
+  { email: 'manual.other@example.test', source: 'dummyjson', mobile: '+919000000002' },
 ];
 let backend;
 let frontend;
 let stopping;
+let operator;
 function stop() {
   if (!stopping) stopping = (async () => {
     await frontend?.close();
+    operator?.close();
     await backend?.stop();
   })();
   return stopping;
@@ -30,13 +35,18 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
 });
 
 try {
-  assert.equal(process.argv.length, 2, 'No origin, database or runtime overrides are accepted.');
+  assert.ok(process.argv.length === 2 || verifyOnly, 'Only --verify-only is accepted; no runtime overrides.');
   assert.equal(resolve(process.cwd()), root, 'Run manual acceptance from the TechStore checkout.');
   await assertBackendPortFree();
   process.env.VITE_CUSTOMER_API_ENABLED = 'true';
+  process.env.VITE_CUSTOMER_PAYMENT_UI_ENABLED = 'true';
+  // Vite must not terminate when a detached operator's stdin reaches EOF.
+  process.env.CI = 'true';
+  const { loadOwnedGeography, serveOwnedGeography } = await import('./prepare-geography.mjs');
+  const geography = await loadOwnedGeography();
   const data = await loadManualAcceptanceData();
   const inputs = createManualAcceptanceInputs(data);
-  backend = await startIsolatedBackend({ inputs });
+  backend = await startIsolatedBackend({ inputs, profile: 'phase6-simulation' });
   const { validateCommerceCartProposal } = await import(pathToFileURL(
     join(backend.directory, 'EDS-payment-backend', 'src', 'customer-commerce-service.mjs'),
   ).href);
@@ -53,6 +63,7 @@ try {
       apply: 'serve',
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
+          if (serveOwnedGeography(geography, request, response)) return;
           if (request.url?.split('?')[0] !== '/src/data/coupons.json') return next();
           response.setHeader('Content-Type', 'application/json');
           response.setHeader('Cache-Control', 'no-store');
@@ -95,12 +106,32 @@ try {
     }, ...base.plugins],
   });
   await frontend.listen();
+  operator = createInterface({ input: process.stdin, terminal: false });
+  operator.on('line', (line) => {
+    try {
+      const [command, value, extra] = line.trim().split(/\s+/);
+      assert.equal(extra, undefined);
+      if (command === 'cod-verify' && accounts.some(({ email }) => email === value)) backend.verifyCodForOperator(value);
+      else if (command === 'recover' && accounts.some(({ email }) => email === value)) backend.recoverForOperator(value);
+      else if (command === 'provider') backend.setProviderControl(value);
+      else if (command === 'settle' && value === undefined) backend.settlePending();
+      else if (command === 'cancel' && value === undefined) backend.settlePending({ cancel: true });
+      else throw new Error('Unknown private operator command');
+      console.log('PRIVATE_OPERATOR_COMMAND_ACCEPTED');
+    } catch { console.error('PRIVATE_OPERATOR_COMMAND_REJECTED'); }
+  });
   console.log('MANUAL_SERVERS_LISTENING frontend=http://localhost:4191 backend=http://localhost:3003');
   const browser = await chromium.launch();
   try {
-    for (const { email, source } of accounts) {
+    for (const { email, source, mobile } of accounts) {
       const context = await browser.newContext();
       try {
+        context.on('response', (response) => {
+          const url = new URL(response.url());
+          if (url.origin === 'http://localhost:3003' && response.status() >= 400) {
+            console.error('MANUAL_BACKEND_REJECTION', response.status(), url.pathname);
+          }
+        });
         await context.route('**/*', async (route) => {
           const url = new URL(route.request().url());
           assert.ok(['http://localhost:4191', 'http://localhost:3003'].includes(url.origin)
@@ -123,6 +154,20 @@ try {
         await page.getByLabel('Password', { exact: true }).fill(password);
         await page.getByRole('button', { name: 'Sign in', exact: true }).click();
         await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible();
+        await page.evaluate(async (syntheticMobile) => {
+          const headers = { 'x-eds-customer': '1' };
+          const challenge = await fetch('http://localhost:3003/v1/customer/auth/csrf', {
+            credentials: 'include', headers,
+          });
+          if (!challenge.ok) throw new Error('Synthetic profile CSRF unavailable.');
+          const { csrfToken } = await challenge.json();
+          const result = await fetch('http://localhost:3003/v1/customer/profile', {
+            method: 'PATCH', credentials: 'include',
+            headers: { ...headers, 'content-type': 'application/json', 'x-eds-csrf': csrfToken },
+            body: JSON.stringify({ mobile: syntheticMobile }),
+          });
+          if (!result.ok) throw new Error('Synthetic COD profile setup failed.');
+        }, mobile);
         const product = data.catalogues[source].find((entry) => entry.availability !== false
           && entry.price > 0 && (entry.stock === undefined || entry.stock >= 2));
         assert.ok(product, 'Manual catalogue needs an available product for commerce verification.');
@@ -146,12 +191,12 @@ try {
         await page.getByRole('button', { name: `Add ${product.name} to wishlist`, exact: true }).click();
         await expect(page.getByRole('status').filter({ hasText: 'Added to wishlist.' })).toBeVisible();
         await page.getByRole('link', { name: /Cart/ }).click();
-        await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue('1');
+        await expect(page.getByRole('spinbutton', { name: `Quantity for ${product.name}`, exact: true })).toHaveValue('1');
         for (const quantity of [2, 1]) {
           await page.getByRole('button', {
             name: `${quantity === 2 ? 'Increase' : 'Decrease'} quantity for ${product.name.toLowerCase()}`, exact: true,
           }).click();
-          await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue(String(quantity));
+          await expect(page.getByRole('spinbutton', { name: `Quantity for ${product.name}`, exact: true })).toHaveValue(String(quantity));
           await expect(page.getByRole('status').filter({
             hasText: `${product.name} quantity updated to ${quantity}.`,
           })).toBeVisible();
@@ -159,7 +204,8 @@ try {
         await page.getByLabel('Coupon code').fill('TECH10');
         await page.getByRole('button', { name: 'Apply', exact: true }).click();
         await expect(page.getByRole('status').filter({ hasText: 'TECH10 applied.' })).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Proceed to checkout' })).toBeDisabled();
+        if (source === 'local') await expect(page.getByRole('button', { name: 'Proceed to checkout' })).toBeDisabled();
+        else await expect(page.getByRole('button', { name: 'Proceed to checkout' })).toBeEnabled();
         const shared = await page.evaluate(async () => {
           const { manualData } = await import('/@id/__x00__virtual:manual-acceptance-inputs');
           const coupons = await (await fetch('/src/data/coupons.json')).json();
@@ -208,14 +254,21 @@ try {
         }
         await expect(page.getByText('Applied coupon: FLAT10', { exact: true })).toBeVisible();
         await page.reload();
-        await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue('1');
+        await expect(page.getByRole('spinbutton', { name: `Quantity for ${product.name}`, exact: true })).toHaveValue('1');
         await page.getByRole('link', { name: 'Wishlist', exact: true }).click();
         await expect(page.getByRole('link', { name: product.name, exact: true })).toBeVisible();
         await page.getByRole('button', { name: `Remove ${product.name} from wishlist`, exact: true }).click();
         await expect(page.getByText('Your wishlist is empty.', { exact: true })).toBeVisible();
-        await page.getByRole('link', { name: /Cart/ }).click();
-        await page.getByRole('button', { name: 'Remove', exact: true }).click();
-        await expect(page.getByText('Your cart is empty.', { exact: true })).toBeVisible();
+        if (source === 'dummyjson') {
+          // Preserve the upstream per-client session quota across catalogue and payment checks.
+          await new Promise((resolve) => setTimeout(resolve, 61000));
+          await verifyPhase6Browser({ page, context, backend, data, product, email });
+        }
+        else {
+          await page.getByRole('link', { name: /Cart/ }).click();
+          await page.getByRole('button', { name: 'Remove', exact: true }).click();
+          await expect(page.getByRole('complementary').getByText('Your cart is empty.', { exact: true })).toBeVisible();
+        }
         await page.getByRole('button', { name: 'Sign out', exact: true }).click();
         await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
         assert.deepEqual(errors, []);
@@ -223,10 +276,12 @@ try {
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }
-  assert.deepEqual(backend.safety(), { providerAttempts: 0, outboundAttempts: 0, requireAccountCartPayments: true });
+  assert.deepEqual(backend.safety(), { providerAttempts: 3, outboundAttempts: 0, requireAccountCartPayments: true });
   console.log(`MANUAL_ACCEPTANCE_READY ${JSON.stringify(data.metadata)}`);
-  console.log('Synthetic accounts verified. Hosted customer APIs and payment submission remain disabled.');
+  console.log('Synthetic accounts verified. Only explicit localhost Phase 6 simulated payments are enabled; hosted APIs remain disabled.');
+  console.log('Private stdin: provider normal|pending|uncertain; settle; cancel; recover <synthetic email>; cod-verify <synthetic email>. OTPs are never displayed.');
   console.log('Rates expire after their original cache lifetime; restart this launcher to refresh the shared snapshots.');
+  if (verifyOnly) await stop();
 } catch (error) {
   console.error('MANUAL_ACCEPTANCE_STARTUP_FAILED', error);
   await stop();

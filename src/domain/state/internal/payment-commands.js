@@ -17,6 +17,7 @@ import createAccountService from '../../services/account-service.js';
  * publishPayment: (payment: PaymentState) => AppState,
  * resolveSourceSelection: () => SourceSelection,
  * canSubmitItems?: (items: SubmissionInput['items']) => boolean,
+ * canSubmitPurchase?: (items: SubmissionInput['items']) => boolean,
  * canSubmitCart?:
  * (input: import('../../models/customer-payment').AccountCartPaymentInput) => boolean,
  * getCustomerAccess?: () => {customerId: string, epoch: number, isCurrent: () => boolean} | null,
@@ -25,7 +26,7 @@ import createAccountService from '../../services/account-service.js';
 export default function createPaymentCommands({
   getState, publishPayment: publish, resolveSourceSelection, canSubmitItems = () => true,
   canSubmitCart = () => false,
-  getCustomerAccess = () => null, onUnauthorized = () => {},
+  getCustomerAccess = () => null, onUnauthorized = () => {}, canSubmitPurchase = () => false,
 }) {
   /** @type {PaymentClient | undefined} */
   let paymentService;
@@ -164,11 +165,11 @@ export default function createPaymentCommands({
   /** @param {SubmissionInput
    * | import('../../models/customer-payment').AccountCartPaymentInput} input
    * @param {string} submissionId
-   * @param {CommandOptions & {canSubmit?: () => boolean}} [options] */
+   * @param {CommandOptions & {canSubmit?: () => boolean, purchase?: boolean}} [options] */
   function submitPayment(input, submissionId, {
     service,
     signal,
-    canSubmit, canDispatch, onDispatch,
+    canSubmit, canDispatch, onDispatch, purchase = false,
   } = {}) {
     const customer = customerRequest({
       ...(signal ? { signal } : {}),
@@ -180,13 +181,14 @@ export default function createPaymentCommands({
     if (!selection.explicit) return Promise.reject(new PaymentServiceError('PAYMENT_DISABLED'));
     if (input.source !== selection.source) return Promise.reject(new PaymentServiceError('SOURCE_MISMATCH'));
     const account = 'cart' in input;
-    const identity = `${customer.principal.customerId}:${customer.principal.epoch}:${selection.source}:${account ? 'cart-submit' : 'submit'}:${submissionId}`;
+    const identity = `${customer.principal.customerId}:${customer.principal.epoch}:${selection.source}:${account ? 'cart-submit' : purchase ? 'buy-now-submit' : 'submit'}:${submissionId}`;
     if (paymentRequests.has(identity)) {
       return /** @type {Promise<Submission>} */ (paymentRequests.get(identity));
     }
-    const allowed = () => ('cart' in input ? canSubmitCart(input) : canSubmitItems(input.items));
-    if (account && (['processing', 'unknown'].includes(getState().payment.status)
-      || [...paymentRequests.keys()].some((key) => /:(cart-submit|submit):/.test(key)))) {
+    const allowed = () => ('cart' in input ? !purchase && canSubmitCart(input)
+      : purchase ? canSubmitPurchase(input.items) : canSubmitItems(input.items));
+    if ((account || purchase) && (['processing', 'unknown'].includes(getState().payment.status)
+      || [...paymentRequests.keys()].some((key) => /:(cart-submit|buy-now-submit|submit):/.test(key)))) {
       return Promise.reject(new PaymentServiceError('PAYMENT_UNRESOLVED'));
     }
     if (!allowed()) {
@@ -209,7 +211,8 @@ export default function createPaymentCommands({
         };
         const submission = 'cart' in input
           ? client.submitCartOrder(input, submissionId, options)
-          : client.submitOrder(input, submissionId, options);
+          : purchase ? client.submitBuyNowOrder(input, submissionId, options)
+            : client.submitOrder(input, submissionId, options);
         return submission.then((result) => (
           validatePaymentSubmission(result, submissionId, selection.source, true)
         ));
@@ -241,7 +244,7 @@ export default function createPaymentCommands({
 
   /** @param {string} submissionId
    * @param {CommandOptions & {expectedOrderId?: string,
-   * mode?: 'legacy'|'account-cart'}} [options] */
+   * mode?: 'legacy'|'account-cart'|'buy-now'}} [options] */
   function checkPaymentSubmission(submissionId, {
     service,
     signal,
@@ -261,7 +264,8 @@ export default function createPaymentCommands({
       identity,
       () => (mode === 'account-cart'
         ? client.getCartSubmission(submissionId, customer.options)
-        : client.getSubmission(submissionId, customer.options)).then((result) => (
+        : mode === 'buy-now' ? client.getBuyNowSubmission(submissionId, customer.options)
+          : client.getSubmission(submissionId, customer.options)).then((result) => (
         validatePaymentSubmission(result, submissionId, source, false, expectedOrderId)
       )),
       applySubmission,
@@ -329,7 +333,7 @@ export default function createPaymentCommands({
     );
   }
 
-  /** @param {CommandOptions & {mode?: 'legacy'|'account-cart'}} [options] */
+  /** @param {CommandOptions & {mode?: 'legacy'|'account-cart'|'buy-now'}} [options] */
   function discoverPaymentSubmission(options = {}) {
     const customer = customerRequest(options);
     if (!customer) return Promise.reject(new PaymentServiceError('AUTHENTICATION_REQUIRED'));
@@ -344,7 +348,8 @@ export default function createPaymentCommands({
       () => {
         const service = paymentClient(options.service);
         return mode === 'account-cart' ? service.getCartUnresolved(source, customer.options)
-          : service.getUnresolved(source, customer.options);
+          : mode === 'buy-now' ? service.getBuyNowUnresolved(source, customer.options)
+            : service.getUnresolved(source, customer.options);
       },
       (result) => { if (result) applySubmission(result); },
       { isCurrent: customer.canDispatch },

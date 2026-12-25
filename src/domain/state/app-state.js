@@ -34,10 +34,11 @@ import { CommerceServiceError } from '../services/commerce-service.js';
  * productServices?: Partial<Record<import('../models/product').ProductSource,
  * () => import('../models/services').NormalizedProductServiceContract>>,
  * identity?: import('../models/auth').AuthState, events?: typeof applicationEvents,
- * currencyPreference?: ReturnType<typeof createCurrencyPreferenceService>}} [options] */
+ * currencyPreference?: ReturnType<typeof createCurrencyPreferenceService>,
+ * checkoutItems?: () => readonly import('../models/commerce').CartItem[] | null}} [options] */
 export function createAppState({
   readSource = readProductSource, productServices, identity = authState,
-  events = applicationEvents, currencyPreference = createCurrencyPreferenceService(),
+  events = applicationEvents, currencyPreference = createCurrencyPreferenceService(), checkoutItems = () => null,
 } = {}) {
 const productServiceResolver = createProductServiceResolver(readSource, productServices);
 /** @type {((source: import('../models/product').ProductSource) => boolean) | null} */
@@ -448,6 +449,27 @@ const {
   clearCodVerification, loadCodProfile, requestCodVerification,
 } = createPaymentCommands({
   getCustomerAccess: () => captureCustomerAccess(identity),
+  canSubmitPurchase: (items) => {
+    const access = captureCustomerAccess(identity);
+    return state.commerce.mode === 'account' && !!access?.isCurrent()
+      && state.commerce.owner?.customerId === access.customerId
+      && state.commerce.owner.authEpoch === access.epoch
+      && state.commerce.status === 'ready' && !state.commerce.stale
+      && state.commerce.recoveryStatus === 'clear' && items.length === 1
+      && items.every((item) => {
+        const product = state.products.find((value) => value.id === item.productId);
+        if (!product || !canPurchaseProduct(product)) return false;
+        try {
+          const effective = resolveCartProduct(product, item.variantId);
+          return normalizeCartVariantId(product, item.variantId) === item.variantId
+            && effective.availability !== false && typeof effective.stock === 'number'
+            && Number.isSafeInteger(item.quantity) && item.quantity > 0 && item.quantity <= effective.stock;
+        } catch (error) {
+          if (!(error instanceof RangeError)) throw error;
+          return false;
+        }
+      });
+  },
   canSubmitCart: (input) => {
     const access = captureCustomerAccess(identity);
     const { commerce } = state;
@@ -971,7 +993,10 @@ function acknowledgeCartPriceChange(productId, expectedPriceMinor, variantId) {
 }
 
 const checkoutPreferencesCommands = createCheckoutPreferencesCommands({
-  getState,
+  getState: () => {
+    const items = checkoutItems();
+    return items ? { ...state, cart: items.map((item) => ({ ...item, referenceUnitPriceMinor: null })) } : state;
+  },
   publishCheckout: (checkout) => publish({ checkout }),
   getSourceSelection: () => productServiceResolver.getSourceSelection(),
 });

@@ -13,6 +13,7 @@ export function RouterRuntime() {
     if (location.pathname !== '/reset-password') runtime.clearResetToken()
     const url = new URL(`${location.pathname}${location.search}${location.hash}`, window.location.origin)
     void runtime.access.setRoute(url.href)
+    runtime.orderContext.setRoute(url.href)
   }, [runtime, location.pathname, location.search, location.hash])
   return null
 }
