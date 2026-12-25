@@ -6,6 +6,7 @@ export interface ProductCardAction {
   readonly onActivate: () => void
   readonly disabled?: boolean
   readonly pending?: boolean
+  readonly status?: 'idle' | 'pending' | 'success' | 'error'
   readonly reason?: string
 }
 

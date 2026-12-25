@@ -1,0 +1,8 @@
+.stack { position: fixed; z-index: 100; inset-inline: var(--ds-space-3); bottom: var(--ds-space-4); display: grid; gap: var(--ds-space-3); max-height: min(50dvh, 420px); overflow-y: auto; padding: var(--ds-space-1); pointer-events: none; }
+.toast { display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-3); background: var(--ds-color-surface); border: 1px solid var(--ds-color-border-subtle); border-inline-start: 4px solid var(--ds-color-success); border-radius: var(--ds-radius-card); box-shadow: var(--ds-shadow-overlay); color: var(--ds-color-commerce-text); pointer-events: auto; animation: ds-content-in var(--ds-motion-fast) var(--ds-ease-enter); p { margin: 0; font-size: var(--ds-font-size-product); overflow-wrap: anywhere; } }
+.indicator { display: grid; place-items: center; color: var(--ds-color-success); font-weight: var(--ds-font-weight-bold); }
+.toast[data-tone='error'] { border-inline-start-color: var(--ds-color-error); .indicator { color: var(--ds-color-error); } }
+.toast[data-tone='warning'] { border-inline-start-color: var(--ds-color-warning); .indicator { color: var(--ds-color-warning); } }
+@media (width >= 600px) { .stack { inset-inline-start: auto; inset-inline-end: var(--ds-space-6); width: 380px; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+@media (forced-colors: active) { .toast { border-color: CanvasText; } }

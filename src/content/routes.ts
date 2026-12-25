@@ -6,7 +6,6 @@ export const catalogueScopes = Object.freeze([
 ] as const)
 
 const commercePages = [
-  ['cart', 'Shopping cart'],
   ['checkout', 'Checkout'],
   ['payment', 'Payment'],
   ['order-confirmation', 'Order confirmation'],
@@ -19,13 +18,8 @@ export const pendingRoutes = [
     scope: id,
   }))),
   ...[
-    ['/login', 'Login'],
-    ['/register', 'Registration'],
-    ['/forgot-password', 'Forgot password'],
-    ['/reset-password', 'Reset password'],
     ['/account/profile', 'Customer profile'],
     ['/account/addresses', 'Saved addresses'],
-    ['/account/wishlist', 'Wishlist'],
     ['/account/orders', 'Order history and detail'],
     ['/account/returns', 'Return history'],
     ['/account/return-request', 'Return request'],

@@ -10,6 +10,7 @@
 .toggle:is(:hover, :focus-visible) { color: var(--ds-color-action-primary); background: var(--ds-color-surface-soft); }
 .toggle:active { color: var(--ds-color-action-primary-hover); }
 .navigation { display: none; }
+.error { max-width: var(--ds-container-content); margin: auto; padding: var(--ds-space-2) var(--ds-gutter-mobile); color: var(--ds-color-error); }
 .mobileNavigation { display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-gutter-mobile); }
 .navigation a, .mobileNavigation a { display: inline-flex; align-items: center; min-height: var(--ds-control-height); max-width: 100%; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); color: inherit; font-size: var(--ds-font-size-product); font-weight: var(--ds-font-weight-medium); text-decoration: none; overflow-wrap: anywhere; }
 .navigation a:is(:hover, :focus-visible, [aria-current='page']),

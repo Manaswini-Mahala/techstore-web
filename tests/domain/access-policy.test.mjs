@@ -47,7 +47,8 @@ test('configured protected return destinations reject open redirects, secrets an
     { count: 1, value: 'local' },
   ).kind, 'protected');
   assert.equal(validateAuthDestination('/account/addresses', base), '/account/addresses');
-  assert.equal(validateAuthDestination('/account/addresses?source=local', base), null);
+  assert.equal(validateAuthDestination('/account/addresses?source=local', base), '/account/addresses?source=local');
+  assert.equal(validateAuthDestination('/account/addresses?source=local&source=dummyjson', base), null);
   assert.equal(validateAuthDestination('/account/addresses#private', base), null);
   assert.equal(validateAuthDestination('/account/profile', base), '/account/profile');
   for (const source of [{ count: 0, value: '' }, { count: 2, value: 'invalid' },
@@ -55,7 +56,8 @@ test('configured protected return destinations reject open redirects, secrets an
     assert.equal(resolveAccessPolicy(new URL('/account/profile', base).href, source).kind, 'protected');
     assert.equal(resolveAccessPolicy(new URL('/account/addresses', base).href, source).kind, 'protected');
   }
-  assert.equal(validateAuthDestination('/account/profile?source=local', base), null);
+  assert.equal(validateAuthDestination('/account/profile?source=local', base), '/account/profile?source=local');
+  assert.equal(validateAuthDestination('/account/profile?source=other', base), null);
   assert.equal(validateAuthDestination('/account/profile#private', base), null);
   for (const destination of ['/order-confirmation?orderId=valid_order', '/local/order-confirmation?orderId=valid_order']) {
     assert.equal(validateAuthDestination(destination, base), destination);

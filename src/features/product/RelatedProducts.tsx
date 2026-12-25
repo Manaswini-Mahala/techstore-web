@@ -5,6 +5,7 @@ import { ProductCardSkeleton } from '../../components/ProductCard/ProductCardSke
 import { Skeleton } from '../../components/Skeleton/Skeleton'
 import type { PricePresentation } from '../../components/ProductPrice/ProductPrice'
 import type { Product, ProductSource } from '../../domain/models/product'
+import type { ProductCardActions } from '../../components/ProductCard/ProductCard.types'
 import { buildProductUrl } from '../../domain/utils/product-navigation.js'
 import { availabilityPresentation } from './presentation'
 import styles from './RelatedProducts.module.scss'
@@ -13,6 +14,7 @@ interface RelatedProductsProps {
   readonly products: readonly Product[]
   readonly source: ProductSource
   readonly priceFor: (product: Product) => PricePresentation
+  readonly actionsFor?: (product: Readonly<Product>) => ProductCardActions
 }
 
 export function RelatedProductsSkeleton() {
@@ -38,7 +40,7 @@ function scrollToPosition(node: HTMLUListElement, start: number, behavior: Scrol
   else node.scrollLeft = left
 }
 
-export function RelatedProducts({ products, source, priceFor }: RelatedProductsProps) {
+export function RelatedProducts({ products, source, priceFor, actionsFor }: RelatedProductsProps) {
   const id = useId()
   const list = useRef<HTMLUListElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -134,6 +136,7 @@ export function RelatedProducts({ products, source, priceFor }: RelatedProductsP
         }}>
         {products.map((product, index) => <li key={product.id} className={styles.slide} inert={index < position || index >= end}>
           <ProductCard product={product} destination={{ to: buildProductUrl(product.id, source) }}
+            actions={actionsFor?.(product)}
             price={priceFor(product)} availability={availabilityPresentation(product)} presentation="summary" />
         </li>)}
       </ul>

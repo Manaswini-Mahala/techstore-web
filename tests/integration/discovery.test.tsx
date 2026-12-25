@@ -1,9 +1,10 @@
 import { StrictMode } from 'react'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RuntimeContext } from '../../src/app/runtime/runtime-context'
 import { DiscoveryPage } from '../../src/features/discovery/DiscoveryPage'
+import { AppLayout } from '../../src/app/layouts/AppLayout'
 import { normalizeLocalCatalogue } from '../../src/domain/services/product-normalizer.js'
 import { runtimeFixture } from './runtime-fixture'
 import type { AppRuntime } from '../../src/app/runtime/create-runtime'
@@ -21,7 +22,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-function fixture(count = 17) {
+function fixture(count = 17, header = false) {
   const f = runtimeFixture()
   runtimes.push(f.runtime)
   const products = normalizeLocalCatalogue(Array.from({ length: count }, (_, index) => ({
@@ -29,11 +30,58 @@ function fixture(count = 17) {
     price: index * 10, stock: index, brand: index % 2 ? 'Beta' : 'Alpha', category: index % 2 ? 'Tablets' : 'Laptops',
   })))
   f.catalogue.loadProducts.mockResolvedValue(products)
-  const view = render(<StrictMode><RuntimeContext value={f.runtime}><MemoryRouter><DiscoveryPage /></MemoryRouter></RuntimeContext></StrictMode>)
+  const content = header ? <Routes><Route element={<AppLayout />}><Route path="*" element={<DiscoveryPage />} /></Route></Routes> : <DiscoveryPage />
+  const view = render(<StrictMode><RuntimeContext value={f.runtime}><MemoryRouter>{content}</MemoryRouter></RuntimeContext></StrictMode>)
   return { ...f, ...view }
 }
 
 describe('discovery runtime composition', () => {
+  it('confirms guest card commands, updates header quantities and never confirms a rejected guest wishlist', async () => {
+    const f = fixture(3, true)
+    await act(() => f.runtime.start())
+    expect(screen.getByRole('button', { name: 'Add Blue laptop 1 to cart' })).toBeDisabled()
+    const add = screen.getByRole('button', { name: 'Add Blue laptop 3 to cart' })
+    fireEvent.click(add)
+    expect(add).toHaveAttribute('data-status', 'pending')
+    expect(add).toBeDisabled()
+    await waitFor(() => expect(add).toHaveAttribute('data-status', 'success'))
+    expect(screen.getByRole('link', { name: 'Cart (1)' })).toBeVisible()
+    fireEvent.click(add)
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Cart (2)' })).toBeVisible())
+    expect(add).toBeDisabled()
+    const wishlist = screen.getByRole('button', { name: 'Add Blue laptop 3 to wishlist' })
+    fireEvent.click(wishlist)
+    await screen.findByText('Please log in to add items to your wishlist.')
+    expect(wishlist).toHaveAttribute('data-status', 'error')
+    expect(wishlist).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('link', { name: 'Wishlist' })).toHaveTextContent(/Wishlist\s*\(0\)/)
+    expect(f.runtime.state.getState().wishlistIds).toEqual([])
+    expect(f.unexpectedFetch).not.toHaveBeenCalled()
+    const catalogue = f.runtime.state.getState().products
+    f.unmount()
+    f.runtime.dispose()
+    const reloaded = runtimeFixture()
+    runtimes.push(reloaded.runtime)
+    reloaded.catalogue.loadProducts.mockResolvedValue(catalogue)
+    await act(() => reloaded.runtime.start())
+    expect(reloaded.runtime.state.getState().cart).toEqual([
+      expect.objectContaining({ productId: 'TEST-3', quantity: 2 }),
+    ])
+    expect(reloaded.runtime.state.getState().commercePersistence.readStatus).toBe('success')
+  })
+
+  it('explains a legitimate guest writer conflict and retries access explicitly without relaxing readiness', async () => {
+    const f = fixture(3)
+    await act(() => f.runtime.start())
+    act(() => { f.runtime.state.blockCommerce('COMMERCE_COORDINATION_BUSY') })
+    expect(screen.getByRole('button', { name: 'Add Blue laptop 3 to cart' })).toBeDisabled()
+    expect(screen.getByRole('alert')).toHaveTextContent("Another tab owns this catalogue's guest cart.")
+    fireEvent.click(screen.getByRole('button', { name: 'Retry commerce access' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Add Blue laptop 3 to cart' })).toBeEnabled())
+    expect(f.runtime.state.getState().commerce.mode).toBe('guest')
+    expect(f.authentication.restoreSession).toHaveBeenCalledTimes(1)
+  })
+
   it('derives mobile filter counts from the same applied chips, including zero USD, without extra requests', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
     const f = fixture()

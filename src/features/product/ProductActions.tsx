@@ -2,6 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Button } from '../../components/Button/Button'
 import { Availability } from '../../components/Availability/Availability'
 import { ProductIcon } from '../../components/ProductContent/ProductIcon'
+import { StateIcon } from '../../components/StateIcon/StateIcon'
+import type { ButtonProps } from '../../components/Button/Button'
 import { UNKNOWN_STOCK_MESSAGE } from '../../domain/constants/product-constants.js'
 import type { ProductDetailVariantState } from '../../domain/models/product-detail'
 import type { Product } from '../../domain/models/product'
@@ -17,12 +19,14 @@ export interface ProductActionsProps {
   readonly wishlisted: boolean
   readonly adding: boolean
   readonly wishing: boolean
+  readonly addStatus?: ButtonProps['status']
+  readonly wishlistStatus?: ButtonProps['status']
   readonly onAdd: (quantity: number) => void
   readonly onWishlist: () => void
   readonly showDemonstrationNotice?: boolean
 }
 
-export function ProductActions({ product, variants, canMutate, capacity, inCart, wishlisted, adding, wishing, onAdd, onWishlist, showDemonstrationNotice = true }: ProductActionsProps) {
+export function ProductActions({ product, variants, canMutate, capacity, inCart, wishlisted, adding, wishing, addStatus, wishlistStatus, onAdd, onWishlist, showDemonstrationNotice = true }: ProductActionsProps) {
   const [quantity, setQuantity] = useState('1')
   const [edited, setEdited] = useState(false)
   const errorId = useId()
@@ -66,10 +70,10 @@ export function ProductActions({ product, variants, canMutate, capacity, inCart,
     {product && <Availability className={styles.availabilityIndicator} {...availabilityPresentation(product)} />}
     <p id={helpId} role="status">{capacityMessage}</p>
     <div className={styles.commands}>
-    <Button type="submit" disabled={quantityDisabled || Boolean(error)} loading={adding} loadingLabel="Adding...">Add to cart</Button>
+    <Button type="submit" status={addStatus} disabled={quantityDisabled || Boolean(error)} loading={adding} loadingLabel="Adding...">Add to cart</Button>
     <Button disabled aria-describedby={`${helpId}-buy`}>Buy Now</Button>
-    <Button variant="outline" disabled={!product || !canMutate || wishing} loading={wishing} loadingLabel="Updating wishlist..."
-      aria-pressed={wishlisted} onClick={onWishlist}>{wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}</Button>
+    <Button variant="outline" status={wishlistStatus} disabled={!product || !canMutate || wishing} loading={wishing} loadingLabel="Updating wishlist..."
+      aria-pressed={wishlisted} onClick={onWishlist}><StateIcon kind="heart" active={wishlisted} />{wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}</Button>
     </div>
     <p id={`${helpId}-buy`} className={styles.muted}>{canMutate ? 'Buy Now is currently unavailable.' : 'Purchasing and wishlist updates are currently unavailable.'}</p>
     {inCart !== null && <p>In cart: {inCart}</p>}

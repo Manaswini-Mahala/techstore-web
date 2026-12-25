@@ -1,0 +1,5 @@
+.stepper { display: inline-grid; grid-template-columns: 44px 56px 44px; align-items: center; width: max-content; max-width: 100%; border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-control); background: var(--ds-color-surface); transition: border-color var(--ds-motion-fast) var(--ds-ease-interaction); input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--ds-color-commerce-text); font: inherit; font-weight: var(--ds-font-weight-medium); text-align: center; appearance: textfield; min-height: var(--ds-control-height); } input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; } input:focus-visible { outline: var(--ds-focus-ring); outline-offset: -3px; } }
+.stepper[data-status='pending'] { border-color: var(--ds-color-action-primary); opacity: var(--ds-opacity-disabled); }
+.stepper[data-status='success'] { border-color: var(--ds-color-success); }
+.stepper[data-status='error'] { border-color: var(--ds-color-error); }
+@media (prefers-reduced-motion: reduce) { .stepper { transition: none; } }

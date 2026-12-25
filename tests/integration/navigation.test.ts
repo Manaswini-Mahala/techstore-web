@@ -41,7 +41,7 @@ it('redirects only verified anonymous sessions and retains a validated same-orig
   await f.runtime.access.setRoute('http://localhost:4191/local/checkout')
   expect(f.runtime.access.getSnapshot().kind).toBe('signin-required')
   f.runtime.access.login()
-  expect(navigate).toHaveBeenLastCalledWith('/login?returnTo=%2Flocal%2Fcheckout', true)
+  expect(navigate).toHaveBeenLastCalledWith('/login?source=local&returnTo=%2Flocal%2Fcheckout', true)
   await expect(f.runtime.access.navigate('//outside.invalid')).rejects.toThrow('Invalid protected destination')
   expect(readAuthDestination('http://localhost:4191/login?returnTo=https://outside.invalid')).toBe('/')
   expect(validateAuthDestination('/%5coutside.invalid', 'http://localhost:4191')).toBeNull()

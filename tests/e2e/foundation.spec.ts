@@ -133,10 +133,10 @@ test('an unavailable INR rate stays unavailable rather than displaying USD fallb
   await expect(page.getByRole('article').locator('p[data-status="ready"]')).toHaveCount(0)
 })
 
-test('password reset fragments are scrubbed before the pending screen renders', async ({ page }) => {
+test('password reset fragments are scrubbed before authentication renders', async ({ page }) => {
   const token = 's'.repeat(43)
   await page.goto(`/reset-password#token=${token}`)
-  await expect(page.getByRole('heading', { name: 'Reset password', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Reset Password', exact: true })).toBeVisible()
   expect(new URL(page.url()).hash).toBe('')
 })
 

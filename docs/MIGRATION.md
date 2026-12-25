@@ -3,7 +3,11 @@
 Gate 4H and the pending storefront content improvements received manual visual
 acceptance and commit/push/publication approval on 2026-12-24. Gate 4H is
 **complete and live**: automated validation and hosted release verification passed.
-Phase 5 stays paused.
+Phase 5 implementation was approved on 2026-12-24; the completed implementation
+and subsequent commerce refinements received manual visual acceptance on
+2026-12-25. Local review and commit are approved on `feature/phase-5-commerce`.
+Repetitive full regression is deferred to final migration closure. Hosted
+operations, payment submission, push, deployment and Phase 6 remain unauthorized.
 The prior roadmap was recorded in the README and approved gate plans; this tracker
 consolidates that sequence without authorizing the next implementation phase.
 
@@ -26,17 +30,167 @@ consolidates that sequence without authorizing the next implementation phase.
 | Storefront copy and internal navigation | **Complete; manually approved and live** | Released with Gate 4H at `0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e`; internal catalogue stays directly accessible |
 | 4H-B through 4H-D: shared TechStore visual/motion system | **Complete; manually accepted** | Approved departure from strict EDS visual parity; reusable tokens/primitives and storefront integration |
 | 4H-E: regression, evidence and acceptance | **Complete; manually accepted and live** | `0bd689cee5d5d798c85a0341f1f9a3b69d8fbb9e` pushed to `main`; Cloudflare check, asset parity and both-source hosted smoke verified |
-| 5A: authentication and commerce assessment | **Prior read-only assessment retained; Phase 5 paused** | Source routing, isolated integration and EDS presentation decisions remain open; not closed |
-| 5B-5F: authentication, Cart, Saved for Later and Wishlist | **Not started; implementation approval required** | Customer-entry and commerce presentation over existing contracts |
+| 5A: authentication and commerce assessment | **Approved; source contract implemented** | All four decisions approved; strict shared source routing, baseline/reuse boundaries retained |
+| 5B: authentication presentation | **Implemented; focused checks passed** | Shared fields, four controlled views, pinned validation and isolated stories |
+| 5C: authentication/session integration | **Implemented; isolated browser proof passed** | Existing controller/session ownership, reset capability and source-aware Header; native secure cookies/CSRF remain intact |
+| 5D: Cart and Saved for Later | **Implemented; focused checks passed** | Existing commands/selectors, reservations, persistence/recovery, separate Summary/progress and applicable coupons; checkout disabled |
+| 5E: protected Wishlist | **Implemented; focused checks passed** | Pinned search/sort/share, ProductCard reuse, controller add/remove, missing products and owner retirement |
+| 5F: integration and visual acceptance | **Visually accepted; local commit approved** | Initial full validation and focused follow-up checks passed; final closure regression deferred; no push, deployment or Phase 6 |
 | Later: checkout, payment and confirmation | Deferred | Full order context, section lifecycle and recovery before any submission |
 | Later: profile, saved addresses, orders/Buy Again, returns/refunds | Deferred | Existing backend/domain contracts plus separately approved feature UI |
 | Later: AI recommendation and remaining shell/content parity | Deferred | Reuse only actual upstream behavior; do not label placeholders as complete |
 | Hosted customer API compatibility / activation | Separate approval | Exact origins, cookies, reset destinations, trusted configuration and both storefronts |
 
 The remaining-work ordering is retained: authentication/cart precede checkout and
-payment recovery assembly. The numbered Phase 5 gates below are a proposal, not
-previously implemented work. Account/address prerequisites may be pulled forward
+payment recovery assembly. Historical assessment/proposal sections below preserve
+their original baseline; the current approval and results above supersede their
+pending decisions. Account/address prerequisites may be pulled forward
 only through an explicitly approved checkout plan.
+
+### Phase 5 implementation and final automated evidence
+
+- Gate 5A: 27 focused source/navigation/configuration cases; types, lint and reuse
+  verification passed. Later source-retaining untagged return and invalid-entry
+  regressions were included in the authentication checks.
+- Gate 5B/5C: shared fields and controlled authentication states have three
+  presentation tests; controller integration covers confirmed login, generic
+  registration, uncertain-login deliberate verification and Strict Mode reset
+  capability ownership. The latest focused React run passed 22 cases across four
+  selected files; types and selected owned-code lint passed.
+- Six API-off authentication browser cases passed, including both sources, refresh/mode changes,
+  reset scrubbing/no persistence, malformed source rejection and all 13 widths
+  for the registration story. The isolated Storybook and production builds pass.
+- A new native import cycle was fixed without changing origin values or transport
+  policy. The obsolete account-query assertion was updated for approved source
+  metadata with unknown/duplicate rejection retained. The final native suite
+  passes all 780 tests.
+- Twelve pinned EDS controlled authentication reference captures at 375/900/1280px
+  passed with synthetic data and zero outbound requests or page errors. They do
+  not claim a production Header comparison or manual visual acceptance.
+- Gate 5D passed 10 focused Cart/runtime cases and 68 retained native Cart,
+  controller, reservation, coupon and order cases. Gate 5E's selected
+  Wishlist/ProductCard/Cart/source run passed 24 cases, including principal/source
+  rejection, missing-product removal, search/sort, sharing cancellation/failure and
+  omission of customer information. Later regression covers focus retirement and
+  duplicate status prevention.
+
+| Initial Phase 5 automated check | Result |
+| --- | --- |
+| Full native Node domain suite | 780 passed |
+| Full React/integration suite | 165 passed, 29 files |
+| Complete serial API-off Playwright | 168 passed |
+| Complete isolated localhost Playwright | 8 passed: 5 service compatibility and 3 actual React UI journeys |
+| ESLint and TypeScript | Passed |
+| Production and Storybook builds | Passed; 174 isolated stories |
+| Reuse provenance | 273 snapshots: 137 unchanged, 136 adapted |
+| External visual review archive | 143 images: 64 matched pairs and 15 controlled edge-state images |
+
+The browser count reflects replaced Cart/Wishlist placeholder-route cases plus
+dedicated authentication/commerce checks; retained business assertions and timeout
+limits were not weakened. Old Header link-count/reset-heading expectations now
+assert the approved four-link shell and actual authentication screen.
+
+Both sources were exercised through the actual React App/createRuntime with
+explicit approved injected inputs and native existing customer transports at
+4191 -> 3003. Registration stays generic; login is confirmed by session restore.
+Cart quantity/save/restore, coupons and exact displayed totals, Wishlist add/remove,
+source navigation and logout synchronize through controller publications.
+A deliberately lost committed response remains uncertain, locks mutations and
+recovers with GET only, with exactly one mutation dispatch. Private simulated
+reset delivery is scrubbed, cleared after consumption and tested with the new
+password without traces/screenshots/logging of its capability.
+
+Cart and Wishlist actual-UI captures cover both sources at all 13 established
+widths. Story checks assert containment and Wishlist's 1/2/4 tracks and cover
+missing/long/error/uncertain states, short height, reduced motion and forced colors.
+EDS captures execute pinned original blocks/styles/icons against identical
+synthetic React business snapshots using controlled dependencies and a frozen
+fixture clock. Authentication pairs use equivalent controlled forms at
+375/900/1280px. The offline gallery verifies all 143 images load without page errors.
+This is not production-Header or whole-page pixel identity.
+
+Intentional TechStore differences follow Gate 4H: shared tokens/controls, page
+headings and non-navigable progress, source-aware shell, visible Wishlist field
+labels/text Share action and full ProductCard with selected-heart removal.
+The subsequent accepted shared toast provider replaces EDS DOM toast mounting; confirmed operations, scope
+retirement and non-stealing focus remain enforced. No new business store, finance
+rules, backend implementation or runtime dependency was introduced.
+
+### Full-catalogue commerce-action follow-up
+
+ProductCard, PDP and Related Products share controller-backed controlled actions,
+with scoped pending/confirmed/error feedback and authoritative Header counts.
+Overlapping lifecycle reconciliation now joins pending activation, and guest
+activation completes existing state hydration so confirmed writes persist.
+Genuine writer contention, stock/eligibility, ownership and recovery guards remain.
+
+Full regression passes 784 native and 168 React cases; focused coverage includes
+44 commerce presentation/integration and 19 lifecycle/coordination tests.
+Types, lint and both builds pass, with 180 Storybook stories. Native Chromium
+journeys against the running full-catalogue frontend and a disposable archived
+backend verify both sources, guest persistence/reload, explicit writer retry,
+single merge, all product-action surfaces, Wishlist removal, Header counts,
+375/1280px containment and reduced motion. Identical snapshots and unchanged
+security policies are retained; combined runs respect the existing request quota
+rather than suppressing HTTP 429 or increasing its limits.
+
+### Commerce visual refinement
+
+Shared Button labels/icons are centered with stable state dimensions and green
+confirmed-success feedback. ProductCard hearts have transparent 44px targets.
+Cart uses a reusable controlled QuantityStepper, aligned icon actions and coupon
+controls; Summary still derives from authoritative publications. Reusable
+CheckoutProgress renders explicit completion/current/upcoming states without
+enabling Checkout or Payment. Existing account Saved for Later restoration
+contracts are retained rather than preserving an unconfirmed UI quantity.
+
+Presentation-only toasts cover commerce/coupon success, failures and uncertainty,
+with stacking, active duplicate suppression, dismissal, hover/focus pause,
+owner/source retirement and reduced motion. Inline announcements do not duplicate
+the provider. Toast, QuantityStepper, CheckoutProgress and action icons have
+isolated synthetic Storybook coverage.
+
+The initial 11-file focused run passed 67 cases; targeted follow-up passed 28
+overlapping checks, including pending-owner retirement. ESLint, TypeScript and
+the production build pass. Short Chromium journeys exercise both full catalogues
+against the existing localhost backend at 375/1280px with reduced motion,
+including real pending/green/900ms feedback, heart geometry, quantity, save/restore,
+remove, coupons, guest reload and unchanged original account contents.
+No full regression, Storybook build, galleries or recordings were repeated.
+Full regression remains required at final migration closure; manual visual
+acceptance was approved on 2026-12-25.
+
+### Manual acceptance and local checkpoint
+
+On 2026-12-25 the user approved Phase 5 manual visual acceptance and local review
+and commit of the completed migration, manual-acceptance profile and subsequent
+commerce/UI fixes. This is a local implementation checkpoint, not final
+migration closure or release approval. Final regression remains deferred as
+requested; prior full results and focused refinement evidence above are retained
+without claiming a fresh full-suite run.
+
+Pre-commit review corrected stale manual-launcher and isolated-browser quantity
+interactions to the accepted stepper, success-toast roles and owned coupon URL.
+No commerce/domain/security contract was weakened. Synthetic automated fixtures
+remain separate from full-catalogue manual snapshots.
+Local checkpoint verification passed 20 focused React cases and three native
+manual-profile cases, selected script lint/syntax checks and all 273 provenance
+snapshots. Original repositories retain their clean pinned commits; both existing
+manual servers responded successfully. The fresh-launcher/isolated-browser suite
+was not rerun against occupied ports or restarted customer sessions. Final
+full-suite validation remains explicitly deferred.
+
+**Visually accepted; final migration-closure validation deferred.** No push,
+deployment, hosted customer activation, payment submission or Phase 6 is authorized.
+Both original pins remain clean and unchanged. The feature branch uses local
+main `65ebc9d`, matching cached origin/main; denied fetch leaves remote freshness
+unverified. Evidence is Chromium/synthetic, not Safari/Firefox, hosted-cookie or
+real-email/customer validation. Existing large-chunk warnings remain unsuppressed:
+JS 678.58 kB / 205.81 kB gzip and CSS 78.23 kB / 13.26 kB gzip.
+Final integrity checks normalized only line endings in three flagged modified
+snapshots, refreshed approved destination hashes and passed provenance/diff
+whitespace checks plus 15 affected native auth/navigation/policy tests. Source
+hashes and behavior were unchanged; generated test outputs were cleaned.
 
 ## Gate 4H implementation and validation record
 
@@ -457,10 +611,22 @@ approval does not authorize authentication, commerce or hosted customer access.
 
 ## Gate 5A assessment and approval decisions
 
-The prior read-only Gate 5A assessment is retained for future approval. Phase 5 is
-paused. Authentication/Cart/Wishlist React screens remain placeholders; reusable
-domain contracts already exist. No implementation, API activation or gate closure
-is implied by this assessment or the responsive presentation release.
+### Phase 5 approved implementation (2026-12-24)
+
+All four decisions below are approved: strict source metadata on shared routes;
+a standalone-owned pinned synthetic localhost backend harness; owned form
+configuration with fallback artwork and private simulated reset delivery; and
+separate Cart Summary/progress with applicable existing coupon commands.
+Gates run sequentially with focused validation and complete Phase 5 regression.
+React owns presentation only. Checkout/progress navigation, Buy Now, unsupported
+SKU purchasing, hosted customer APIs and payment submission remain disabled.
+The approved Gate 4H baseline is 780 native / 141 React / 167 browser tests.
+No separate inter-gate approval is needed absent a material blocker; final manual
+visual acceptance and any publication remain separate.
+
+The following read-only Gate 5A assessment is historical pre-approval evidence.
+Its placeholder/pending findings describe that baseline, not the current
+implementation; current statuses and final results are at the top of this tracker.
 
 ### Confirmed reuse and presentation boundaries
 
@@ -538,6 +704,10 @@ Hosted customer activation and changes to either original repository remain
 outside every gate in this proposal.
 
 ## Proposed Phase 5: customer entry and commerce presentation
+
+This historical proposal was approved with all four decisions and sequential
+execution. Current implementation/results above supersede its pending decisions
+and per-gate approval statements. Final manual visual acceptance remains required.
 
 ### Scope and dependencies
 

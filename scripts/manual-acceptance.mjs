@@ -1,0 +1,234 @@
+import assert from 'node:assert/strict';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createServer } from 'vite';
+import { chromium, expect } from '@playwright/test';
+import baseConfiguration from '../vite.config.ts';
+import { assertBackendPortFree, startIsolatedBackend } from './isolated-backend.mjs';
+import { loadManualAcceptanceData, createManualAcceptanceInputs } from './manual-acceptance-data.mjs';
+import { calculateOrderTotals, calculateDisplayTotals } from '../src/domain/selectors/order-selectors.js';
+import { canonicalPriceMinor, resolveCartProduct } from '../src/domain/selectors/cart-selectors.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const password = 'TechStoreDemo2026!';
+const accounts = [
+  { email: 'manual.shopper@example.test', source: 'local' },
+  { email: 'manual.other@example.test', source: 'dummyjson' },
+];
+let backend;
+let frontend;
+let stopping;
+function stop() {
+  if (!stopping) stopping = (async () => {
+    await frontend?.close();
+    await backend?.stop();
+  })();
+  return stopping;
+}
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+  void stop().catch((error) => { console.error('MANUAL_ACCEPTANCE_SHUTDOWN_FAILED', error); process.exitCode = 1; });
+});
+
+try {
+  assert.equal(process.argv.length, 2, 'No origin, database or runtime overrides are accepted.');
+  assert.equal(resolve(process.cwd()), root, 'Run manual acceptance from the TechStore checkout.');
+  await assertBackendPortFree();
+  process.env.VITE_CUSTOMER_API_ENABLED = 'true';
+  const data = await loadManualAcceptanceData();
+  const inputs = createManualAcceptanceInputs(data);
+  backend = await startIsolatedBackend({ inputs });
+  const { validateCommerceCartProposal } = await import(pathToFileURL(
+    join(backend.directory, 'EDS-payment-backend', 'src', 'customer-commerce-service.mjs'),
+  ).href);
+  const virtualId = 'virtual:manual-acceptance-inputs';
+  const resolvedId = `\0${virtualId}`;
+  const mainPath = join(root, 'src', 'main.tsx');
+  const anchor = 'createRuntime({ configuration: developmentConfiguration(window.location.href), document })';
+  const base = await baseConfiguration({ command: 'serve', mode: 'development', isSsrBuild: false, isPreview: false });
+  frontend = await createServer({
+    ...base, root, configFile: false,
+    plugins: [{
+      name: 'manual-acceptance-inputs',
+      enforce: 'pre',
+      apply: 'serve',
+      configureServer(server) {
+        server.middlewares.use((request, response, next) => {
+          if (request.url?.split('?')[0] !== '/src/data/coupons.json') return next();
+          response.setHeader('Content-Type', 'application/json');
+          response.setHeader('Cache-Control', 'no-store');
+          response.end(JSON.stringify(data.coupons));
+        });
+      },
+      resolveId(id) { if (id === virtualId) return resolvedId; },
+      load(id) {
+        if (id !== resolvedId) return;
+        return `
+          import {deepFreeze} from '/src/domain/services/product-service.js';
+          import createCurrency from '/src/domain/services/currency-service.js';
+          import createRateCache from '/src/domain/services/currency-rate-cache.js';
+          import {sourceForDocument} from '/src/domain/config/platform.js';
+          export const manualData=deepFreeze(${JSON.stringify(data)});
+          export function manualServices() {
+            const products=manualData.catalogues[sourceForDocument(window.location.href)];
+            return {
+              catalogue:{
+                loadProducts:async()=>products,
+                refreshProducts:async()=>products,
+                getProductById:async id=>products.find(product=>product.id===id)??null,
+              },
+              currency:createCurrency({rateCache:createRateCache({
+                provider:{loadRates:async()=>manualData.rates},
+              })}),
+            };
+          }
+        `;
+      },
+      transform(source, id) {
+        if (resolve(id.split('?')[0]) !== mainPath) return;
+        assert.equal(source.split(anchor).length, 2, 'Application bootstrap changed; manual injection must be reassessed.');
+        return {
+          code: `import {manualServices} from '${virtualId}';\n${source.replace(anchor,
+            'createRuntime({ configuration: developmentConfiguration(window.location.href), document, services: manualServices() })')}`,
+          map: null,
+        };
+      },
+    }, ...base.plugins],
+  });
+  await frontend.listen();
+  console.log('MANUAL_SERVERS_LISTENING frontend=http://localhost:4191 backend=http://localhost:3003');
+  const browser = await chromium.launch();
+  try {
+    for (const { email, source } of accounts) {
+      const context = await browser.newContext();
+      try {
+        await context.route('**/*', async (route) => {
+          const url = new URL(route.request().url());
+          assert.ok(['http://localhost:4191', 'http://localhost:3003'].includes(url.origin)
+            || (url.origin === 'https://cdn.dummyjson.com' && route.request().resourceType() === 'image'),
+          `Unexpected manual-verification origin: ${url.origin}`);
+          await route.continue();
+        });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.goto(`http://localhost:4191/register?source=${source}`);
+        await page.getByLabel('Full name', { exact: true }).fill('Synthetic Manual Shopper');
+        await page.getByLabel('Email', { exact: true }).fill(email);
+        await page.getByLabel('Password', { exact: true }).fill(password);
+        await page.getByLabel('Confirm password', { exact: true }).fill(password);
+        await page.getByRole('button', { name: 'Create account', exact: true }).click();
+        await expect(page.getByRole('status').filter({ hasText: 'Registration request received.' })).toBeVisible();
+        await page.locator('#main').getByRole('link', { name: 'Sign in', exact: true }).click();
+        await page.getByLabel('Email', { exact: true }).fill(email);
+        await page.getByLabel('Password', { exact: true }).fill(password);
+        await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+        await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible();
+        const product = data.catalogues[source].find((entry) => entry.availability !== false
+          && entry.price > 0 && (entry.stock === undefined || entry.stock >= 2));
+        assert.ok(product, 'Manual catalogue needs an available product for commerce verification.');
+        const proposal = validateCommerceCartProposal([], [{ productId: product.id, variantId: null, quantity: 1 }], data.catalogues[source]);
+        assert.deepEqual(proposal.conflicts, []);
+        if (source === 'local') assert.equal(proposal.warnings[0]?.code, 'STOCK_UNVERIFIED');
+        else {
+          const excessive = validateCommerceCartProposal([], [
+            { productId: product.id, variantId: null, quantity: product.stock + 1 },
+          ], data.catalogues[source]);
+          assert.ok(excessive.conflicts.some(({ code }) => code === 'STOCK_INSUFFICIENT'), 'Backend must enforce actual DummyJSON stock.');
+        }
+        await page.getByRole('link', { name: 'Products', exact: true }).click();
+        await expect(page.getByRole('status').filter({
+          hasText: new RegExp(`of ${data.metadata.counts[source]} products`),
+        })).toBeVisible();
+        await page.getByRole('searchbox', { name: 'Search products', exact: true }).fill(product.name);
+        await expect(page.getByRole('button', { name: `Add ${product.name} to cart`, exact: true })).toBeEnabled();
+        await page.getByRole('button', { name: `Add ${product.name} to cart`, exact: true }).click();
+        await expect(page.getByRole('status').filter({ hasText: `${product.name} has been added to your cart.` })).toBeVisible();
+        await page.getByRole('button', { name: `Add ${product.name} to wishlist`, exact: true }).click();
+        await expect(page.getByRole('status').filter({ hasText: 'Added to wishlist.' })).toBeVisible();
+        await page.getByRole('link', { name: /Cart/ }).click();
+        await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue('1');
+        for (const quantity of [2, 1]) {
+          await page.getByRole('button', {
+            name: `${quantity === 2 ? 'Increase' : 'Decrease'} quantity for ${product.name.toLowerCase()}`, exact: true,
+          }).click();
+          await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue(String(quantity));
+          await expect(page.getByRole('status').filter({
+            hasText: `${product.name} quantity updated to ${quantity}.`,
+          })).toBeVisible();
+        }
+        await page.getByLabel('Coupon code').fill('TECH10');
+        await page.getByRole('button', { name: 'Apply', exact: true }).click();
+        await expect(page.getByRole('status').filter({ hasText: 'TECH10 applied.' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Proceed to checkout' })).toBeDisabled();
+        const shared = await page.evaluate(async () => {
+          const { manualData } = await import('/@id/__x00__virtual:manual-acceptance-inputs');
+          const coupons = await (await fetch('/src/data/coupons.json')).json();
+          return { ...manualData, coupons };
+        });
+        assert.equal(JSON.stringify(shared), JSON.stringify(data));
+        const commerce = await page.evaluate(async (selected) => {
+          const response = await fetch(`http://localhost:3003/v1/customer/commerce/${selected}`, {
+            credentials: 'include', headers: { 'X-EDS-Customer': '1' },
+          });
+          if (!response.ok) throw new Error(`Manual commerce verification HTTP ${response.status}`);
+          return response.json();
+        }, source);
+        assert.equal(commerce.cart.length, 1);
+        assert.equal(commerce.cart[0].productId, product.id);
+        const coupon = await inputs.couponService.validateCoupon('TECH10', {
+          source, hasItems: true, subtotalMinor: canonicalPriceMinor(product.price),
+        });
+        assert.equal(coupon.status, 'valid');
+        const cart = commerce.cart.map(({ variantId, ...entry }) => ({
+          ...entry, ...(variantId === null ? {} : { variantId }), referenceUnitPriceMinor: null,
+        }));
+        const calculation = calculateOrderTotals({ products: data.catalogues[source], cart }, coupon.definition);
+        assert.equal(calculation.status, 'ready', calculation.reason);
+        const quote = await inputs.currencyService.getRate('USD', 'INR', { refresh: true });
+        const lines = commerce.cart.map((entry) => ({
+          lineTotal: inputs.currencyService.convertMoney({
+            currency: 'USD', fractionDigits: 2,
+            minorUnits: canonicalPriceMinor(resolveCartProduct(
+              data.catalogues[source].find(({ id }) => id === entry.productId), entry.variantId ?? undefined,
+            ).price) * entry.quantity,
+          }, quote),
+        }));
+        const display = calculateDisplayTotals(lines, calculation.totals, quote, inputs.currencyService);
+        const expectedTotal = await page.evaluate(async (money) => {
+          const { default: createCurrency } = await import('/src/domain/services/currency-service.js');
+          return createCurrency().formatMoney(money);
+        }, display.total);
+        await expect(page.locator('[data-total="true"] dd')).toHaveText(expectedTotal);
+        for (const code of ['FLAT10', 'EXPIRED10']) {
+          await page.getByLabel('Coupon code').fill(code);
+          await page.getByRole('button', { name: 'Apply', exact: true }).click();
+          await expect(page.getByRole(code === 'FLAT10' ? 'status' : 'alert').filter({
+            hasText: code === 'FLAT10' ? 'FLAT10 applied.' : 'This coupon has expired.',
+          })).toBeVisible();
+        }
+        await expect(page.getByText('Applied coupon: FLAT10', { exact: true })).toBeVisible();
+        await page.reload();
+        await expect(page.getByLabel(`Quantity for ${product.name}`)).toHaveValue('1');
+        await page.getByRole('link', { name: 'Wishlist', exact: true }).click();
+        await expect(page.getByRole('link', { name: product.name, exact: true })).toBeVisible();
+        await page.getByRole('button', { name: `Remove ${product.name} from wishlist`, exact: true }).click();
+        await expect(page.getByText('Your wishlist is empty.', { exact: true })).toBeVisible();
+        await page.getByRole('link', { name: /Cart/ }).click();
+        await page.getByRole('button', { name: 'Remove', exact: true }).click();
+        await expect(page.getByText('Your cart is empty.', { exact: true })).toBeVisible();
+        await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+        await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+        assert.deepEqual(errors, []);
+        console.log(`MANUAL_ACCOUNT_AND_COMMERCE_VERIFIED ${email} source=${source}`);
+      } finally { await context.close(); }
+    }
+  } finally { await browser.close(); }
+  assert.deepEqual(backend.safety(), { providerAttempts: 0, outboundAttempts: 0, requireAccountCartPayments: true });
+  console.log(`MANUAL_ACCEPTANCE_READY ${JSON.stringify(data.metadata)}`);
+  console.log('Synthetic accounts verified. Hosted customer APIs and payment submission remain disabled.');
+  console.log('Rates expire after their original cache lifetime; restart this launcher to refresh the shared snapshots.');
+} catch (error) {
+  console.error('MANUAL_ACCEPTANCE_STARTUP_FAILED', error);
+  await stop();
+  process.exitCode = 1;
+}

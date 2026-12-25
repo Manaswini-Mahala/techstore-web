@@ -5,10 +5,10 @@ import { usePricingState } from '../../hooks/usePricingState'
 import { Button } from '../../components/Button/Button'
 import { discoveryDesktopMedia } from '../../domain/config/product-discovery.js'
 import { selectProducts } from '../../domain/selectors/product-selectors.js'
-import { commerceFailureMessage, commerceMessages, commerceNotice } from '../../domain/config/commerce.js'
+import { useProductCommerce } from '../../hooks/useProductCommerce'
+import { CommerceStatus } from '../../components/CommerceStatus/CommerceStatus'
 import type { ProductFilters } from '../../domain/models/product-discovery'
 import type { Product } from '../../domain/models/product'
-import type { CommerceInteractionResult } from '../../domain/models/commerce'
 import { DiscoveryToolbar } from './DiscoveryToolbar'
 import { DiscoveryMobileActions } from './DiscoveryMobileActions'
 import { ProductResults } from './ProductResults'
@@ -31,6 +31,7 @@ export function DiscoveryPage() {
   const runtime = useRuntime()
   const app = useAppState()
   const prices = usePricingState()
+  const interaction = useProductCommerce(app)
   const [desktop, setDesktop] = useState(() => window.matchMedia(discoveryDesktopMedia).matches)
   const [layout, setLayout] = useState<'grid' | 'list'>('grid')
   const [overlay, setOverlay] = useState<'sort' | 'filters' | 'comparison' | null>(null)
@@ -101,15 +102,6 @@ export function DiscoveryPage() {
       if (runtime.state.getState().status !== 'error') setFeedback('Products could not be loaded. Please try again.')
     })
   }
-  function reportCommerce(result: CommerceInteractionResult, message: string) {
-    if (result.outcome === 'uncertain') setFeedback(commerceMessages.uncertain)
-    else if (result.outcome === 'rejected') setFeedback(commerceFailureMessage(result.code))
-    else {
-      const suffix = result.refresh === 'failed' ? commerceMessages.refreshSuffix
-        : result.durability === 'session-only' ? commerceMessages.sessionOnly : ''
-      setFeedback(message + suffix)
-    }
-  }
   const copy = runtime.configuration.pages.discovery[runtime.configuration.catalogue.source]
   return (
     <section className={styles.discovery} data-comparing={app.comparisonIds.length > 0} aria-labelledby="discovery-heading">
@@ -127,6 +119,11 @@ export function DiscoveryPage() {
             onSort={runtime.state.setSort} onLayout={setLayout} />
           <p role="status">{app.comparisonIds.length} of {app.comparisonLimit} selected for comparison.</p>
           {feedback && <p role="alert">{feedback}</p>}
+          <CommerceStatus commerce={app.commerce} message={interaction.message}
+            onRetryAccess={runtime.retryCommerce}
+            onRecover={() => { void interaction.run('recover', runtime.commerce.recoverCommerce, 'Operation checked.') }}
+            onRefresh={() => { void interaction.run('refresh', runtime.commerce.refreshCommerce, 'Account items refreshed.') }}
+            onRetryMerge={() => { void interaction.run('merge', runtime.commerce.retryGuestMerge, 'Guest cart merge checked.') }} />
           <ProductResults products={shown} snapshot={app} prices={prices} formatMoney={runtime.formatMoney}
             loadingCount={desktop ? discoveryPresentation.desktopPageSize : discoveryPresentation.mobileBatchSize}
             source={runtime.configuration.catalogue.source} layout={layout}
@@ -135,14 +132,7 @@ export function DiscoveryPage() {
               setFeedback('')
               try { runtime.state.setComparisonSelected(id, selected) } catch (error) { reportFailure(error) }
             }}
-            onAdd={(product) => {
-              void runtime.commerce.addToCart(product.id, 1)
-                .then((result) => reportCommerce(result, commerceNotice('add', product.name).message)).catch(reportFailure)
-            }}
-            onWishlist={(id, selected) => {
-              void runtime.commerce.setWishlistSelected(id, selected)
-                .then((result) => reportCommerce(result, selected ? commerceMessages.wishlistAdded : commerceMessages.wishlistRemoved)).catch(reportFailure)
-            }} />
+            actionsFor={interaction.actionsFor} />
           {desktop && app.status === 'ready' && <Pagination page={page} pageCount={pageCount} onChange={(next) => {
             setWindowState({ ...windowState, page: next })
             resultsHeading.current?.focus({ preventScroll: true })

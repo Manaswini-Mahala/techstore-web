@@ -21,6 +21,8 @@ export default function createCommerceLifecycle({
   let generation = 0;
   let key = '';
   let work = Promise.resolve();
+  /** @type {number | null} */
+  let pendingGeneration = null;
   /** @type {import('../models/commerce').CommerceController | undefined} */
   let controller;
   let offIdentity = () => {};
@@ -60,6 +62,7 @@ export default function createCommerceLifecycle({
     key = nextKey;
     generation += 1;
     const version = generation;
+    pendingGeneration = version;
     const commerce = controller;
     const live = () => !disposed && version === generation && key === nextKey
       && (access ? access.isCurrent() : identity.getSnapshot().status === 'anonymous');
@@ -90,6 +93,8 @@ export default function createCommerceLifecycle({
         const active = state.getState().commerce;
         if (active.mode !== 'blocked' || active.blockReason !== code) state.blockCommerce(code);
       }
+    }).finally(() => {
+      if (pendingGeneration === version) pendingGeneration = null;
     });
     return work;
   }
@@ -121,7 +126,8 @@ export default function createCommerceLifecycle({
       return reconcile();
     },
     reconcile() {
-      if (enabled && started && !disposed && state.getState().commerce.mode === 'blocked') {
+      if (enabled && started && !disposed && pendingGeneration !== generation
+        && state.getState().commerce.mode === 'blocked') {
         key = '';
       }
       return reconcile();

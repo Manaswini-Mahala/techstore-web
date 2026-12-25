@@ -90,6 +90,7 @@ export function ProductCard({
                   onClick={() => add.onActivate()}
                   disabled={add.disabled}
                   loading={add.pending}
+                  status={add.status}
                   loadingLabel="Adding..."
                   aria-label={add.pending ? `Adding ${product.name} to cart` : `Add ${product.name} to cart`}
                   aria-describedby={add.reason ? addReasonId : undefined}
@@ -105,10 +106,12 @@ export function ProductCard({
       </div>
       {wishlist && (
         <Button
-          variant="outline"
+          variant="quiet"
+          iconOnly
           className={styles.wishlist}
           onClick={() => wishlist.onActivate()}
           disabled={wishlist.disabled}
+          status={wishlist.status}
           loading={wishlist.pending}
           loadingLabel=""
           aria-label={wishlist.pending ? `Updating wishlist for ${product.name}`

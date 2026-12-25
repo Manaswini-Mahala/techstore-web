@@ -11,6 +11,8 @@ node_modules
 storybook-static
 test-results
 playwright-report
+/tests/localhost/.isolated-*/
+/tests/localhost/.results/
 *.tsbuildinfo
 .env
 .env.*

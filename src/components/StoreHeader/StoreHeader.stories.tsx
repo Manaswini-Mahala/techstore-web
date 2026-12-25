@@ -21,3 +21,6 @@ export const LocalCatalogue: Story = { args: { source: 'local' } }
 export const LongNavigation: Story = {
   args: { navigation: [{ path: '/', label: 'Products with an intentionally longer navigation label', source: 'dummyjson' }] },
 }
+export const Authenticated: Story = { args: { sessionAction: { label: 'Sign out', pending: false, onActivate: () => {} } } }
+export const SigningOut: Story = { args: { sessionAction: { label: 'Sign out', pending: true, onActivate: () => {} } } }
+export const SessionFailure: Story = { args: { sessionError: 'The result could not be confirmed. Check your session before trying again.' } }

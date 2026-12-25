@@ -3,10 +3,21 @@
 The static storefront is live at **https://techstore-web.pages.dev/**.
 Gate 4H and the pending content improvements received explicit manual acceptance,
 commit/push/publication approval and successful hosted verification on 2026-12-24.
-This approval is release-specific: Phase 5 and customer APIs remain paused;
+This approval is release-specific. Phase 5 manual visual acceptance and local
+review/commit were approved on 2026-12-25, but hosted customer APIs remain disabled;
 future publication or activation requires its own approval. Neither original
 repository may be changed. The frontend needs no Railway connection, Functions,
 Worker, database binding or EDS runtime.
+
+Phase 5 has **not** been pushed or deployed. Its isolated localhost proof uses
+archived pinned customer handlers, synthetic trusted inputs and a temporary
+database at `http://localhost:3003`, from exactly `http://localhost:4191`.
+Native-cookie services and the actual React App passed eight browser tests.
+The test-only injected mount leaves the existing API-off server configuration
+unchanged; it is not a hosted activation mechanism. Payment providers/outbound
+fetch reject all calls, account-cart payment enforcement remains on, and private
+reset delivery stays in process. Chromium localhost evidence does not establish
+hosted cookies, real email or compatibility for either original storefront.
 
 ## Build settings
 

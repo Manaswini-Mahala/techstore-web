@@ -1,10 +1,77 @@
 # Standalone storefront architecture
 
-Status: Gate 4G accepted on 2026-12-24. This document records the current
+Status: Gate 4H accepted; Phase 5 implementation and subsequent commerce refinements
+received manual visual acceptance on 2026-12-25. Local commit approved; final
+migration-closure regression remains deferred. This document records the current
 architecture, not permission to implement the next phase. See the
 [migration tracker](MIGRATION.md) for validation results, limitations and the
 proposed dependency sequence; the [README](../README.md) contains detailed
 runtime and enrichment contracts.
+
+Phase 5 is visually accepted on `feature/phase-5-commerce`. Local review and commit
+are authorized, not pushing, deployment, hosted customer API activation or Phase 6.
+Shared authentication/account destinations accept only
+validated catalogue source metadata (and authentication's safe `returnTo`).
+Unknown, duplicate and conflicting metadata is rejected before feature rendering.
+Source-less direct entry retains DummyJSON; links from Local explicitly preserve
+Local, including untagged account return destinations. Existing return-request
+identity-query contracts are unchanged. Exact API origins now live in a lightweight
+module, re-exported by platform configuration, to avoid a native-module cycle
+between routing, account validation and customer HTTP configuration.
+
+Authentication fields reuse the pinned validator and shared FormFields/Button
+presentation. The runtime captures the one-use reset capability outside React;
+URL fragments are scrubbed early, route departure/pagehide/disposal retire it, and
+no storage or logs receive it. Session commands and confirmation remain controller
+owned. Header links consume authoritative snapshots rather than fetching sessions.
+Authentication mode links use React Router and retain the single document runtime.
+
+Cart's cached publication adapter projects existing `selectOrder` output and owns
+preference initialization/coupon-expiry listeners outside React. It is not a new
+business store. CartLine/SavedForLater/OrderSummary render selector-derived models
+and invoke existing controller/state commands. Checkout remains disabled.
+
+Wishlist imports the pinned selector/config/sharing closure and reuses the full
+ProductCard. The route entry retires drafts, sharing and pending feedback with its
+auth/commerce scope. Search/sort are local presentation criteria; authorization,
+prices and mutation capabilities remain selector owned. Shared commerce interaction
+presentation reuses the existing coordinator, reports confirmed outcomes only,
+deduplicates authoritative status, and restores retired-control focus only when
+the user has not moved elsewhere. The accepted shared toast provider replaces EDS
+DOM toast mounting; isolated views retain inline status without the provider.
+
+The isolated test-only mount uses the actual App/createRuntime injection boundary
+with explicit exact-origin configuration and synthetic catalogue/rates. Existing
+customer transports retain native cookies, CSRF and recovery. It does not alter
+production configuration, expose reset delivery or introduce a production test
+backdoor. Temporary pinned archives/database/results are excluded from Git/lint/
+type discovery and cleaned after owned backend shutdown.
+
+The separately approved `dev:manual` launcher prepares full Local/DummyJSON
+catalogues with the existing normalizers, missing-only enrichment, validated
+Frankfurter rates and owned coupon definitions. One frozen, hashed input bundle
+is injected into both the archived backend and development presentation runtime;
+customer requests cannot supply or replace the backend bundle. Backend outbound
+fetch/payment submission remain blocked. Local stock stays unverified, quotes
+retain their original expiry, and automated harness defaults remain synthetic.
+See the README for startup, lifetime and acceptance verification.
+
+Product collections share the product-commerce presentation adapter, which calls
+existing eligibility/capacity selectors and commerce controller commands rather
+than implementing stock or persistence rules. PDP keeps variant-scoped interaction
+retirement; Related Products receives controlled actions. Header indicators derive
+from authoritative app publications, not optimistic local counters. Runtime
+reconciliation joins an in-flight activation; explicit retry remains available
+only for genuine guest writer contention after the other tab releases its lease.
+State-owned guest activation resumes the existing hydration path before subsequent
+writes, enabling its existing persistence guard without another storage mechanism.
+The layout owns a presentation-only toast provider scoped to authentication,
+commerce owner and source. Existing interaction results determine success,
+warning or failure; retired/no-change operations do not manufacture success.
+CommerceStatus retains recovery controls while avoiding duplicate operation
+announcements. Cart's controlled QuantityStepper uses existing capacity/policy
+selectors and quantity commands, never optimistic quantities. CheckoutProgress
+requires explicit completed steps and exposes no unavailable-stage navigation.
 
 ## Ownership and communication
 

@@ -25,6 +25,8 @@ import type { AccountService } from '../../domain/models/account'
 import type { CustomerCommerceService, CommerceCoordinationService, CommerceRecoveryService } from '../../domain/models/commerce'
 import type { CurrencyServiceContract, NormalizedProductServiceContract } from '../../domain/models/services'
 import type { ApplicationEvents } from '../../domain/events/application-events.types'
+import { takeResetToken } from '../../domain/reset-token-bootstrap.js'
+import { createCartPresentation } from './cart-presentation'
 
 interface RuntimeOptions {
   configuration: RuntimeConfiguration
@@ -46,6 +48,9 @@ export function createRuntime({
   configuration, document: doc, services = {}, now = Date.now,
   onError = (error) => console.error('TechStore runtime initialization failed.', error),
 }: RuntimeOptions) {
+  let resetToken = doc.defaultView ? takeResetToken(doc.defaultView) : null
+  const clearResetToken = () => { resetToken = null }
+  doc.defaultView?.addEventListener('pagehide', clearResetToken)
   const events = createEventBus<ApplicationEvents>({ validators: applicationEventValidators })
   const identity = createAuthState({ events })
   const accountState = createAccountState()
@@ -94,6 +99,7 @@ export function createRuntime({
     loadCurrency: createProductCurrencyLoader({ currency: configuration.currency, now }), now,
   })
   const pricingState = createStableStore(pricing)
+  const cartPresentation = createCartPresentation({ state, pricing, currency, document: doc, now })
   const commerceState = Object.freeze({
     subscribe: state.subscribe,
     getSnapshot: () => state.getState().commerce,
@@ -137,6 +143,7 @@ export function createRuntime({
     if (disposed) return Promise.reject(new Error('TechStore runtime is disposed.'))
     if (started) return started
     pricingState.connect()
+    cartPresentation.connect()
     accessState.connect()
     offAuthPrivacy = identity.subscribe((snapshot) => {
       if (snapshot.status !== 'authenticated') state.suspendCheckoutDraft()
@@ -166,10 +173,13 @@ export function createRuntime({
   }
 
   return Object.freeze({
+    getResetToken: () => resetToken,
+    clearResetToken,
     configuration, state, identity, accountState, authentication, account, commerce,
     events, pricing, pricingState, formatMoney: currency.formatMoney,
-    commerceState, access, accessState, checkout, paymentEntry,
+    commerceState, access, accessState, checkout, paymentEntry, cartPresentation,
     start,
+    retryCommerce: () => lifecycle.reconcile(),
     connectNavigation(navigate: (destination: string, replace: boolean) => void) {
       if (routerNavigate) throw new Error('React Router already owns runtime navigation.')
       routerNavigate = navigate
@@ -178,12 +188,15 @@ export function createRuntime({
     dispose() {
       if (disposed) return
       disposed = true
+      clearResetToken()
+      doc.defaultView?.removeEventListener('pagehide', clearResetToken)
       offAuthPrivacy()
       accessState.dispose()
       access.dispose()
       checkout.dispose()
       paymentEntry.dispose()
       pricingState.dispose()
+      cartPresentation.dispose()
       account.dispose()
       lifecycle.dispose()
       authentication.dispose()

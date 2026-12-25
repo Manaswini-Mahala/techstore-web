@@ -420,7 +420,7 @@ function getState() {
 }
 
 const {
-  activateAccountCommerce, activateGuestCommerce, retireCommerce,
+  activateAccountCommerce, activateGuestCommerce: activateGuest, retireCommerce,
   setCommerceLoading, replaceAccountCommerce, setCommerceFailure, setCommerceOperation,
   blockCommerce, setCommerceRecoveryStatus, prepareGuestMerge,
   readGuestCommerce, writeGuestCommerce,
@@ -435,6 +435,12 @@ const {
   readGuest: (source) => commercePersistence.read(source),
   writeGuest: (source, data) => commercePersistence.write(source, data),
 });
+
+/** @param {import('../models/product').ProductSource} source */
+function activateGuestCommerce(source) {
+  activateGuest(source);
+  resumeCommerce();
+}
 
 const {
   submitPayment, checkPaymentSubmission, discoverPaymentSubmission,

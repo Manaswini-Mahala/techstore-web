@@ -370,8 +370,8 @@
       "destination": "src/domain/state/app-state.js",
       "kind": "adapted",
       "sourceSha256": "1a638afcd979a36a2f6680c84ff291d3d070caee5b6e78e4c07df25050cc013e",
-      "sha256": "ba05264d35cba0af0a887fe250932bdc769789d02d2842d8c41ed55229085947",
-      "adaptation": "Injectable state factory with owned identity, Event Bus, catalogue adapters and currency preference; original commands and compatibility singleton exports retained."
+      "sha256": "6076dceee94cc46376060a617ec253151cbde53225dea524dd2d70e0d11ad865",
+      "adaptation": "Retain the owned state factory; complete existing guest catalogue hydration after verified guest activation so the existing validated persistence path is armed."
     },
     {
       "source": "scripts/config/product-source.js",
@@ -513,8 +513,8 @@
       "destination": "src/domain/config/customer-http.js",
       "kind": "adapted",
       "sourceSha256": "30585568bd89c1b724831384bf4b873c75caecad0dc262a46951c4e2efd92680",
-      "sha256": "708ba2651207dfaf49a5261b23363555901a3cad48ea6c67a8bb8bdea837335c",
-      "adaptation": "Approve only localhost:4191 with the existing localhost:3003 synthetic API; hosted transport remains disabled."
+      "sha256": "11cd1af0f56ec1d101e0ec27a5fcfdebc8f786143c5ba9ee25a96d2ce7e029ce",
+      "adaptation": "Import unchanged exact origins from a lightweight module to prevent source-routing/account-validation initialization cycles."
     },
     {
       "source": "scripts/config/returns.js",
@@ -892,8 +892,8 @@
       "destination": "src/domain/controllers/commerce-lifecycle.js",
       "kind": "adapted",
       "sourceSha256": "b60f1372d7d1d3f239362bc90ecca39ecbe17a058d75ef9db9d80ddbb987697a",
-      "sha256": "408d40a9dc05ab81b1b8b3cc9f859b01b1f0bab150fe128096e8b940ef533fb9",
-      "adaptation": "JSDoc accepts the factory command surface without requiring the factory function itself."
+      "sha256": "ae6b0d1a031a1bdefbb847f3a3817b92d8138bb79e7e2e4769f633fcc0ab4bdc",
+      "adaptation": "Retain the factory command JSDoc adaptation; join pending lifecycle activation on explicit reconciliation without weakening exclusive guest writer ownership or deliberate retry."
     },
     {
       "source": "scripts/services/product-pricing-service.js",
@@ -957,9 +957,10 @@
     {
       "source": "scripts/utils/auth-navigation.js",
       "destination": "src/domain/utils/auth-navigation.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "18fe56ad836c673826bd8473264d5ad98d54bceffd6ce5b3c1f0efd634d41a82",
-      "sha256": "18fe56ad836c673826bd8473264d5ad98d54bceffd6ce5b3c1f0efd634d41a82"
+      "sha256": "7bd61b43265c7c4ef91fa1dc236ddb60978a2edf8c483e0acb187b11cff7a0ac",
+      "adaptation": "Preserve validated catalogue source in shared authentication links and account return destinations."
     },
     {
       "source": "scripts/config/auth-forms.js",
@@ -971,9 +972,10 @@
     {
       "source": "scripts/config/access-policy.js",
       "destination": "src/domain/config/access-policy.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "df8d223fef50ba713f4e6431700ebf7c7f9ff7003103eb02f3fd0ccfcdf43f53",
-      "sha256": "df8d223fef50ba713f4e6431700ebf7c7f9ff7003103eb02f3fd0ccfcdf43f53"
+      "sha256": "a5a95aedafbca014302b79eaeb2da9cffc28b8a28d8300d5518541f1bd35f6f9",
+      "adaptation": "Validate approved shared-route source metadata without relaxing unrelated queries or protected access."
     },
     {
       "source": "scripts/models/navigation.d.ts",
@@ -1161,8 +1163,8 @@
       "destination": "tests/domain/access-policy.test.mjs",
       "kind": "adapted",
       "sourceSha256": "443481716678af4fed474cb6b54a36632d0e7ecf3d92ad0d8457a96e68fbcaa4",
-      "sha256": "f106953ccca3bf4ad5b6a710ea020c404c22430e2268da965e531a2be5250e9f",
-      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+      "sha256": "b743351b4f16a6502f33beeb9578a1f37885988e724fe8ce5ae15b55020fc081",
+      "adaptation": "Assert approved strict account source metadata while preserving all secret, redirect and invalid-query rejection checks."
     },
     {
       "source": "test/commerce-service.test.mjs",
@@ -1201,8 +1203,8 @@
       "destination": "tests/domain/commerce-lifecycle.test.mjs",
       "kind": "adapted",
       "sourceSha256": "51240c34728c00e58dd247685c36543d9b2fe95c408f75ccdb0017aff1ae6423",
-      "sha256": "05589d279af23b759a6beae37bc66432b70ddd1b20f5502de35954584a09f055",
-      "adaptation": "Import/fixture URLs and the approved localhost:4191 origin only; assertions and business expectations retained."
+      "sha256": "4869a5dc36da5cc21b6abc66e634c2bb2d5535f6467abeced0c4f23cd1f34fc2",
+      "adaptation": "Cover overlapping runtime reconciliation with one guest writer acquisition while retaining foreign-owner, genuine-contention and recovery tests."
     },
     {
       "source": "test/commerce-consumer-commands.test.mjs",
@@ -1490,24 +1492,24 @@
       "destination": "src/components/ProductCard/ProductCard.tsx",
       "sourceSha256": "eb672e96833dc4243e3be43c3f739355fce11a370141296afb0edcb5a68be996",
       "kind": "adapted",
-      "adaptation": "React rendering replaces imperative DOM/lifecycle; prepared prices and availability, controlled intent-only callbacks, existing route validation, no runtime ownership. Full and summary only. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "7e3c4f85f084b25212b883b88527ab824cdd4d27d36775b9f9d97fa4767840c8"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "5aff848a333dc88af03961418f2d731c19f02a941a2ce7614688281866597ec9"
     },
     {
       "source": "components/product-card/product-card.types.d.ts",
       "destination": "src/components/ProductCard/ProductCard.types.ts",
       "sourceSha256": "40f4f330194f6d128bc2c26befb5fae306345a6b4ad242b759c0758176980fc1",
       "kind": "adapted",
-      "adaptation": "Readonly React presentation contract; replace DOM-node callbacks and imperative updates with controlled capabilities. Wishlist/recommendation-specific presets deferred.",
-      "sha256": "a106cafb82ce1462309b810e4bb0cd26d7bd7a02a11bc865be4dba01e4f3046d"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "4b0ee2b785f558b4370623d4659550059501c19d7ec119ec791171e1c2101cee"
     },
     {
       "source": "components/product-card/product-card.css",
       "destination": "src/components/ProductCard/ProductCard.module.scss",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
       "kind": "adapted",
-      "adaptation": "Scope full/summary grid/list layout to CSS Modules and owned image root; remove EDS legacy prefixes, collection/subgrid requirements and deferred presets. Preserve tokens and controls. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "51bd452499e2e4608049589b5efcf4f4e9d613a27c0f4d15b76c0a2ac5012acf"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "12e4c64cccfa7d59d5db74c56d9cae859236d558a3ea991f4ba4113a959822ea"
     },
     {
       "source": "components/product-card/product-card.js",
@@ -1622,8 +1624,8 @@
       "destination": "src/features/discovery/DiscoveryPage.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "React page composition replaces EDS block registration, DOM rows and discovery Event Bus pairing. Preserve scoped commands, criteria resets, six-item desktop pages, eight-item progressive batches, observer cleanup and controller-only commerce. Owned copy and the Phase 3 runtime replace authored HTML and singleton lookup. The approved mobile sort sheet joins the same exclusive overlay owner and unchanged sort command; shared applied chips supply filter counts. Customer-facing copy refined without changing data, attribution, routes or commerce policy. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "786f466fd52ca092ba878db987c60e99faf74370b1468cbcf477c2066237e5b9"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "73274f2b67db2e7a0c5cfe93ce36a9fb604a4253e41df4808f20be1714580135"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -1638,8 +1640,8 @@
       "destination": "src/features/discovery/ProductResults.tsx",
       "sourceSha256": "9930cded5ac3ec6b8365cb0571610e509f38cee8846e8e15d6c2a0bf4eea0026",
       "kind": "adapted",
-      "adaptation": "Render existing Gate 4B cards and distinct loading/failure/empty/no-match states. Consume explicit immutable snapshots, shared price amounts and existing commerce/capacity/navigation policies; no fetches, decoration, card duplication or direct guest writes. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "ecfe655c1601217b6509531b6b5a7a729318d828d6bcaa5ee1760086ad8f619a"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "7be2cf0c626f8a0446e2fe4dc63477ac5eaeaed854ccc3abc67ea2b49907ae82"
     },
     {
       "source": "blocks/advanced-search-filter/advanced-search-filter.js",
@@ -1804,9 +1806,9 @@
     {
       "source": "scripts/controllers/product-detail-context.js",
       "destination": "src/features/product/ProductDetailPage.tsx",
-      "sha256": "9eda54cd070ec8f77b49691539288ed7f706e506cc120ab0625bc476406acb58",
+      "sha256": "bd648a6f6f7b4c28e7eb55d6555fef1225c5a1c3d592643450900ed62348a511",
       "kind": "adapted",
-      "adaptation": "React Router owns one context per validated product URL. Compose the shared effective-product snapshot and existing pricing/cart/readiness selectors and commerce controller; approved Buy Now remains disabled. No EDS singleton, DOM coordinator or alternate store is introduced. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
       "sourceSha256": "9fd22679a76e45240213a62b6d9aa9fbb51047a1d7eacbf3ee665baa6c057b2b",
       "additionalSources": [
         {
@@ -1834,9 +1836,9 @@
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.tsx",
-      "sha256": "7692e357b58e30feb498ae0bf0f03b0b67f7313a2286485e854b24fb5808c7d5",
+      "sha256": "a8e78074275c0ae90eab76029c4f360d36bc2fda539c055341025c6856b0de89",
       "kind": "adapted",
-      "adaptation": "Controlled shared SwatchGroups and validated quantity drafts consume authoritative context and selector-computed capacity. Call injected commerce actions only; preserve unknown stock, sold-out/unsupported distinctions, disclosures and supplied policies. Buy Now is visibly disabled as approved. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
@@ -1872,9 +1874,9 @@
     {
       "source": "test/pdp-blocks.browser.js",
       "destination": "tests/integration/product.test.tsx",
-      "sha256": "7720dbaeedaea6cdbc46b3dc525509c69a628976f9130b69299b5691b3766a20",
+      "sha256": "d5dd39b5b43a0c74152600c30d5e9263add6a34579a303d552d71930ee864cbd",
       "kind": "adapted",
-      "adaptation": "Adapt PDP route/variant/gallery/pricing/quantity/commerce cases to Strict Mode React runtime composition with injected synthetic services, stable-store ownership and retired-interaction checks. Do not initialize external services. Gate 4F completes PDP tabs, isolated local reviews, related products and disclosed content integration while retaining prior presentation, route, pricing and commerce assertions. Customer-facing copy refined without changing data, attribution, routes or commerce policy.",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
       "sourceSha256": "03f1f325a487c321468b258658260f96900d53b44db6d720b4f791f8b3ccc3fd"
     },
     {
@@ -1920,9 +1922,9 @@
     {
       "source": "blocks/product-actions/product-actions.js",
       "destination": "src/features/product/ProductActions.stories.tsx",
-      "sha256": "6e2572641f5ff7be72f37e4d0782fbcd201849a05e1b05e7ba7188bffdd8cf8d",
+      "sha256": "79cecfe55bbd5c5ca7e5a5b7e784b8dcea4b4fb10553fbcc311056dc48419d1e",
       "kind": "adapted",
-      "adaptation": "Isolate synthetic available/unavailable/disabled/selected/pending quantity and variant interactions using controlled callbacks and existing pure variant selectors; no application runtime or customer mutation. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions.",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
       "sourceSha256": "b7b82937913efca6d2eedfccc10fa95d7ff71535af213c11cf8f33e9e5272336"
     },
     {
@@ -1967,10 +1969,10 @@
     {
       "source": "blocks/related-products/related-products.js",
       "destination": "src/features/product/RelatedProducts.tsx",
-      "sha256": "e4d6433ea5e7b0f6f5ab7aa2cbf3acaf3746deaea4240dcba32b35b232904f20",
+      "sha256": "e37c5259167d0a0c1048b609a1331f330676b35dc2f42700d336f2c17185684f",
       "kind": "adapted",
       "sourceSha256": "ba82189254caf738ac316f2444d71af34bcd1839b0023c299052da50d8b314a3",
-      "adaptation": "Adapt carousel paging, responsive windows, keyboard focus and cleanup; receive selected products and pure validated prices, reuse standalone ProductCard, omit EDS lifecycle and singleton pricing. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts."
     },
     {
       "source": "blocks/related-products/related-products.css",
@@ -2021,10 +2023,10 @@
     {
       "source": "styles/components.css",
       "destination": "src/components/Button/Button.module.scss",
-      "sha256": "394356fae5f44ccc4a067e0baa68c2789324a0ecf5f739b251842ecfc9d49516",
+      "sha256": "51c4825695dd90b6631f2a7183d02e39b1ebe0496f8e1f98736577828e65f305",
       "kind": "adapted",
       "sourceSha256": "c6ffdc6ee0e2f01840ebbb4ad0aa11a36f6df5847ec9db3241bb811ecef5f2a4",
-      "adaptation": "Adapt established shared controls and gallery expand glyph to isolated Sass button/icon variants, preserving labels, focus, disabled controls and reduced-motion behavior. Approved EDS visual parity: component-owned Sass Modules, original responsive geometry/icons and customer-facing presentation; retain domain policies, accessibility and existing regression assertions. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
       "additionalSources": [
         {
           "source": "blocks/product-image-gallery/product-image-gallery.css",
@@ -2045,16 +2047,16 @@
       "destination": "src/components/StoreHeader/StoreHeader.tsx",
       "sourceSha256": "43176fe7e77722374ba97f3577e8fdd08fa20673b0730c8a2cca6e8e6b1353f8",
       "kind": "adapted",
-      "adaptation": "Replace EDS decoration/authored navigation with existing owned links and source-aware React navigation. Reuse native Dialog for accessible mobile disclosure, focus trapping, Escape, route/resize cleanup and scroll restoration; retain the desktop 900px transition without adding customer or account workflows. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "a45f87e240ecd5ff061fe78d90963e8b1a052432a508875e7305622d387bcfec"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "a7ca9e6dc68141748949a838ed59b599d4a8ed6518bdd74b6bc708a6509b6688"
     },
     {
       "source": "blocks/header/header.css",
       "destination": "src/components/StoreHeader/StoreHeader.module.scss",
       "sourceSha256": "bd55c50b84dda9cda717b0f15736f648bfffd2eb17ce0f95fc609aa1d7169ea9",
       "kind": "adapted",
-      "adaptation": "Scope EDS header alignment, typography, gutters, hamburger and purple navigation states to a standalone Sass Module. Use sticky mobile positioning without an EDS spacer and the shared native fullscreen dialog; preserve owned navigation routes and the 900px desktop transition. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts.",
-      "sha256": "03a07abaee5ccf15dadba6489f494820306439c88d079866d750ce3794c49320"
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts.",
+      "sha256": "a13181ae6b92f1ceed7a6f9eb28622e03772694506075b94333376f4f4c874de"
     },
     {
       "source": "blocks/product-listing/product-listing.js",
@@ -2077,8 +2079,36 @@
       "destination": "src/components/StateIcon/StateIcon.module.scss",
       "kind": "adapted",
       "sourceSha256": "3b58ec1c3ff41a64bb9066a27659a18db38880454bd00cdf84c4ae1cbceaeb7a",
-      "sha256": "936e789d22507a47abfaffc59c9952d71bf5f1ddd8c0835dba3647ba33101ec0",
-      "adaptation": "Extract existing heart masks into fixed-size decorative icon layers; add owned menu/chevron crossfades with reduced-motion and forced-color safeguards. Gate 4H: approved TechStore native visual/motion refinement; reuse shared presentation primitives and preserve domain, accessibility, source and disabled-commerce contracts."
+      "sha256": "f6ca60c9b402efd4b857315718da85890e372c7e6380602eb535f7a87b9b6436",
+      "adaptation": "Integrate approved Phase 5 controller-driven presentation/source navigation and regression coverage while retaining existing contracts."
+    },
+    {
+      "source": "scripts/forms/auth-validation.js",
+      "destination": "src/domain/forms/auth-validation.js",
+      "sha256": "c4aaa8bb86ce9c4b1d6cd793abffe7c0e2a472dd89fad8f1a5e07f627e96141b",
+      "sourceSha256": "c4aaa8bb86ce9c4b1d6cd793abffe7c0e2a472dd89fad8f1a5e07f627e96141b",
+      "kind": "unchanged"
+    },
+    {
+      "source": "scripts/selectors/wishlist-selectors.js",
+      "destination": "src/domain/selectors/wishlist-selectors.js",
+      "sha256": "be21394f7550c06873c129d9cbe9c3489d1837d580b187b3811614f4fd159ffb",
+      "sourceSha256": "be21394f7550c06873c129d9cbe9c3489d1837d580b187b3811614f4fd159ffb",
+      "kind": "unchanged"
+    },
+    {
+      "source": "scripts/config/wishlist.js",
+      "destination": "src/domain/config/wishlist.js",
+      "sha256": "5dfb39e3ab24ff0419b7ddfa18d5dc1e19cff547040e92b51cf57cde9edf00f1",
+      "sourceSha256": "5dfb39e3ab24ff0419b7ddfa18d5dc1e19cff547040e92b51cf57cde9edf00f1",
+      "kind": "unchanged"
+    },
+    {
+      "source": "scripts/utils/wishlist-sharing.js",
+      "destination": "src/domain/utils/wishlist-sharing.js",
+      "sha256": "04e1e6aad51f5d31759ce98fc813f18969a586661f0ced39b8951c43fd493b4a",
+      "sourceSha256": "04e1e6aad51f5d31759ce98fc813f18969a586661f0ced39b8951c43fd493b4a",
+      "kind": "unchanged"
     }
   ],
   "schemaVersion": 2

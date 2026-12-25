@@ -10,5 +10,9 @@
 .icon[data-kind='menu'] .active { mask: url('/icons/close.svg') center / contain no-repeat; }
 .icon[data-kind='chevron'] > span { mask: url('/icons/arrow-right.svg') center / contain no-repeat; rotate: 90deg; }
 .icon[data-kind='chevron'] .active { rotate: -90deg; }
-@media (prefers-reduced-motion: reduce) { .icon > span { filter: none !important; } }
+.icon[data-kind='check'] > span { mask: url('/icons/check.svg') center / contain no-repeat; }
+.icon[data-kind='save'] > span { mask: url('/icons/package.svg') center / contain no-repeat; }
+.icon[data-kind='remove'] > span { mask: url('/icons/trash.svg') center / contain no-repeat; }
+.icon[data-kind='cart'] > span { mask: url('/icons/cart.svg') center / contain no-repeat; }
+@media (prefers-reduced-motion: reduce) { .icon > span { transition: none; filter: none !important; } }
 @media (forced-colors: active) { .icon { forced-color-adjust: none; color: ButtonText; } }

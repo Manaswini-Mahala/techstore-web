@@ -75,5 +75,7 @@
   behavioral tests. Cover appropriate loading, empty, error, pending, success and
   disabled states, responsive containment and accessibility. Avoid meaningless
   states (for example, success for a selection-only control).
-- Read `docs/ARCHITECTURE.md` for when each pattern applies. Phase 5 remains paused;
-  visual foundations never authorize commerce/customer APIs or payment submission.
+- Read `docs/ARCHITECTURE.md` for when each pattern applies. Phase 5 manual visual
+  acceptance and local commit are approved; full regression remains deferred to
+  final migration closure. Hosted customer APIs, push/deployment, payment
+  submission and Phase 6 remain unauthorized.

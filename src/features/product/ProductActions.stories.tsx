@@ -40,6 +40,8 @@ export const Unavailable: Story = { args: { product: { ...product, stock: 0, ava
 export const Selected: Story = { args: { wishlisted: true, inCart: 2, capacity: 3 } }
 export const QuantityBoundary: Story = { args: { capacity: 1, product: { ...product, stock: 1 } } }
 export const UnknownStock: Story = { args: { capacity: Number.MAX_SAFE_INTEGER, product: { ...product, stock: undefined } } }
-export const Pending: Story = { args: { adding: true, wishing: true } }
+export const Pending: Story = { args: { adding: true, wishing: true, addStatus: 'pending', wishlistStatus: 'pending' } }
+export const ControlledConfirmation: Story = { args: { addStatus: 'success', wishlistStatus: 'success', wishlisted: true, inCart: 1 } }
+export const ControlledFailure: Story = { args: { addStatus: 'error', wishlistStatus: 'error' } }
 export const VariantSelection: Story = { render: (args) => <InteractiveActions {...args} /> }
 export const Narrow: Story = { decorators: [(Story) => <div style={{ width: 'min(260px, calc(100vw - 48px))' }}><Story /></div>], render: (args) => <InteractiveActions {...args} /> }

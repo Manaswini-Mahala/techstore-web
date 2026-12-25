@@ -1,0 +1,29 @@
+@use '../../styles' as ds;
+
+.fields { display: grid; gap: var(--ds-space-4); }
+.field {
+  min-width: 0;
+  label { display: block; margin-bottom: var(--ds-space-2); font-weight: var(--ds-font-weight-medium); }
+  input:not([type='checkbox']) {
+    width: 100%;
+    min-height: var(--ds-command-height);
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: 1px solid var(--ds-color-border-subtle);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-color-surface);
+    color: var(--ds-color-text);
+    &[aria-invalid='true'] { border-color: var(--ds-color-error); }
+    &:disabled { background: var(--ds-color-surface-subtle); color: var(--ds-color-muted); }
+  }
+  &[data-checkbox='true'] label { margin: 0; padding-block: var(--ds-space-3); }
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  input[type='checkbox'] { width: var(--ds-checkbox-size); height: var(--ds-checkbox-size); accent-color: var(--ds-color-action-primary); }
+  &:has(.visibility) input { padding-right: 72px; }
+}
+.visibility { position: absolute; right: var(--ds-space-1); min-width: 60px; }
+.error { margin: var(--ds-space-1) 0 0; color: var(--ds-color-error); font-size: var(--ds-font-size-product); }

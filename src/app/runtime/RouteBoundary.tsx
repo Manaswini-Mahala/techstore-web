@@ -5,6 +5,7 @@ import { useExternalStore } from '../../hooks/useExternalStore'
 import { readProductRoute, readCommerceRoute } from '../../domain/utils/product-navigation.js'
 import { resolveAccessPolicy } from '../../domain/config/access-policy.js'
 import { buildAuthModeUrl } from '../../domain/utils/auth-navigation.js'
+import { isSharedSourceRoute, readSharedRouteSource } from '../../domain/config/shared-route-source.js'
 import { NotFoundPage } from '../NotFoundPage'
 
 export function RouteBoundary({ children }: { children: ReactNode }) {
@@ -14,6 +15,12 @@ export function RouteBoundary({ children }: { children: ReactNode }) {
   const input = new URL(`${location.pathname}${location.search}${location.hash}`, window.location.origin)
   const metadata = { count: 1, value: runtime.configuration.catalogue.source }
   const policy = resolveAccessPolicy(input.href, metadata)
+  if (isSharedSourceRoute(input)) {
+    const route = readSharedRouteSource(input)
+    if (route.status === 'selected' && route.source && route.source !== metadata.value) {
+      return <ScopeBoundary href={`${input.pathname}${input.search}`} />
+    }
+  }
   if (input.pathname === '/product') {
     const route = readProductRoute(input)
     if (route.status === 'selected' && route.source !== metadata.value) return <ScopeBoundary href={`${input.pathname}${input.search}`} />

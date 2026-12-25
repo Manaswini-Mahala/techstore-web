@@ -41,7 +41,7 @@ export function createConfiguration(input: unknown, href: string) {
   ))
   const shipping = validateShippingPresentation(shippingFixture)
   const navigation = Object.freeze([
-    Object.freeze({ label: 'Products', path: '/', source: 'dummyjson' as const }),
+    Object.freeze({ label: 'Products', path: source === 'local' ? '/local/' : '/', source }),
     Object.freeze({ label: 'My account', path: '/account/profile', source: null }),
   ])
   const discoveryCopy = Object.freeze({

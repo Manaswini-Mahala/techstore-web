@@ -2,6 +2,8 @@ import { authRoutes, defaultAuthDestination } from '../config/auth-forms.js';
 import { readProductRoute, readCommerceRoute } from './product-navigation.js';
 import { isProtectedDestination } from '../config/access-policy.js';
 import { readReturnRoute, returnPaths } from '../config/returns.js';
+import { isSharedSourceRoute, readSharedRouteSource } from '../config/shared-route-source.js';
+import { sourceForDocument } from '../config/platform.js';
 
 /** @param {string} value */
 const unsafeCharacters = (value) => Array.from(value).some(
@@ -24,6 +26,10 @@ export function validateAuthDestination(value, base) {
   if (url.pathname === '/product') {
     return readProductRoute(url).status === 'selected' ? `${url.pathname}${url.search}` : null;
   }
+  if (url.pathname.startsWith('/account/') && isProtectedDestination(url.pathname)) {
+    const route = readSharedRouteSource(url);
+    return route.status === 'selected' ? `${url.pathname}${url.search}` : null;
+  }
   if (['/order-confirmation', '/local/order-confirmation'].includes(url.pathname)) {
     const route = readCommerceRoute(url, {
       count: 1, value: url.pathname.startsWith('/local/') ? 'local' : 'dummyjson',
@@ -40,14 +46,28 @@ export function validateAuthDestination(value, base) {
 export function readAuthDestination(input, authored = defaultAuthDestination) {
   const url = new URL(input);
   const values = url.searchParams.getAll('returnTo');
-  return (values.length === 1 ? validateAuthDestination(values[0], input) : null)
-    ?? validateAuthDestination(authored, input) ?? defaultAuthDestination;
+  const fallback = authored === defaultAuthDestination && sourceForDocument(input) === 'local'
+    ? '/local/' : authored;
+  const safe = (values.length === 1 ? validateAuthDestination(values[0], input) : null)
+    ?? validateAuthDestination(fallback, input) ?? defaultAuthDestination;
+  const destination = new URL(safe, input);
+  if (isSharedSourceRoute(destination) && !destination.searchParams.has('source')) {
+    destination.searchParams.set('source', sourceForDocument(input));
+  }
+  return `${destination.pathname}${destination.search}`;
 }
 
 /** @param {keyof typeof authRoutes} mode @param {string} destination @param {string} base */
 export function buildAuthModeUrl(mode, destination, base) {
   const url = new URL(authRoutes[mode], base);
-  const safe = validateAuthDestination(destination, base);
+  let safe = validateAuthDestination(destination, base);
+  const target = safe ? new URL(safe, base) : null;
+  if (target && isSharedSourceRoute(target) && !target.searchParams.has('source')) {
+    target.searchParams.set('source', sourceForDocument(base));
+    safe = `${target.pathname}${target.search}`;
+  }
+  const source = target ? sourceForDocument(target.href) : sourceForDocument(base);
+  url.searchParams.set('source', source);
   if (safe && safe !== defaultAuthDestination) url.searchParams.set('returnTo', safe);
   return `${url.pathname}${url.search}`;
 }

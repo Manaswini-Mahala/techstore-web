@@ -29,5 +29,5 @@ export function resolveCustomerHttpConfig(origin) {
 }
 
 export default local;
-import { developmentOrigin, localCustomerApiOrigin } from './platform.js';
+import { developmentOrigin, localCustomerApiOrigin } from './platform-origins.js';
 

@@ -2,6 +2,7 @@ import { productSources } from './product-sources.js';
 import { commerceSteps, buildCommerceUrl, readCommerceRoute } from '../utils/product-navigation.js';
 import { readReturnRoute, returnPaths } from './returns.js';
 import { authRoutes } from './auth-forms.js';
+import { isSharedSourceRoute, readSharedRouteSource } from './shared-route-source.js';
 
 /** @param {string} pathname */
 export function isAuthenticationEntry(pathname) {
@@ -64,6 +65,21 @@ export function isProtectedDestination(pathname) {
  * @returns {import('../models/navigation').PageAccessPolicy} */
 export function resolveAccessPolicy(input, metadata) {
   const url = new URL(input);
+  if (isSharedSourceRoute(url) && ![returnPaths.history, returnPaths.request].includes(url.pathname)) {
+    const route = readSharedRouteSource(url);
+    if (route.status === 'invalid' || (route.source && route.source !== metadata.value)) {
+      return { kind: 'invalid', source: null, step: null };
+    }
+    if (Object.values(authRoutes).includes(url.pathname)) {
+      return { kind: 'public', source: route.source, step: null };
+    }
+    return {
+      kind: accountNavigation.destinations.some((item) => item.enabled && item.path === url.pathname)
+        ? 'protected' : 'invalid',
+      source: route.source,
+      step: null,
+    };
+  }
   const commerce = Object.keys(productSources).some((source) => (
     commerceSteps.some((step) => buildCommerceUrl(step.id, source) === url.pathname)
   ));

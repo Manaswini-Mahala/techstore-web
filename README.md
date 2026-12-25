@@ -3,8 +3,9 @@
 Independent React / TypeScript / Vite storefront with product discovery,
 comparison and a complete Product Detail Page, including variants, tabs,
 device-local reviews, related products and centrally managed demonstration
-enrichment. Commerce screens remain explicitly pending, and customer operations
-and payment submission remain disabled. No EDS or DA.live resources are required.
+enrichment, authentication, Cart/Saved for Later and a protected Wishlist.
+Customer APIs default off; hosted operations and payment submission remain
+disabled. No EDS or DA.live resources are required.
 
 ## Run and validate
 
@@ -14,6 +15,7 @@ PowerShell use `npm.cmd` instead of `npm`.
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | App at http://localhost:4191, strict port |
+| `npm run dev:manual` | Full-catalogue localhost customer/commerce acceptance; synthetic accounts only |
 | `npm run storybook` | Isolated stories at http://127.0.0.1:6006, strict port |
 | `npm run lint` | ESLint for owned code |
 | `npm run typecheck` | TS, declarations and integration-test consumers |
@@ -22,6 +24,7 @@ PowerShell use `npm.cmd` instead of `npm`.
 | `npm run build-storybook` | Static isolated Storybook build |
 | `npx playwright install chromium` | Install Chromium if unavailable |
 | `npm run test:e2e` | App, production preview and Storybook browser smoke |
+| `npm run test:localhost` | Archived synthetic backend, native-cookie services and actual React UI at exact localhost origins |
 | `npm run validate` | Complete validation gate |
 
 Build before `test:e2e`, which also checks production on localhost:4173. Tests
@@ -33,14 +36,93 @@ Playwright leaves reused servers running. Remove the flag afterward with
 
 Unit tests forbid fetch/XHR. Browser tests fulfill the public DummyJSON and
 Frankfurter providers with synthetic responses and reject every other nonlocal
-request, including local customer APIs. Storybook cannot initialize those public
-providers either and has its own same-origin connection policy.
+request, including local customer APIs. The separate `test:localhost` suite
+explicitly permits only the approved synthetic backend. It refuses occupied
+backend ports, verifies frontend ownership, disables secret-bearing attachments
+and removes its temporary archives/database after shutdown. Storybook cannot
+initialize runtime providers and has its own same-origin connection policy.
 
 Production hosting must serve `index.html` for SPA routes while preserving real
 static-file errors. Development permits Vite's inline refresh preamble; production
 scripts remain same-origin. The public static deployment is recorded below;
 hosted customer APIs remain disabled.
 App and Storybook builds currently emit non-blocking large-chunk warnings.
+
+### Full-catalogue manual acceptance
+
+From this checkout, run `npm run dev:manual` (`npm.cmd` in Windows PowerShell).
+Ports 4191 and 3003 must be free; the launcher never stops existing processes.
+It enables customer APIs only for localhost:4191 -> localhost:3003 in its own
+process, starts the archived pinned backend with a temporary synthetic-account
+database, and serves the real React application. Neither original repository
+is modified. Stop with Ctrl+C to close both servers and remove the temporary
+database. Accounts and commerce data belong to that launcher lifetime.
+
+Preparation reads the complete owned Local catalogue (currently eight products),
+the owned missing-only enrichment and coupon definitions, and the complete public
+DummyJSON catalogue (`limit=0&skip=0`). Existing normalizers validate catalogue
+completeness, identities and fields. Existing Frankfurter/rate-cache loaders
+validate the exchange rates. Both frontend and backend receive identical frozen
+catalogue/rate/coupon snapshots; counts and SHA-256 hashes are printed at readiness.
+The backend never trusts catalogue data supplied by a customer browser.
+The frontend's coupon URL serves the same frozen definitions, including caps,
+minimum subtotals and expiry; editing files during acceptance does not change them.
+
+Public catalogue/FX reads occur during preparation only. Backend outbound fetch
+and payment providers remain blocked; the browser uses localhost data and the
+existing exact DummyJSON image CDN allowance. Rates retain their original expiry:
+restart the launcher to refresh snapshots, rather than extending stale quotes.
+Missing/invalid preparation data fails startup; there is no synthetic fallback.
+Local products have no numeric stock, so existing `STOCK_UNVERIFIED` behaviour
+is preserved without invented inventory. Unsupported SKU purchasing and
+checkout/payment submission remain disabled.
+
+ProductCard, PDP and Related Products use the same existing commerce controllers,
+eligibility/stock selectors and scoped pending/confirmed/error presentation.
+Header Cart counts total units; Wishlist counts confirmed saved products.
+Guest Cart changes persist locally and merge through the existing controller
+after confirmed login. Guest Wishlist actions require login. Overlapping runtime
+initialization joins the pending commerce activation rather than competing for
+its own guest writer lock. A genuine competing guest tab still blocks mutations:
+close that tab and use **Retry commerce access**. Recovery of uncertain account
+operations remains explicit and GET-only, never an automatic mutation replay.
+
+Wait for `MANUAL_ACCEPTANCE_READY`: startup verifies native-cookie registration,
+login, Cart/Wishlist mutations and reload synchronization for both sources.
+Use `manual.shopper@example.test` at
+http://localhost:4191/login?source=local or `manual.other@example.test` at
+http://localhost:4191/login?source=dummyjson; both use the synthetic password
+`TechStoreDemo2026!`. Refresh old tabs after switching from an API-off or synthetic
+fixture server. Automated tests/Storybook retain their deterministic synthetic
+fixtures; `startIsolatedBackend()` without explicit inputs is unchanged.
+
+Backend authentication and commerce rate limits remain active. Repeated rapid
+acceptance requests can return HTTP 429: honor `Retry-After` and reuse the seeded
+accounts instead of relaxing security policies.
+
+### Commerce visual refinement
+
+Shared Buttons keep centered labels and stable pending/confirmed dimensions;
+confirmed Add to Cart turns green briefly before returning to purple. ProductCard
+hearts use transparent 44px targets and retain purple outline/filled states.
+Cart uses a controlled QuantityStepper: no optimistic quantity, with minimum,
+stock/capacity and pending guards supplied by existing selectors/controllers.
+CheckoutProgress is presentation-only; completed steps must be supplied explicitly
+from confirmed state, and unavailable Checkout/Payment stages are not links.
+
+The shared toast provider reports confirmed commerce and coupon operations,
+failures and uncertain outcomes without another commerce store. Notifications
+stack, suppress active duplicates, retire with their owner/source, and dismiss
+after 5 seconds (success) or 10 seconds (error/warning). Hover or keyboard focus
+pauses dismissal; each notification has an accessible close button. Inline
+operation/coupon announcements are suppressed when the provider is present.
+Toast, QuantityStepper and CheckoutProgress have isolated synthetic Storybook
+coverage. Manual visual acceptance was approved on 2026-12-25.
+Focused component/commerce tests, lint, TypeScript and the production build pass.
+Short real-backend journeys cover both full catalogues at 375/1280px with reduced
+motion, confirming quantity reconciliation, notifications and coupon behaviour
+without changing existing account items. Full regression remains reserved for
+final migration closure.
 
 Deployment settings and publication guardrails are documented in
 [Cloudflare Pages deployment](docs/DEPLOYMENT.md), including exact build settings,
@@ -66,13 +148,71 @@ Wishlist and Buy Now remained disabled. There were no page errors, CSP
 violations, WebSockets or customer API requests. Three missing-asset requests
 returned real Cloudflare 404s; third-party notices returned 200.
 
-The prior Gate 5A assessment is retained for planning; Phase 5 implementation
-remains paused. An archived, isolated backend
+At that deployment milestone Phase 5 was paused. An archived, isolated backend
 passed 65 existing synthetic auth/reset/commerce contract tests with temporary
 SQLite, loopback-only traffic and no hosted customer access. These HTTP tests do
 not establish browser cookie compatibility. See the [Gate 5A findings and approval
 decisions](docs/MIGRATION.md#gate-5a-assessment-and-approval-decisions).
-Authentication and commerce implementation remains unstarted pending approval.
+The subsequent approved Phase 5 implementation and current results follow.
+
+## Phase 5 implementation
+
+Phase 5 and its four recorded integration decisions were approved on 2026-12-24.
+Work is on `feature/phase-5-commerce`, based on local main `65ebc9d`; local main
+matches the cached remote reference, but a denied fetch means remote freshness
+was not independently verified. No push or deployment is authorized.
+
+Authentication now has controlled Sign In, Registration, Forgot Password and
+Reset Password views with shared fields and pinned validation. Existing controllers
+own session confirmation, uncertainty and reset operations. Shared source-aware
+links preserve catalogue context through account/authentication navigation and
+refresh. Customer-API-off mode remains explicit and disabled.
+
+The runtime, not a Strict Mode component initializer, captures the scrubbed reset
+capability in memory and retires it on departure, pagehide or disposal. Storybook
+uses controlled synthetic states only. Internal authentication links use Router
+navigation, preserving the document runtime and retiring route-local drafts.
+
+Cart supports selector-derived quantities, reservations, remove/save/restore,
+guest price acknowledgment, freshness and explicit persistence/recovery controls.
+Order Summary and non-navigable progress are separate; existing coupon validation,
+totals and preference persistence remain domain owned. Wishlist reuses ProductCard,
+the pinned search/sort/share selectors/helpers and controller mutations. Owner
+retirement clears private rows and local interaction ownership.
+
+| Phase 5 migration baseline validation | Result |
+| --- | --- |
+| Native domain / React-integration | 780 / 165 passed |
+| Complete serial API-off browser / isolated localhost browser | 168 / 8 passed |
+| ESLint / TypeScript / production / Storybook builds | Passed; 174 isolated stories |
+| Provenance | 273 snapshots: 137 unchanged, 136 adapted |
+| External visual review evidence | 143 images: 64 matched pairs and 15 controlled edge-state images |
+
+Before the visual refinement, the commerce-action follow-up passed 784 native and 168 React tests, including
+44 focused presentation/integration and 19 lifecycle/coordination cases.
+Native Chromium journeys verify both complete catalogues, guest persistence,
+exclusive-writer retry, one confirmed account merge, all three product-action
+surfaces, Wishlist removal and Header synchronization. They use the running
+full-catalogue frontend and a disposable archived backend with identical snapshots
+and unchanged security limits, covering 375/1280px and reduced motion.
+ESLint, TypeScript, production and Storybook builds pass; Storybook now has
+180 isolated stories in that follow-up build; the visual refinement adds the
+isolated stories described above.
+
+The localhost suite mounts the actual App with approved injected synthetic inputs
+and real existing transports; it does not change the reused API-off Vite server.
+Both sources cover native-cookie authentication, Cart/Wishlist synchronization,
+coupons, logout and deliberate GET-only uncertain-operation recovery. Private reset
+delivery is tested without exposing/persisting its capability.
+
+**Phase 5 visually accepted on 2026-12-25; local review and commit approved.**
+Repetitive full regression is deferred to final migration closure. Phase 5 is
+not published, and final migration closure has not been claimed.
+Evidence is Chromium/synthetic only, not hosted/cross-browser/real-email validation.
+Existing large-chunk warnings remain: JS 678.58 kB / 205.81 kB gzip, CSS
+78.23 kB / 13.26 kB gzip. See [the migration tracker](docs/MIGRATION.md).
+Hosted customer operations, Buy Now, unsupported SKU commerce, checkout/payment
+submission and Phase 6 remain disabled or out of scope. No push or deployment is authorized.
 
 ## Gate 4H: TechStore visual and interaction foundation
 
@@ -167,8 +307,8 @@ See the [migration tracker and proposed next phase](docs/MIGRATION.md) and
 The approved TechStore design system, SCSS Modules, accessibility, regression
 testing and explicit manual visual acceptance are mandatory for future gates.
 Gate 4H supersedes strict EDS visual parity, not migrated behavior or contracts.
-Phase 5 is planning-only until
-implementation is separately approved; the completed static deployment does not
+Phase 5 was planning-only at that closure; its later implementation approval
+does not change publication boundaries. The completed static deployment does not
 authorize hosted customer APIs, further push/deployment or payment submission.
 
 ## Architecture
@@ -205,7 +345,7 @@ four Local/DummyJSON journeys, 26 functional checkpoints and 26 responsive check
 Menu/sort/filter/comparison, PDP navigation/refresh/new tabs, INR and images passed;
 customer APIs and commerce remain disabled. The tracker records build fingerprints,
 the expected protected-route diagnostic and verification limitations.
-Phase 5 remains paused; no Phase 5 implementation is included.
+That historical responsive release did not include Phase 5 implementation.
 
 The subsequent storefront-copy follow-up received manual approval with Gate 4H
 on 2026-12-24 and is included in the authorized publication.
@@ -227,7 +367,7 @@ src/
   content/
   styles/
 public/{icons,fonts}/
-tests/{domain,integration,e2e}/
+tests/{domain,integration,e2e,localhost}/
 .storybook/
 ```
 
@@ -299,7 +439,7 @@ and anonymous redirects are connected. Invalid/missing products fail explicitly;
 unverified sessions cannot render protected pending screens. `/`, `/local`,
 `/product`, root/local cart-checkout-payment-confirmation and authentication/account
 routes exist. Product discovery (`/` and `/local`) and product detail (`/product`)
-implement feature UI at this gate.
+implement feature UI, as do authentication, Cart and protected Wishlist.
 
 ## Reuse provenance
 
@@ -323,8 +463,9 @@ access snapshots, checkout disposal and owned payment-entry schemas. Original
 commands, business algorithms and compatibility singleton exports remain.
 New runtime, hooks and configuration files are standalone-owned code.
 
-Native regressions preserve their assertions; only import/fixture paths and the
-approved frontend origin change. Original suites requiring EDS DOM contexts or
+Native regressions preserve business assertions; source-route expectations reflect
+the narrowly approved Phase 5 contract with invalid-query rejection retained.
+Original suites requiring EDS DOM contexts or
 VM platform harnesses are not represented as migrated: focused standalone
 runtime/configuration/navigation/checkout tests cover the replaced seams.
 `allowJs` is enabled without claiming a new strict-JS audit (`checkJs: false`).
@@ -540,7 +681,7 @@ callbacks only: normal/missing/broken media, discounts/loading/unavailable/zero/
 long information, variants, stock/quantity boundaries, disabled/pending/selected
 actions and narrow presentation. No runtime or external service is initialized.
 Tabs, Reviews, Q&A, Support and Related Products are completed in Gate 4F below.
-Cart, Checkout and Payment pages are not implemented here.
+Cart was subsequently implemented in Phase 5. Checkout and Payment remain unavailable.
 
 ## Complete PDP and centralized enrichment (Gate 4F)
 

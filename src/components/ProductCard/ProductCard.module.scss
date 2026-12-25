@@ -34,18 +34,24 @@
 .compare:has(:disabled) { color: var(--ds-color-disabled-text); cursor: not-allowed; }
 .add { width: 100%; min-height: var(--ds-control-height); white-space: normal; }
 .compareAction, .addAction { display: grid; align-content: start; gap: var(--ds-space-2); }
+.addAction { width: 100%; }
+.addAction > button { justify-self: stretch; }
 .compareAction > *, .addAction > * { justify-self: start; }
 
 .wishlist {
   position: absolute;
-  inset-block-start: var(--ds-space-2);
-  inset-inline-end: var(--ds-space-2);
+  inset-block-start: var(--ds-space-3);
+  inset-inline-end: var(--ds-space-3);
   width: var(--ds-control-height);
   height: var(--ds-control-height);
   padding: var(--ds-space-2);
-  border-color: transparent;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-action-primary);
   border-radius: var(--ds-radius-pill);
 }
+.card .wishlist:is(:hover, :disabled) { background: transparent; color: var(--ds-color-action-primary); }
+.card .wishlist:disabled { opacity: var(--ds-opacity-disabled); }
 
 
 .card[data-presentation='summary'] .title { font-size: var(--ds-font-size-product-title-compact); }

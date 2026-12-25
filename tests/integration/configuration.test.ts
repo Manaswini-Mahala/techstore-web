@@ -24,7 +24,7 @@ describe('owned standalone configuration', () => {
     expect(config.fixtureNotice).toContain('not verified snapshots')
     expect(config.features.accountCartPayments).toBe(true)
     expect(config.features.skuCommerce).toBe(false)
-    expect(config.navigation.map(({ path }) => path)).toEqual(['/', '/account/profile'])
+    expect(config.navigation.map(({ path }) => path)).toEqual([source === 'local' ? '/local/' : '/', '/account/profile'])
   })
   it.each([
     { ...owned, currency: 'invalid' },

@@ -62,6 +62,30 @@ test('busy anonymous tabs do not retry on notifications and explicitly reacquire
   assert.equal(f.state.getState().commerce.mode, 'guest');
   assert.equal(f.state.canWriteGuest('local'), true);
 });
+test('explicit reconciliation joins a pending guest activation without acquiring a second writer', async (t) => {
+  const f = fixture(t, {}, guest(), { status: 'ready' });
+  f.identity.setIdentity('anonymous', 'restored');
+  const gate = deferred();
+  const acquire = f.coordination.acquireGuest;
+  let acquisitions = 0;
+  f.coordination.acquireGuest = async (source) => {
+    acquisitions += 1;
+    await gate.promise;
+    return acquire(source);
+  };
+  const flow = lifecycle(t, f);
+  const starting = flow.start();
+  await tick();
+  const repeated = flow.reconcile();
+  await tick();
+  const pendingAcquisitions = acquisitions;
+  gate.resolve();
+  await Promise.all([starting, repeated]);
+  assert.equal(pendingAcquisitions, 1);
+  assert.equal(acquisitions, 1);
+  assert.equal(f.state.getState().commerce.mode, 'guest');
+  assert.equal(f.state.canWriteGuest('local'), true);
+});
 test('generic rejected merge retains its original fence across reload without automatic retry', async (t) => {
   const f = fixture(t, {
     mergeGuestCart: () => {

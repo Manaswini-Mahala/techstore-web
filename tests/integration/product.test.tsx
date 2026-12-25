@@ -36,6 +36,29 @@ function fixture(url = '/product?productId=preview-laptop&source=local', source:
 }
 
 describe('route-scoped product detail', () => {
+  it('connects eligible related cards to the same guest controller while preserving out-of-stock guards', async () => {
+    const f = fixture('/product?productId=PRIMARY&source=local')
+    f.catalogue.loadProducts.mockResolvedValue(normalizeLocalCatalogue([
+      { id: 'PRIMARY', name: 'Primary device', category: 'Laptop', price: 100, stock: 5 },
+      { id: 'RELATED', name: 'Related device', category: 'Laptop', price: 80, stock: 2 },
+      { id: 'SOLD', name: 'Sold-out device', category: 'Laptop', price: 90, stock: 0 },
+    ]))
+    f.show()
+    await act(() => f.runtime.start())
+    const carousel = screen.getByRole('region', { name: 'You May Also Like' })
+    const add = within(carousel).getByRole('button', { name: 'Add Related device to cart' })
+    expect(within(carousel).getByRole('button', { name: 'Add Sold-out device to cart' })).toBeDisabled()
+    fireEvent.click(add)
+    expect(add).toHaveAttribute('data-status', 'pending')
+    await waitFor(() => expect(add).toHaveAttribute('data-status', 'success'))
+    expect(f.runtime.state.getState().cart[0]).toMatchObject({ productId: 'RELATED', quantity: 1 })
+    fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }))
+    await waitFor(() => expect(f.runtime.state.getState().cart).toHaveLength(2))
+    expect(screen.getByRole('button', { name: 'Add to cart' })).toHaveAttribute('data-status', 'success')
+    expect(screen.getByRole('button', { name: 'Buy Now' })).toBeDisabled()
+    expect(f.unexpectedFetch).not.toHaveBeenCalled()
+  })
+
   it('keeps authoritative discounts, ratings and supplied review filtering unchanged when new content is demonstration-only', async () => {
     const f = fixture('/product?productId=AUTH&source=local')
     const base = 'https://store.example/data/enrichment.json'
@@ -185,7 +208,7 @@ describe('route-scoped product detail', () => {
     fireEvent.click(within(actions).getByRole('button', { name: 'Add to cart' }))
     await waitFor(() => expect(f.runtime.state.getState().cart).toHaveLength(1))
     expect(f.runtime.state.getState().cart[0]).toMatchObject({ productId: 'preview-laptop', quantity: 2 })
-    await screen.findByText('Synthetic everyday laptop has been added to your cart. Changes are available in this session only.')
+    await screen.findByText('Synthetic everyday laptop has been added to your cart.')
     fireEvent.click(within(actions).getByRole('button', { name: 'Add to wishlist' }))
     await screen.findByText('Please log in to add items to your wishlist.')
     expect(f.runtime.state.getState().wishlistIds).toEqual([])

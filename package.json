@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:manual": "node scripts/manual-acceptance.mjs",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
@@ -17,9 +18,10 @@
     "test:domain": "npm run verify:reuse && node --test tests/domain/*.test.mjs",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:localhost": "playwright test --config playwright.localhost.config.ts",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --exact-port --no-open --disable-telemetry",
     "build-storybook": "storybook build --disable-telemetry",
-    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run build-storybook && npm run test:e2e"
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run build-storybook && npm run test:e2e && npm run test:localhost"
   },
   "dependencies": {
     "react": "19.3.1",

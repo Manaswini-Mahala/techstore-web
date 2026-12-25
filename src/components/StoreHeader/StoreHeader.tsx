@@ -12,10 +12,17 @@ export interface StoreHeaderProps {
     readonly path: string
     readonly label: string
     readonly source: ProductSource | null
+    readonly count?: number
   }[]
+  readonly sessionAction?: {
+    readonly pending: boolean
+    readonly label: string
+    readonly onActivate: () => void
+  }
+  readonly sessionError?: string
 }
 
-export function StoreHeader({ source, navigation }: StoreHeaderProps) {
+export function StoreHeader({ source, navigation, sessionAction, sessionError }: StoreHeaderProps) {
   const location = useLocation()
   const [menu, setMenu] = useState({ location: location.key, open: false })
   const brand = useRef<HTMLAnchorElement>(null)
@@ -40,11 +47,16 @@ export function StoreHeader({ source, navigation }: StoreHeaderProps) {
     return () => desktop.removeEventListener('change', closeOnDesktop)
   }, [menu.open])
 
-  const links = navigation.map(({ path, label, source: destinationSource }) => (
+  const links = navigation.map(({ path, label, count, source: destinationSource }) => (
     <NavLink key={path} to={path} end={path === '/'}
+      aria-label={count !== undefined ? label : undefined}
+      aria-description={count !== undefined ? `${count} saved items` : undefined}
       reloadDocument={destinationSource !== null && destinationSource !== source}
-      onClick={() => setMenu((previous) => ({ ...previous, open: false }))}>{label}</NavLink>
+      onClick={() => setMenu((previous) => ({ ...previous, open: false }))}>{label}
+      {count !== undefined && <span aria-hidden="true">&nbsp;({count})</span>}</NavLink>
   ))
+  const action = sessionAction && <Button variant="quiet" loading={sessionAction.pending}
+    onClick={sessionAction.onActivate}>{sessionAction.label}</Button>
 
   return (
     <header className={styles.header}>
@@ -54,15 +66,16 @@ export function StoreHeader({ source, navigation }: StoreHeaderProps) {
           onClick={() => setMenu({ location: location.key, open: true })}>
           <StateIcon kind="menu" active={menu.open} />
         </Button>
-        <Link ref={brand} className={styles.brand} to="/" reloadDocument={source !== 'dummyjson'} aria-label="TechStore home">
+        <Link ref={brand} className={styles.brand} to={source === 'local' ? '/local/' : '/'} aria-label="TechStore home">
           <img src="/icons/laptop.svg" width="32" height="32" alt="" />
           TechStore
         </Link>
-        <nav className={styles.navigation} aria-label="Main navigation">{links}</nav>
+        <nav className={styles.navigation} aria-label="Main navigation">{links}{action}</nav>
       </div>
+      {sessionError && <p className={styles.error} role="alert">{sessionError}</p>}
       <Dialog id={menuId} open={menu.open} title="Navigation" size="fullscreen"
         onClose={() => setMenu((previous) => ({ ...previous, open: false }))}>
-        <nav className={styles.mobileNavigation} aria-label="Main navigation">{links}</nav>
+        <nav className={styles.mobileNavigation} aria-label="Main navigation">{links}{action}</nav>
       </Dialog>
     </header>
   )
