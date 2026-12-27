@@ -163,6 +163,7 @@ export async function startIsolatedBackend({ inputs: trustedInputs, profile, bin
       customerCommerceHttp: application.customerCommerceHttp,
       customerAccountHttp: application.customerAccountHttp,
       customerPaymentHttp: extension?.http ?? application.customerPaymentHttp,
+      customerReturnHttp: application.customerReturnHttp,
     });
     if (server) await new Promise((resolvePromise, reject) => {
       server.once('error', reject);
@@ -183,6 +184,14 @@ export async function startIsolatedBackend({ inputs: trustedInputs, profile, bin
         // Private in-process access for focused backend tests only, never an HTTP route.
         applicationForTest: application,
         paymentHttpForTest: extension.http,
+        async deliverForOperator(id) {
+          const { simulateOrderDelivered } = await loadBackend('customer-return-demo.mjs');
+          return simulateOrderDelivered(application.db, id);
+        },
+        async advanceReturnForOperator(id, reject = false) {
+          const { simulateReturnProgress } = await loadBackend('customer-return-demo.mjs');
+          return simulateReturnProgress(application.db, id, reject);
+        },
         portForTest: server?.address()?.port,
       } : {}),
       safety() { return { providerAttempts: simulation?.attempts() ?? providerAttempts,

@@ -17,6 +17,7 @@ import type { CheckoutRole } from '../../domain/models/checkout'
 import type { FormErrors } from '../../domain/models/forms'
 import { PaymentFields } from '../payments/PaymentFields'
 import styles from './CheckoutPage.module.scss'
+import { SavedAddressSelection } from './SavedAddressSelection'
 
 function useSection(role: CheckoutRole | 'billing', status: 'loading' | 'ready' | 'error') {
   const runtime = useRuntime()
@@ -164,6 +165,7 @@ export function CheckoutPage({ payment = false }: { readonly payment?: boolean }
             })) ?? [] } }}
             onChange={(id, next) => runtime.state.setContactDetails({ [id]: next })} />
         </section>
+        {ready && <SavedAddressSelection disabled={locked} />}
         <AddressFields errors={sectionErrors('address')} onBlur={(id) => validation.onBlur(`address.${id}`)} disabled={!ready || locked} />
         <section className={styles.card}><h2>Billing details</h2>
           <label className={styles.checkbox}><input type="checkbox" checked={details.billingSameAsDelivery}

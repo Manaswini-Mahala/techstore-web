@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "dev:manual": "node scripts/manual-acceptance.mjs",
+    "dev:phase7": "node scripts/manual-acceptance.mjs --phase7",
     "prepare:geography": "node scripts/prepare-geography.mjs",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",

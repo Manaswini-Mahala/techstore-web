@@ -520,9 +520,10 @@
     {
       "source": "scripts/config/returns.js",
       "destination": "src/domain/config/returns.js",
-      "kind": "unchanged",
+      "kind": "adapted",
       "sourceSha256": "82dacabe1740d037122b6f2aa1dcd492172bcdefce5dfc261d1b184c54659271",
-      "sha256": "82dacabe1740d037122b6f2aa1dcd492172bcdefce5dfc261d1b184c54659271"
+      "sha256": "f5c60d7de2f7b822362f4185323d0e6fa2f4132e9a7fbc18c467ecd18f6f9ffa",
+      "adaptation": "Permit one validated source parameter without changing return identity or HTTP contracts."
     },
     {
       "source": "scripts/forms/customer-details-validation.js",
@@ -982,8 +983,8 @@
       "destination": "src/domain/config/access-policy.js",
       "kind": "adapted",
       "sourceSha256": "df8d223fef50ba713f4e6431700ebf7c7f9ff7003103eb02f3fd0ccfcdf43f53",
-      "sha256": "a5a95aedafbca014302b79eaeb2da9cffc28b8a28d8300d5518541f1bd35f6f9",
-      "adaptation": "Validate approved shared-route source metadata without relaxing unrelated queries or protected access."
+      "sha256": "e33c2ded21380322e0c00803a5f715c4650665ea290842d860f3fe472eb765fd",
+      "adaptation": "Protect approved Phase 7 account routes with strict shared identity/source validation."
     },
     {
       "source": "scripts/models/navigation.d.ts",
@@ -2132,9 +2133,9 @@
       "source": "blocks/contact-information/contact-information.js",
       "destination": "src/features/checkout/CheckoutPage.tsx",
       "sourceSha256": "351ea2c63cbebf716a7f0e30f5fa433c18f4139aa4a9b7ed4b197996dde2d360",
-      "sha256": "30bc064c3261cc3f747d5c806b97ead570bb26126df9b3e7cd6a66e0416abd04",
+      "sha256": "f30dbf982d67c81d9754d449efdcd3d2cf1f90f3c5ae1dcd678a3ee84075adcf",
       "kind": "adapted",
-      "adaptation": "Compose schema-arranged editable Checkout and a distinct Payment stage with read-only delivery/contact, outlined intent-preserving Edit navigation and compact shared order summary, retaining geography readiness and controller commands.",
+      "adaptation": "Extend the accepted React checkout adaptation with original controller-owned saved-address selection and unchanged draft guards.",
       "additionalSources": [
         {
           "source": "blocks/delivery-address/delivery-address.js",
@@ -2158,9 +2159,109 @@
       "source": "blocks/order-confirmation/order-confirmation.js",
       "destination": "src/features/checkout/OrderConfirmationPage.tsx",
       "sourceSha256": "bf72998277af5a0671c492936b358c643df02070daf68402320bf661cc8ba8ff",
-      "sha256": "62354322ff1e79f95321b20f8458a7227663bc6c4986fc1683e5ed5a45dd4b63",
+      "sha256": "9b1560bdc9d2561a7206e72b53c8fc6cfb60f4793f50d2a50d39153b646bf8f6",
       "kind": "adapted",
-      "adaptation": "Restore pinned EDS confirmation hierarchy, responsive 3:2 cards and historical line/totals presentation using shared progress, images, success, Button and Toast primitives. Preserve owned snapshots, source-correct navigation and genuine reconciliation retry; keep estimates unavailable and Phase 7 details navigation disabled."
+      "adaptation": "Extend the accepted React confirmation adaptation with validated source-aware order-details navigation; preserve recorded amounts and reconciliation."
+    },
+    {
+      "source": "scripts/config/profile-forms.js",
+      "destination": "src/domain/config/profile-forms.js",
+      "sha256": "3f03c2fe82b00dd20e48ee8bf8233503a8a231800869eeab963b7429c497afc5",
+      "kind": "unchanged",
+      "sourceSha256": "3f03c2fe82b00dd20e48ee8bf8233503a8a231800869eeab963b7429c497afc5"
+    },
+    {
+      "source": "scripts/config/saved-addresses.js",
+      "destination": "src/domain/config/saved-addresses.js",
+      "sha256": "aa68a690b491e823a8c654a093e573a610696589d5b9f721a5b58a3e211d2c49",
+      "kind": "unchanged",
+      "sourceSha256": "aa68a690b491e823a8c654a093e573a610696589d5b9f721a5b58a3e211d2c49"
+    },
+    {
+      "source": "scripts/forms/profile.js",
+      "destination": "src/domain/forms/profile.js",
+      "sha256": "330b8c2acc1c9d755c5b6a065a3973bfe43edd585b343754389bbb3ecbb217a2",
+      "kind": "unchanged",
+      "sourceSha256": "330b8c2acc1c9d755c5b6a065a3973bfe43edd585b343754389bbb3ecbb217a2"
+    },
+    {
+      "source": "scripts/forms/saved-addresses.js",
+      "destination": "src/domain/forms/saved-addresses.js",
+      "sha256": "091f6fd5b5ecb0c52a17fe11ce1a7b69daed1f91bc7e8d76965801bec802b290",
+      "kind": "unchanged",
+      "sourceSha256": "091f6fd5b5ecb0c52a17fe11ce1a7b69daed1f91bc7e8d76965801bec802b290"
+    },
+    {
+      "source": "scripts/checkout/saved-addresses.js",
+      "destination": "src/domain/checkout/saved-addresses.js",
+      "sha256": "6cf22f2477a5b98b06ce336776976c264148b978d1a4a33634a4bd22d3292ca3",
+      "kind": "unchanged",
+      "sourceSha256": "6cf22f2477a5b98b06ce336776976c264148b978d1a4a33634a4bd22d3292ca3"
+    },
+    {
+      "source": "scripts/controllers/order-controller.js",
+      "destination": "src/domain/controllers/order-controller.js",
+      "sha256": "f21888e678c61609825adcd00cbe34520c5893d94dc18c7dc0086a52d99d6706",
+      "kind": "adapted",
+      "sourceSha256": "d18d2a819d0f85d1192117fc3f79d072011ae521bf1419aecf984b62d83f5662",
+      "adaptation": "Retain the original injected controller and workflows; remove the EDS document singleton and unavailable discovery singleton imports."
+    },
+    {
+      "source": "scripts/controllers/return-controller.js",
+      "destination": "src/domain/controllers/return-controller.js",
+      "sha256": "31036435d9b3dec839831a690a9d99fc925dc80c9124b4e4ec61e092e460a5b8",
+      "kind": "adapted",
+      "sourceSha256": "7ee2daa6f7855baff56cfc07f5373d60a41e02e2d3e505c3338341a6e923ab99",
+      "adaptation": "Retain the original injected controller and workflows; remove EDS document singleton/lifecycle assembly in favor of the owned runtime."
+    },
+    {
+      "source": "scripts/services/order-service.js",
+      "destination": "src/domain/services/order-service.js",
+      "sha256": "8a81e28b28b709526bf950d4920e35f6c196bb8245bd32f9aaf948f1f29dfb7c",
+      "kind": "unchanged",
+      "sourceSha256": "8a81e28b28b709526bf950d4920e35f6c196bb8245bd32f9aaf948f1f29dfb7c"
+    },
+    {
+      "source": "scripts/services/return-service.js",
+      "destination": "src/domain/services/return-service.js",
+      "sha256": "9d5d77bb6423ee763d23d97ba2461bc65e5561a95c24290a2cc1bd6f5ab6c203",
+      "kind": "unchanged",
+      "sourceSha256": "9d5d77bb6423ee763d23d97ba2461bc65e5561a95c24290a2cc1bd6f5ab6c203"
+    },
+    {
+      "source": "scripts/services/return-validation.js",
+      "destination": "src/domain/services/return-validation.js",
+      "sha256": "7afac6dd3858bbd7916c13524d7a7f79d7fc4304598838ff263042fe33508308",
+      "kind": "unchanged",
+      "sourceSha256": "7afac6dd3858bbd7916c13524d7a7f79d7fc4304598838ff263042fe33508308"
+    },
+    {
+      "source": "scripts/services/return-recovery-service.js",
+      "destination": "src/domain/services/return-recovery-service.js",
+      "sha256": "35698fe30603bda65810fd930f3f4c244ca9fdfd6ae36612f09ce3a6f3368df2",
+      "kind": "unchanged",
+      "sourceSha256": "35698fe30603bda65810fd930f3f4c244ca9fdfd6ae36612f09ce3a6f3368df2"
+    },
+    {
+      "source": "scripts/selectors/order-history-selectors.js",
+      "destination": "src/domain/selectors/order-history-selectors.js",
+      "sha256": "2ec1b190c8645a5690001f1d976469b626f36e5616c213d9937d963bbd3001e5",
+      "kind": "unchanged",
+      "sourceSha256": "2ec1b190c8645a5690001f1d976469b626f36e5616c213d9937d963bbd3001e5"
+    },
+    {
+      "source": "scripts/selectors/return-selectors.js",
+      "destination": "src/domain/selectors/return-selectors.js",
+      "sha256": "8da36c813aff73a9db69b214d99f57b462a8aa7c2866c561c8e89ef93e0faf1e",
+      "kind": "unchanged",
+      "sourceSha256": "8da36c813aff73a9db69b214d99f57b462a8aa7c2866c561c8e89ef93e0faf1e"
+    },
+    {
+      "source": "scripts/state/return-state.js",
+      "destination": "src/domain/state/return-state.js",
+      "sha256": "faf5dd775d8565bd6265684ef82aee493b27e165ef3af03d4249b569278243fa",
+      "kind": "unchanged",
+      "sourceSha256": "faf5dd775d8565bd6265684ef82aee493b27e165ef3af03d4249b569278243fa"
     }
   ],
   "schemaVersion": 2

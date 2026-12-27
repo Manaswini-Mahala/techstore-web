@@ -4,7 +4,14 @@ import createAuthState from '../../domain/state/auth-state.js'
 import createAccountState from '../../domain/state/account-state.js'
 import { createAppState } from '../../domain/state/app-state.js'
 import { createAuthController } from '../../domain/controllers/auth-controller.js'
-import { createAccountController } from '../../domain/controllers/account-controller.js'
+import { createAccountController, connectAccountLifecycle } from '../../domain/controllers/account-controller.js'
+import { createOrderController } from '../../domain/controllers/order-controller.js'
+import { createReturnController } from '../../domain/controllers/return-controller.js'
+import createOrderService from '../../domain/services/order-service.js'
+import createReturnService from '../../domain/services/return-service.js'
+import createReturnRecoveryService from '../../domain/services/return-recovery-service.js'
+import type { OrderService } from '../../domain/models/order-history'
+import type { ReturnService } from '../../domain/models/returns'
 import createCommerceController from '../../domain/controllers/commerce-controller.js'
 import createCommerceLifecycle from '../../domain/controllers/commerce-lifecycle.js'
 import { createProtectedNavigationController } from '../../domain/controllers/protected-navigation.js'
@@ -45,6 +52,8 @@ interface RuntimeOptions {
     coordination?: CommerceCoordinationService
     recovery?: CommerceRecoveryService
     payment?: PaymentService
+    orders?: OrderService
+    returns?: ReturnService
   }
   now?: () => number
   onError?: (error: unknown) => void
@@ -93,6 +102,7 @@ export function createRuntime({
   })
   const authentication = createAuthController({ state: identity, service: authService, events, now })
   const account = createAccountController({ state: accountState, identity, authentication, service: accountService, now })
+  const accountView = createStableStore(account)
   const commerce = createCommerceController({
     state, identity, service: commerceService, guestCommands: state, now,
     ...(services.coordination ? { coordination: services.coordination } : {}),
@@ -134,6 +144,30 @@ export function createRuntime({
     },
   })
   const accessState = createStableStore(access)
+  const accountAccess = {
+    canAccess: () => access.canAccess() && access.policy.kind === 'protected',
+    subscribe: (listener: () => void) => access.subscribe(listener),
+  }
+  const orders = createOrderController({
+    identity, navigation: accountAccess, commerce, state, pricing, authentication, events,
+    service: services.orders ?? createOrderService({
+      origin, ...(configuration.customerApi.enabled ? {} : { configuration: disabledHttp }),
+    }),
+  })
+  const returns = createReturnController({
+    identity, navigation: accountAccess, authentication, events, now, document: doc,
+    service: services.returns ?? createReturnService({
+      origin, ...(configuration.customerApi.enabled ? {} : { configuration: disabledHttp }),
+    }),
+    recovery: (customerId, current) => createReturnRecoveryService({
+      customerId, current, getStorage: () => {
+        if (!doc.defaultView) throw new Error('Return storage is unavailable.')
+        return doc.defaultView.localStorage
+      },
+      locks: doc.defaultView?.navigator.locks,
+    }),
+  })
+  const returnState = createStableStore(returns)
   const paymentEntry = createPaymentEntry({
     state, source, configuration: configuration.checkout,
     captureAccess: () => access.canAccess('checkout') ? captureCustomerAccess(identity, now) : null,
@@ -165,11 +199,15 @@ export function createRuntime({
   let started: Promise<void> | undefined
   let disposed = false
   let offAuthPrivacy = () => {}
+  let offAccountLifecycle = () => {}
 
   function start() {
     if (disposed) return Promise.reject(new Error('TechStore runtime is disposed.'))
     if (started) return started
     pricingState.connect()
+    accountView.connect()
+    returnState.connect()
+    offAccountLifecycle = connectAccountLifecycle(account, doc)
     cartPresentation.connect()
     orderContext.connect()
     accessState.connect()
@@ -204,6 +242,7 @@ export function createRuntime({
     getResetToken: () => resetToken,
     clearResetToken,
     configuration, state, identity, accountState, authentication, account, commerce,
+    accountView, orders, returns, returnState,
     events, pricing, pricingState, formatMoney: currency.formatMoney,
     commerceState, access, accessState, checkout, paymentEntry, cartPresentation, orderContext,
     start,
@@ -219,6 +258,11 @@ export function createRuntime({
       clearResetToken()
       doc.defaultView?.removeEventListener('pagehide', clearResetToken)
       offAuthPrivacy()
+      offAccountLifecycle()
+      accountView.dispose()
+      returnState.dispose()
+      orders.dispose()
+      returns.dispose()
       accessState.dispose()
       access.dispose()
       checkout.dispose()

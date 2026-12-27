@@ -1,0 +1,39 @@
+@use '../../styles' as ds;
+.page { min-width: 0; }
+.header, .actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-3); margin-block: var(--ds-space-4); }
+.header h1, .header h2 { margin: 0; font-size: var(--ds-font-size-heading-s); }
+.progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; padding: 0; gap: var(--ds-space-2); margin-block: var(--ds-space-6); }
+.progress li { display: grid; gap: var(--ds-space-2); text-align: center; min-width: 0; overflow-wrap: anywhere; font-size: var(--ds-font-size-supporting); }
+.progress span { display: grid; place-items: center; width: 30px; height: 30px; margin-inline: auto; border: 1px solid var(--ds-color-divider); border-radius: 50%; }
+.progress [aria-current='step'], .progress [data-completed='true'] { color: var(--ds-color-action-primary); }
+.progress [aria-current='step'] span, .progress [data-completed='true'] span { background: var(--ds-color-action-primary); color: var(--ds-color-on-action); }
+.panel, .card, .detail { min-width: 0; padding: var(--ds-space-4); border: 1px solid var(--ds-color-divider); border-radius: var(--ds-radius-card); background: var(--ds-color-surface); overflow-wrap: anywhere; }
+.panel h2 { margin-top: 0; font-size: var(--ds-font-size-heading-s); }
+.cards, .layout, .history { display: grid; align-items: start; gap: var(--ds-space-4); min-width: 0; }
+.card[data-selected='true'] { border-color: var(--ds-color-action-primary); background: var(--ds-color-surface-soft); }
+.card h3 { margin: 0; }
+.product { display: flex; gap: var(--ds-space-3); align-items: center; min-width: 0; margin-block: var(--ds-space-3); }
+.product > div { min-width: 0; }
+.product p { margin-block: var(--ds-space-1); }
+.thumbnail { width: 64px; height: 64px; flex: none; }
+.field { display: grid; gap: var(--ds-space-2); margin-block: var(--ds-space-3); min-width: 0; }
+.field input:not([type='checkbox']), .field textarea, .field select { box-sizing: border-box; min-width: 0; width: 100%; min-height: var(--ds-control-height); padding: var(--ds-space-3); border: 1px solid var(--ds-color-divider); border-radius: var(--ds-radius-control); font: inherit; background: var(--ds-color-surface); color: var(--ds-color-commerce-text); }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input[type='checkbox'] { width: 20px; height: 20px; }
+.check { display: flex; gap: var(--ds-space-3); align-items: center; min-height: var(--ds-control-height); }
+.error { color: var(--ds-color-error); }
+.badge { display: inline-flex; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-control); color: var(--ds-color-action-primary); background: var(--ds-color-surface-soft); }
+.refund { padding: var(--ds-space-4); border-radius: var(--ds-radius-card); background: var(--ds-color-surface-soft); }
+.refund h3 { margin-top: 0; }
+.refund dl div { display: flex; justify-content: space-between; gap: var(--ds-space-3); padding-block: var(--ds-space-2); }
+.refund dd { margin: 0; text-align: right; }
+.refund [data-total='true'] { color: var(--ds-color-action-primary); font-weight: var(--ds-font-weight-bold); border-top: 1px solid var(--ds-color-divider); }
+.tracking { display: grid; gap: var(--ds-space-3); }
+.tracking li { padding: var(--ds-space-2); }
+.pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: var(--ds-space-3); margin-block: var(--ds-space-4); }
+.review { display: grid; align-items: start; gap: var(--ds-space-4); }
+@media (width < 600px) { .progress { gap: var(--ds-space-1); } .progress li { font-size: var(--ds-font-size-caption); } }
+@media (width >= 900px) { .review { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+@media (width < 1280px) { .layout[data-selected='true'] .history { display: none; } }
+@media (width >= 1280px) { .layout[data-selected='true'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+@media (forced-colors: active) { .card[data-selected='true'], .progress [aria-current='step'] span { outline: 2px solid Highlight; } }

@@ -1,4 +1,5 @@
 import { isAccountId } from '../forms/customer-details-validation.js';
+import { isProductSource } from './product-sources.js';
 
 export const returnPaths = Object.freeze({
   history: '/account/returns', request: '/account/return-request',
@@ -84,6 +85,10 @@ export function readReturnRoute(input) {
   let count = 0;
   let invalid = false;
   url.searchParams.forEach((value, name) => {
+    if (name === 'source') {
+      if (url.searchParams.getAll(name).length !== 1 || !isProductSource(value)) invalid = true;
+      return;
+    }
     count += 1;
     if (name !== key || !isAccountId(value)) invalid = true;
   });

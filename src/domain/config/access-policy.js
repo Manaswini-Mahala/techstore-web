@@ -65,7 +65,7 @@ export function isProtectedDestination(pathname) {
  * @returns {import('../models/navigation').PageAccessPolicy} */
 export function resolveAccessPolicy(input, metadata) {
   const url = new URL(input);
-  if (isSharedSourceRoute(url) && ![returnPaths.history, returnPaths.request].includes(url.pathname)) {
+  if (isSharedSourceRoute(url)) {
     const route = readSharedRouteSource(url);
     if (route.status === 'invalid' || (route.source && route.source !== metadata.value)) {
       return { kind: 'invalid', source: null, step: null };
@@ -74,7 +74,8 @@ export function resolveAccessPolicy(input, metadata) {
       return { kind: 'public', source: route.source, step: null };
     }
     return {
-      kind: accountNavigation.destinations.some((item) => item.enabled && item.path === url.pathname)
+      kind: (accountNavigation.destinations.some((item) => item.enabled && item.path === url.pathname)
+        || url.pathname === returnPaths.request)
         ? 'protected' : 'invalid',
       source: route.source,
       step: null,

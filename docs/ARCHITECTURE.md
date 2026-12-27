@@ -1,5 +1,43 @@
 # Standalone storefront architecture
 
+## Phase 7 assembly (verified; feature-branch publication approved)
+
+The approved branch starts at Phase 6 `0814b36`. One document runtime injects
+the existing Account, Order and Return services/controllers and owns their
+lifecycle/disposal. EDS-only document singleton assembly is removed from imported
+Order/Return controllers; injectable domain factories, selectors and algorithms
+are preserved. Stable publication adapters support `useSyncExternalStore`
+without mirroring business state. React owns field overlays, touched state and
+interaction feedback only; private views retire with customer/epoch ownership.
+
+Account pages use the shared responsive sidebar and original profile/address
+schemas. Saving retains edits across pending/rejected publications; uncertain
+mutations require authoritative review before another write. Checkout reuses
+the original saved-address selection helper, default-population target guard,
+verified geography and explicit draft-replacement confirmation.
+
+Orders render immutable historical snapshots, not current catalogue/FX prices.
+Order Confirmation routes to owned details. Returns use existing Delivered/window
+eligibility, stable line identities, partial quantities, backend financial
+allocation, request/recovery journal and status transitions. Unknown submissions
+are recovered by explicit GET only. Refund projections distinguish estimated,
+approved and simulated completed amounts; no money is moved. Buy Again has no UI.
+
+Shared account routes admit a single validated catalogue source and only their
+appropriate UUID identity (`orderId` or `returnId`). Unknown/duplicate/conflicting
+metadata fails before protected rendering. Operator delivery/refund simulation
+stays in the private isolated launcher, never customer endpoints or controls.
+
+ProductCard owns its media/body/actions, responsive variants and design tokens.
+Full-grid rows have an independent fallback; Listing's optional subgrid variable
+aligns collection rows only. Related Products and Wishlist reuse the same card;
+the standalone browser audit must pass without loading Listing CSS.
+
+Hosted APIs and real operations remain disabled. On 2026-12-27, local commit and
+normal push of `feature/phase-7-account` were authorized. No merge into main,
+force-push, deployment or Phase 8 is authorized; earlier permission records below
+are historical.
+
 ## Phase 6 assembly (manually accepted on 2026-12-26)
 
 The completed checkout, independent Buy Now, test payment, confirmation and

@@ -12,6 +12,7 @@ import { useToast } from '../../components/Toast/toast-context'
 import type { CustomerOrderSnapshot } from '../../domain/models/customer-payment'
 import type { Money } from '../../domain/models/currency'
 import styles from './OrderConfirmationPage.module.scss'
+import { buildSharedSourceUrl } from '../../domain/config/shared-route-source.js'
 
 export function OrderConfirmationPage() {
   const runtime = useRuntime()
@@ -33,15 +34,17 @@ export function OrderConfirmationPage() {
       {!order && <Button variant="outline" onClick={retry}>Retry order confirmation</Button>}</div>}
     {order && <OrderConfirmationView key={order.orderId} order={order} formatMoney={runtime.formatMoney}
       shippingLabel={runtime.configuration.checkout.shipping.find((method) => method.id === order.shippingMethodId)?.label ?? order.shippingMethodId}
+      onDetails={() => { void navigate(buildSharedSourceUrl(`/account/orders?orderId=${order.orderId}`, runtime.configuration.catalogue.source)) }}
       onContinue={() => { void navigate(runtime.configuration.catalogue.source === 'local' ? '/local/' : '/') }} />}
   </section>
 }
 
-export function OrderConfirmationView({ order, formatMoney, shippingLabel, onContinue }: {
+export function OrderConfirmationView({ order, formatMoney, shippingLabel, onContinue, onDetails }: {
   readonly order: CustomerOrderSnapshot
   readonly formatMoney: (money: Money) => string
   readonly shippingLabel: string
   readonly onContinue: () => void
+  readonly onDetails?: () => void
 }) {
   const toast = useToast()
   const [copyStatus, setCopyStatus] = useState('')
@@ -106,9 +109,9 @@ export function OrderConfirmationView({ order, formatMoney, shippingLabel, onCon
           <div className={styles.deliverySection}><h3>Payment Method</h3><p>{paymentName}</p></div>
         </section>
         <section className={styles.card}><h2><ProductIcon kind="package" />What's Next?</h2>
-          <p>Your order details are saved. Keep this reference for your records. Order history will be available in a future update.</p>
+          <p>Your order details are saved. Keep this reference for your records. View order history to track your order and eligible returns.</p>
         </section>
-        <div className={styles.actions}><Button variant="outline" disabled title="Order history is not available yet.">View Order Details</Button>
+        <div className={styles.actions}><Button variant="outline" disabled={!onDetails} onClick={onDetails}>View Order Details</Button>
           <Button onClick={onContinue}>Continue Shopping <span aria-hidden="true">→</span></Button></div>
       </div>
     </div>

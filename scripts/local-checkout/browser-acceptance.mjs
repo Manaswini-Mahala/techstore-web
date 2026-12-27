@@ -11,7 +11,7 @@ async function cartSnapshot(page) {
     return response.json();
   }, backendOrigin);
 }
-async function address(page, email) {
+export async function address(page, email) {
   await page.getByLabel('First Name', { exact: true }).fill('Synthetic');
   await page.getByLabel('Last Name', { exact: true }).fill('Shopper');
   await page.getByLabel('Email Address', { exact: true }).fill(email);
@@ -31,7 +31,7 @@ async function address(page, email) {
   await page.getByRole('button', { name: 'Continue to payment', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Payment', exact: true })).toBeVisible();
 }
-async function card(page) {
+export async function card(page) {
   await page.getByLabel('Fictional card number', { exact: true }).fill('4242 4242 4242 4242');
   await page.getByLabel('Fictional cardholder name', { exact: true }).fill('TEST USER');
   await page.getByLabel('Fictional expiry', { exact: true }).fill('12/30');

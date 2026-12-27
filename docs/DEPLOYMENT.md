@@ -1,5 +1,14 @@
 # Cloudflare Pages deployment
 
+Phase 7 on `feature/phase-7-account` is verified; local commit and normal push of
+that feature branch were authorized on 2026-12-27. No merge into main, force-push,
+deployment or hosted API activation is authorized. `dev:phase7` uses the same exact localhost origins, pinned archived
+backend and disposable synthetic database as Phase 6, now wiring the existing
+customer Returns handler. Delivery and return advancement are private operator
+commands only, not customer HTTP routes. Hosted Account/Orders/Returns activation,
+real payments/refunds, new backend bindings, secrets and CSP relaxations remain
+prohibited. Both original repositories remain unchanged.
+
 Phase 6 is localhost-only and manually accepted on 2026-12-26 on
 `feature/phase-6-checkout`. Only local commit is authorized; no push or deployment.
 Checkout/payment presentation does not authorize

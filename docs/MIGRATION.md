@@ -1,5 +1,53 @@
 # Migration tracker and next-phase proposal
 
+## Phase 7 implementation - verified; feature-branch publication approved
+
+Assessment and Gates 7A-7F were approved sequentially on
+`feature/phase-7-account`, based on accepted Phase 6 `0814b36`.
+
+- 7A: imported bounded pinned Profile/Address/Order/Return foundation modules,
+  retaining backend contracts and injectable domain ownership.
+- 7B: responsive EDS Account/Profile/Addresses presentation, shared forms and
+  touched validation, authoritative mutation receipts and explicit review locks.
+- 7C: saved-address Checkout integration preserving drafts; historical Order
+  History/Details and enabled source-aware confirmation details action.
+- 7D: existing eligibility, five-step partial-item requests, simulated descriptors,
+  authoritative preview/status/refunds and explicit GET-only recovery.
+- 7E: standalone ProductCard styling/dependency/responsiveness audit across its
+  existing variants and Related Products/Wishlist; no breaking abstraction.
+- 7F: focused tests, lint/types, production/Storybook builds and bounded Local/
+  DummyJSON localhost journeys at 375/1280px; manual acceptance remains required.
+
+Focused React/routing tests: 28 passed; affected native Account/finance tests:
+44 passed. TypeScript, lint and both builds passed; existing large-chunk warnings
+remain. Reuse verification records 138 unchanged and 153 adapted snapshots.
+Browser validation also caught and fixed saved-address label leakage into the
+delivery-only schema and error text incorrectly included in Return control names.
+Same-owner historical hydration now coalesces repeated reads while changed return
+status records trigger fresh reads; a focused regression verifies both behaviors.
+Built isolated stories cover address entry and measured standalone card rows,
+containment and callbacks without Listing CSS or external services.
+
+Final bounded localhost validation passed for Local (8 products) and DummyJSON
+(194 products) at 375/1280px: profile editing/reload, address creation/default
+promotion/deletion, preserved Checkout draft, confirmation details, historical
+totals, delivered eligibility, five-step return, one-POST lost-response GET
+recovery and operator-only completed refund status. Backend outbound attempts
+remain zero. Both localhost servers report `MANUAL_ACCEPTANCE_READY` and remain
+running. The isolated card/consumer audit and address regression story passed.
+Original repository pins/worktrees are unchanged; no commit or publication was
+performed during implementation. Automated Gates 7A-7F are complete.
+On 2026-12-27, the user authorized verification, local commit and normal push of
+`feature/phase-7-account`, without repeating comprehensive regression.
+
+The Phase 7 launcher excludes old full-commerce journeys, retains original rate
+limits and supports private operator delivery/return advancement. Customer
+simulations, hosted APIs and real payment/refund operations remain disabled.
+Buy Again is excluded. Both originals must retain their pinned clean worktrees.
+No merge into main, force-push, deployment, hosted API activation or Phase 8 is
+authorized; comprehensive regression remains reserved for final closure. Earlier
+phase approval records below do not supersede this feature-branch-only boundary.
+
 ## Phase 6 closure - 2026-12-26
 
 Phase 6 manual visual and functional acceptance is **approved**, including

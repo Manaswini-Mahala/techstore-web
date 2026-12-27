@@ -15,6 +15,7 @@
     color: var(--ds-color-text);
     &[aria-invalid='true'] { border-color: var(--ds-color-error); }
     &:disabled { background: var(--ds-color-surface-subtle); color: var(--ds-color-muted); }
+    &[readonly]:not(:disabled, [aria-invalid='true'], :focus-visible) { border-color: color-mix(in srgb, var(--ds-color-muted) 25%, var(--ds-color-surface)); }
   }
   .required { color: var(--ds-color-error); }
   .label { display: flex; align-items: baseline; gap: var(--ds-space-1); margin-bottom: var(--ds-space-2); label { margin: 0; } }

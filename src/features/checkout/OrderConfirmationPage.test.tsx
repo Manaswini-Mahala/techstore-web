@@ -7,9 +7,10 @@ import createCurrencyService from '../../domain/services/currency-service.js'
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const formatMoney = createCurrencyService().formatMoney
 
-it('renders recorded purchase values and contact details without inventing estimates or enabling future navigation', () => {
+it('renders recorded values without invented estimates and enables the supplied order-details action', () => {
   const onContinue = vi.fn()
-  render(<OrderConfirmationView order={confirmedOrder} formatMoney={formatMoney} shippingLabel="Standard Delivery" onContinue={onContinue} />)
+  const onDetails = vi.fn()
+  render(<OrderConfirmationView order={confirmedOrder} formatMoney={formatMoney} shippingLabel="Standard Delivery" onContinue={onContinue} onDetails={onDetails} />)
   expect(screen.getByRole('heading', { name: 'Order Confirmed!', level: 1 })).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Order Details' })).toBeInTheDocument()
   expect(screen.getByText('Card test payment confirmed. No money was transferred.')).toBeInTheDocument()
@@ -21,7 +22,9 @@ it('renders recorded purchase values and contact details without inventing estim
   expect(screen.getByText('+91 9876543210')).toBeInTheDocument()
   expect(screen.getByText('Delivery estimate unavailable.')).toBeInTheDocument()
   expect(screen.queryByText(/Cart.*pending/)).not.toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'View Order Details' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'View Order Details' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'View Order Details' }))
+  expect(onDetails).toHaveBeenCalledOnce()
   fireEvent.click(screen.getByRole('button', { name: 'Continue Shopping' }))
   expect(onContinue).toHaveBeenCalledTimes(1)
 })

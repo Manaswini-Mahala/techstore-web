@@ -17,11 +17,4 @@ export const pendingRoutes = [
     title,
     scope: id,
   }))),
-  ...[
-    ['/account/profile', 'Customer profile'],
-    ['/account/addresses', 'Saved addresses'],
-    ['/account/orders', 'Order history and detail'],
-    ['/account/returns', 'Return history'],
-    ['/account/return-request', 'Return request'],
-  ].map(([path, title]) => ({ path, title, scope: 'account / configured catalogue' })),
 ] as const

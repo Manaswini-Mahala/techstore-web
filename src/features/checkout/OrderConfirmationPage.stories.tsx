@@ -6,7 +6,7 @@ import styles from './OrderConfirmationPage.module.scss'
 
 const meta = {
   title: 'Checkout/OrderConfirmation', component: OrderConfirmationView,
-  args: { order: confirmedOrder, formatMoney: createCurrencyService().formatMoney, shippingLabel: 'Standard Delivery', onContinue: () => {} },
+  args: { order: confirmedOrder, formatMoney: createCurrencyService().formatMoney, shippingLabel: 'Standard Delivery', onContinue: () => {}, onDetails: () => {} },
   decorators: [(Story) => <div className={styles.page}><Story /></div>],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof OrderConfirmationView>

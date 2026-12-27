@@ -10,9 +10,12 @@ import { calculateOrderTotals, calculateDisplayTotals } from '../src/domain/sele
 import { canonicalPriceMinor, resolveCartProduct } from '../src/domain/selectors/cart-selectors.js';
 import { createInterface } from 'node:readline';
 import { verifyPhase6Browser } from './local-checkout/browser-acceptance.mjs';
+import { verifyPhase7Browser } from './local-checkout/phase7-browser.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const verifyOnly = process.argv.length === 3 && process.argv[2] === '--verify-only';
+const flags = process.argv.slice(2);
+const verifyOnly = flags.includes('--verify-only');
+const phase7 = flags.includes('--phase7');
 const password = 'TechStoreDemo2026!';
 const accounts = [
   { email: 'manual.shopper@example.test', source: 'local', mobile: '+919000000001' },
@@ -35,7 +38,8 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
 });
 
 try {
-  assert.ok(process.argv.length === 2 || verifyOnly, 'Only --verify-only is accepted; no runtime overrides.');
+  assert.ok(new Set(flags).size === flags.length && flags.every((flag) => ['--verify-only', '--phase7'].includes(flag)),
+    'Only --verify-only and --phase7 are accepted; no runtime overrides.');
   assert.equal(resolve(process.cwd()), root, 'Run manual acceptance from the TechStore checkout.');
   await assertBackendPortFree();
   process.env.VITE_CUSTOMER_API_ENABLED = 'true';
@@ -116,6 +120,16 @@ try {
       else if (command === 'provider') backend.setProviderControl(value);
       else if (command === 'settle' && value === undefined) backend.settlePending();
       else if (command === 'cancel' && value === undefined) backend.settlePending({ cancel: true });
+      else if (command === 'deliver' && value) {
+        void backend.deliverForOperator(value).then(() => console.log('PRIVATE_DELIVERY_SIMULATION_ACCEPTED'),
+          (error) => console.error('PRIVATE_DELIVERY_SIMULATION_REJECTED', error.code ?? error.message));
+        return;
+      } else if ((command === 'return-advance' || command === 'return-reject') && value) {
+        void backend.advanceReturnForOperator(value, command === 'return-reject')
+          .then(() => console.log('PRIVATE_RETURN_SIMULATION_ACCEPTED'),
+            (error) => console.error('PRIVATE_RETURN_SIMULATION_REJECTED', error.code ?? error.message));
+        return;
+      }
       else throw new Error('Unknown private operator command');
       console.log('PRIVATE_OPERATOR_COMMAND_ACCEPTED');
     } catch { console.error('PRIVATE_OPERATOR_COMMAND_REJECTED'); }
@@ -124,6 +138,9 @@ try {
   const browser = await chromium.launch();
   try {
     for (const { email, source, mobile } of accounts) {
+      if (phase7 && source !== accounts[0].source) {
+        await new Promise((resolve) => setTimeout(resolve, 61000));
+      }
       const context = await browser.newContext();
       try {
         context.on('response', (response) => {
@@ -168,6 +185,12 @@ try {
           });
           if (!result.ok) throw new Error('Synthetic COD profile setup failed.');
         }, mobile);
+        if (phase7) {
+          await verifyPhase7Browser({ page, context, backend, data, source, email });
+          assert.deepEqual(errors, []);
+          console.log(`MANUAL_PHASE7_VERIFIED source=${source}`);
+          continue;
+        }
         const product = data.catalogues[source].find((entry) => entry.availability !== false
           && entry.price > 0 && (entry.stock === undefined || entry.stock >= 2));
         assert.ok(product, 'Manual catalogue needs an available product for commerce verification.');
@@ -276,10 +299,11 @@ try {
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }
-  assert.deepEqual(backend.safety(), { providerAttempts: 3, outboundAttempts: 0, requireAccountCartPayments: true });
+  assert.deepEqual(backend.safety(), { providerAttempts: phase7 ? 1 : 3, outboundAttempts: 0, requireAccountCartPayments: true });
   console.log(`MANUAL_ACCEPTANCE_READY ${JSON.stringify(data.metadata)}`);
   console.log('Synthetic accounts verified. Only explicit localhost Phase 6 simulated payments are enabled; hosted APIs remain disabled.');
   console.log('Private stdin: provider normal|pending|uncertain; settle; cancel; recover <synthetic email>; cod-verify <synthetic email>. OTPs are never displayed.');
+  console.log('Phase 7 private stdin: deliver <order UUID>; return-advance <return UUID>; return-reject <return UUID>. No customer simulation endpoints.');
   console.log('Rates expire after their original cache lifetime; restart this launcher to refresh the shared snapshots.');
   if (verifyOnly) await stop();
 } catch (error) {

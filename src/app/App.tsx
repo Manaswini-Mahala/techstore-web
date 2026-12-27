@@ -14,6 +14,10 @@ import { CartPage } from '../features/cart/CartPage'
 import { WishlistPage } from '../features/wishlist/WishlistPage'
 import { CheckoutPage } from '../features/checkout/CheckoutPage'
 import { OrderConfirmationPage } from '../features/checkout/OrderConfirmationPage'
+import { ProfilePage } from '../features/account/ProfilePage'
+import { AddressesPage } from '../features/account/AddressesPage'
+import { OrdersPage } from '../features/orders/OrdersPage'
+import { ReturnsPage } from '../features/returns/ReturnsPage'
 
 export function App() {
   return (
@@ -27,6 +31,11 @@ export function App() {
           <Route path="/cart" element={<RouteBoundary><CartPage /></RouteBoundary>} />
           <Route path="/local/cart" element={<RouteBoundary><CartPage /></RouteBoundary>} />
           <Route path="/account/wishlist" element={<RouteBoundary><WishlistPage /></RouteBoundary>} />
+          <Route path="/account/profile" element={<RouteBoundary><ProfilePage /></RouteBoundary>} />
+          <Route path="/account/addresses" element={<RouteBoundary><AddressesPage /></RouteBoundary>} />
+          <Route path="/account/orders" element={<RouteBoundary><OrdersPage /></RouteBoundary>} />
+          <Route path="/account/returns" element={<RouteBoundary><ReturnsPage /></RouteBoundary>} />
+          <Route path="/account/return-request" element={<RouteBoundary><ReturnsPage request /></RouteBoundary>} />
           {['', '/local'].flatMap((prefix) => [
             <Route key={`${prefix}/checkout`} path={`${prefix}/checkout`} element={<RouteBoundary><CheckoutPage /></RouteBoundary>} />,
             <Route key={`${prefix}/payment`} path={`${prefix}/payment`} element={<RouteBoundary><CheckoutPage payment /></RouteBoundary>} />,

@@ -6,8 +6,54 @@ device-local reviews, related products and centrally managed demonstration
 enrichment, authentication, Cart/Saved for Later and a protected Wishlist.
 Customer APIs default off; hosted operations and real payments remain disabled.
 Phase 6 adds localhost-only checkout and simulated payments, manually accepted
-with all subsequent refinements on 2026-12-26. Local commit is approved; push,
-deployment and Phase 7 are not authorized. No EDS or DA.live resources are required.
+with all subsequent refinements on 2026-12-26. Phase 7 verification, local commit
+and normal push of `feature/phase-7-account` are approved on 2026-12-27.
+Merging into main, deployment and hosted API activation are not authorized.
+No EDS or DA.live resources are required.
+
+## Phase 7: Account, Orders and Returns
+
+`feature/phase-7-account` starts at accepted Phase 6 commit `0814b36`.
+My Account restores the responsive EDS sidebar, Profile, Saved Addresses,
+Order History/Details and Returns layouts with shared purple controls, skeletons,
+toasts and touched-field validation. Profile email is immutable; saved mobile
+does not prove ownership. Existing password reset and COD mobile verification
+remain separate controller-owned workflows.
+
+Checkout can select saved addresses without updating the address book. A default
+fills only an empty eligible draft; restored/user-entered drafts are preserved.
+Explicit replacements require confirmation. Order Confirmation now enables
+View Order Details. Historical names, products, payment details, prices and
+totals remain owned backend snapshots; Buy Again is deliberately excluded.
+
+Returns reuse the existing eligibility, partial-unit reservation, five-step
+request, preview, status and refund contracts. Delivery eligibility requires
+actual recorded delivery within the backend's 30-day window. Estimated, approved
+and simulated-completed refunds are distinct; shipping is not refunded and no
+real money moves. Unknown submission outcomes require explicit GET-only recovery,
+never automatic POST replay. Authentication, ownership, CSRF and idempotency
+remain backend/controller owned.
+
+Run `npm run dev:phase7` for focused localhost desktop/mobile acceptance, or
+`node scripts/manual-acceptance.mjs --phase7 --verify-only` for automatic shutdown.
+Wait for `MANUAL_ACCEPTANCE_READY`. This profile avoids the old full-commerce
+regression and pauses between bounded phases to retain unchanged rate limits.
+The launcher's private terminal accepts `deliver <orderId>`,
+`return-advance <returnId>` and `return-reject <returnId>` for operator-only
+simulations; no customer HTTP simulation endpoint exists.
+Accounts/password and server lifetime match the manual launcher described below.
+
+The standalone ProductCard audit uses existing isolated full/grid/list/summary,
+long-name and interactive stories plus Related Products and Wishlist at 375/1280px.
+Run `node scripts/local-checkout/productcard-audit.mjs` after building Storybook.
+It serves built fixtures through a private browser interception without another
+server or external services. Cards own styling/tokens and independent row fallback;
+Listing owns collection alignment only. No duplicate card renderer or new
+abstraction is needed.
+
+Local commit and normal feature-branch push are authorized. Do not merge into
+main, force-push, deploy, activate hosted APIs, perform real payments/refunds,
+change original repositories or initiate Phase 8.
 
 ## Phase 6: checkout and isolated test payments
 
@@ -42,7 +88,7 @@ Order Confirmation follows the pinned EDS four-stage progress, centered green
 success/confetti, horizontal reference card and responsive 3:2 details/delivery
 layout. Recorded thumbnails, unit prices, line totals and historical totals come
 only from the confirmed snapshot. No delivery estimate is invented; unavailable
-estimates are explicit. View Order Details remains disabled until Phase 7.
+estimates are explicit. Phase 7 enables source-preserving View Order Details.
 Copy uses shared Toast feedback; real reconciliation warnings remain contextual.
 
 Confirmed account-cart orders automatically refresh the server cart, including
@@ -96,6 +142,7 @@ PowerShell use `npm.cmd` instead of `npm`.
 | --- | --- |
 | `npm run dev` | App at http://localhost:4191, strict port |
 | `npm run dev:manual` | Full-catalogue localhost customer/commerce acceptance; synthetic accounts only |
+| `npm run dev:phase7` | Focused Account/Orders/Returns localhost acceptance; leaves both servers running |
 | `npm run storybook` | Isolated stories at http://127.0.0.1:6006, strict port |
 | `npm run lint` | ESLint for owned code |
 | `npm run typecheck` | TS, declarations and integration-test consumers |
